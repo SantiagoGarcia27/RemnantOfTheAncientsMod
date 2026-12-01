@@ -4695,7 +4695,7 @@ Mods: {
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedMiningSpeed}
-					{$CommonItemTooltip.ReducesDamageTakenByPercent}
+					{$CommonItemTooltip.ReducesDamageTakenByPercent@1}
 					Emits light and provide danger radar on caves
 					'''
 			}
@@ -5280,6 +5280,11 @@ Mods: {
 
 				OverhaulMeleeManaCostConfig: {
 					Label: Overhaul Melee Mana Cost Config
+					Tooltip: ""
+				}
+
+				BossIntros: {
+					Label: Boss Intros
 					Tooltip: ""
 				}
 			}

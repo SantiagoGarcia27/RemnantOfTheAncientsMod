@@ -164,22 +164,22 @@ namespace RemnantOfTheAncientsMod
 
             return (int)(i / Math.Pow(2, (int)lagLevel));
         }
-        public static int ParticleMeter(int total, int first, int second, int off)
+        public static int ParticleMeter(int Ultra, int High, int Medium, int Low)
         {
             float lagLevel = ModContent.GetInstance<ConfigServer>().LagReducer;
 
             switch (lagLevel)
             {
                 case 0:
-                    return total;
+                    return Ultra;
                 case 1:
-                    return first;
+                    return High;
                 case 2:
-                    return second;
+                    return Medium;
                 case 3:
-                    return off;
+                    return Low;
                 default:
-                    return off;
+                    return Low;
             }
         }
         public static bool ParticleMeterChoice()

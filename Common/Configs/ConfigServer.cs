@@ -37,6 +37,9 @@ namespace RemnantOfTheAncientsMod.Common.Configs
         [DefaultValue(false)]
         public bool BowReworkConf { get; set; }
 
+        [DefaultValue(true)]
+        public bool BossIntros { get; set; }
+
         [SliderColor(11, 181, 176, 29)]
         [Range(0f, 2f)]
         [Increment(1f)]

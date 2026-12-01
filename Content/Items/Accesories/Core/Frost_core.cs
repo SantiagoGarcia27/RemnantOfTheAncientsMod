@@ -9,7 +9,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Core
     {
         private float MagicDamageBonus = 10;
         private float MoveSpeedBonus = 150;
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(25);
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MagicDamageBonus);
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {

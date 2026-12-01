@@ -182,22 +182,22 @@ class InfernalTyrant_AttackModule(InfernalTyrant_AnimationModule animationModule
             }
         }
 
-        if (DificultyUtils.InfernumMode)
+        bool infernum = DificultyUtils.InfernumMode;
+
+        if (infernum && AuxModule.attackCounter % 4 == 0)
         {
-            if (AuxModule.attackCounter % 4 == 0)
+            for (int i = -1; i <= 1; i++)
             {
-                for (int i = -3; i <= 3; i++)
-                {
-                    Vector2 FlameVelocity = npc.velocity * 1.25f;//1.25
-                    FlameVelocity = FlameVelocity.RotatedBy(i * 20);
-                    int projectile = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, FlameVelocity, ProjectileID.Flames, 30, 0f, Main.myPlayer, Math.Sign(i));
-                    Main.projectile[projectile].timeLeft = 30;
-                    Main.projectile[projectile].tileCollide = false;
-                    Main.projectile[projectile].friendly = false;
-                    Main.projectile[projectile].hostile = true;
-                    Main.projectile[projectile].usesLocalNPCImmunity = true;
-                }
-            }
+                Vector2 FlameVelocity = npc.velocity * 1.25f;//1.25
+                double radious = MathHelper.ToRadians(i * 5);
+                FlameVelocity = FlameVelocity.RotatedBy(radious);
+                int projectile = Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, FlameVelocity, ProjectileID.Flames, 30, 0f, Main.myPlayer,ai0: (float)Math.Cos(i));
+                Main.projectile[projectile].timeLeft = 30;
+                Main.projectile[projectile].tileCollide = false;
+                Main.projectile[projectile].friendly = false;
+                Main.projectile[projectile].hostile = true;
+                Main.projectile[projectile].usesLocalNPCImmunity = true;
+            }  
         }
     }
 

@@ -2,6 +2,7 @@ using CalamityMod;
 using CalamityMod.NPCs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using RemnantOfTheAncientsMod.Common.Drops.DropRules;
 using RemnantOfTheAncientsMod.Common.Global.NPCs;
 using RemnantOfTheAncientsMod.Common.UtilsTweaks;
@@ -356,24 +357,48 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Bosses.ITyrant
             RemnantGlobalNPC.SetNpcDamageReductionCalamity(NPC,0.2f, 0.42f, 0.59f, 0.6f,0.6f);
             InfernalTyrant_AuxiliaryModule.CalamityLifeScale(NPC,BaseStats.LifeMax);
         }
-       
+        private static Asset<Texture2D>[] textures;
+
+        public override void Load()
+        {
+            if (Main.dedServ)
+                return;
+
+            string path = base.Texture;
+
+            textures =
+            [
+                ModContent.Request<Texture2D>(path),
+                ModContent.Request<Texture2D>(path + "_alt"),
+                ModContent.Request<Texture2D>(path + "_Eternity"),
+                ModContent.Request<Texture2D>(path + "_alt_Eternity")
+            ];
+        }
+
+        public override void Unload()
+        {
+            textures = null;
+        }
+
+
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             if (NPC.IsABestiaryIconDummy)
                 return true;
 
-            string textureBasePath = NPC.localAI[2] == 1 ? base.Texture+ "_alt" :  base.Texture;
-            string selectedPath = DificultyUtils.EternityMode || DificultyUtils.MasochistMode ? $"{textureBasePath}_Eternity" : textureBasePath;
+            int index = NPC.localAI[2] == 1 ? 1 : 0;
 
+            if (DificultyUtils.EternityMode ||
+                DificultyUtils.MasochistMode)
+                index += 2;
 
-            Texture2D Texture = (Texture2D)ModContent.Request<Texture2D>(selectedPath);
-            Rectangle frame = Texture.Bounds;
-            Main.EntitySpriteDraw(Texture, NPC.Center - Main.screenPosition + new Vector2(0f, NPC.gfxOffY), frame, drawColor, NPC.rotation, new Vector2(Texture.Width * 0.5f, Texture.Height * 0.5f), NPC.scale, SpriteEffects.None, 0);
+            Texture2D texture = textures[index].Value;
+
+            Vector2 pos = NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY);
+
+            Main.EntitySpriteDraw(texture, pos, texture.Bounds, drawColor, NPC.rotation, texture.Size() * 0.5f, NPC.scale, SpriteEffects.None, 0);
+
             return false;
-        }
-        public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            //TyranStats.DrawGlow(NPC, "InfernalTyrantBody");
         }
 
         public override void OnHitByProjectile(Projectile projectile, NPC.HitInfo hit, int damageDone)

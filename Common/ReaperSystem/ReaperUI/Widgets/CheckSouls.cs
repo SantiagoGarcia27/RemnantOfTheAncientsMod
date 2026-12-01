@@ -9,6 +9,9 @@ public class CheckSouls : ModPlayer
         if (Main.dedServ || Player.whoAmI != Main.myPlayer)
             return;
 
+        if (Main.GameUpdateCount % 60 != 0)
+            return;
+
         foreach (ReaperUpgradeRegister data in Reaper.soulData)
         {
             UISoulDisplay.UpdateButtons(data.npcType, data.mod);

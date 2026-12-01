@@ -33,7 +33,6 @@ namespace RemnantOfTheAncientsMod.Common.Global.Items
 
             ReaperConsumable(item, player);
 
-            //ReaperConsumable(item, player);
             base.UpdateInventory(item, player);
         }
 
@@ -68,7 +67,9 @@ namespace RemnantOfTheAncientsMod.Common.Global.Items
             AddBossSummon();
 			if (RemnantOfTheAncientsMod.ThoriumMod != null) AddBossSummonThorium();
 
-			if (RemnantOfTheAncientsMod.CalamityMod == null)
+            CustomTooltip customTooltipGlobalItem = item.GetGlobalItem<CustomTooltip>();
+
+            if (RemnantOfTheAncientsMod.CalamityMod == null)
 			{			
 				if (BossSummons.Contains(item.type))
 				{
@@ -76,7 +77,7 @@ namespace RemnantOfTheAncientsMod.Common.Global.Items
 					if(consumable == true)
                         consumable = !Utils1.PlayerHaveItem(player, ModContent.ItemType<BossSummonSaver>());
 
-                    item.GetGlobalItem<CustomTooltip>().BossSummon = Reaper.ReaperMode;
+                    customTooltipGlobalItem.BossSummon = Reaper.ReaperMode;
 					item.consumable = consumable;
                 }
 			}
@@ -85,7 +86,7 @@ namespace RemnantOfTheAncientsMod.Common.Global.Items
 				if (BossSummons.Contains(item.type))
 				{
 					item.consumable = false;
-                    item.GetGlobalItem<CustomTooltip>().BossSummon = Reaper.ReaperMode;
+                    customTooltipGlobalItem.BossSummon = Reaper.ReaperMode;
                 }
 			}
 		}

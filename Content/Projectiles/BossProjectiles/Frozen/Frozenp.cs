@@ -21,6 +21,12 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.BossProjectiles.Frozen
         public override bool Friendly => true;
         public override bool hostile => false;
         public override int DefenseIgnore => 0;
+
+        public override void SetDefaults()
+        {
+            base.SetDefaults();
+            Projectile.tileCollide = true;
+        }
     }
     public class Frozenp_M : BaseFrozenP
     {

@@ -13,7 +13,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Debugg
         //public override void SetStaticDefaults() =>// //DisplayName.SetDefault("DebuggToggle");
         public override bool IsLoadingEnabled(Mod mod)
         {
-            return ModLoader.TryGetMod("OpswordsIIDebugMod", out mod);
+            return ModLoader.TryGetMod("ModdersToolkit", out mod);
         }
         public override void SetDefaults()
         {

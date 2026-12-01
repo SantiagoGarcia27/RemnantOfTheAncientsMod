@@ -9,7 +9,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Debugg
 	{
 		public override bool IsLoadingEnabled(Mod mod)
 		{
-			return ModLoader.TryGetMod("OpswordsIIDebugMod", out mod);
+			return ModLoader.TryGetMod("ModdersToolkit", out mod);
 		}
 		public override void SetStaticDefaults()
 		{

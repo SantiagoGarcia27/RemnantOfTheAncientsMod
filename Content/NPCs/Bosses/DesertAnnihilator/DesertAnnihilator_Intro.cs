@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using RemnantOfTheAncientsMod.Common.Configs;
 using RemnantOfTheAncientsMod.Common.RemPlayer;
 using RemnantOfTheAncientsMod.Common.UtilsTweaks;
 using SangarUtilities.Common.UtilsTweaks;
@@ -7,6 +8,7 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent.Events;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 class DesertAnnihilator_Intro
 {
@@ -41,6 +43,16 @@ class DesertAnnihilator_Intro
 
         if (DificultyUtils.InfernumMode && ScreenAnimationTimer > 0) ScreenAnimationTimer--;
         else ScreenAnimationTimer = 0;
+
+        bool spawnIntro = ModContent.GetInstance<ConfigServer>().BossIntros;
+
+        if(!spawnIntro)
+        {
+            NoAI = false;
+            npc.alpha = 0;
+            npc.netUpdate = true;
+            SpawnerAnimationTimer = 0;
+        }
 
         if (ScreenAnimationTimer <= 0 && SpawnerAnimationTimer >= 0)
         {

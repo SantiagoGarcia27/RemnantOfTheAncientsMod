@@ -275,14 +275,24 @@ class DesertAnnihilator_Attack
             List<Vector2> points = GeneratePoints(start, end, numberOfProjectiles);
 
             int damage = 25;
-            int proj = RemnantOfTheAncientsMod.RemnantOfTheAncientsMod.ParticleMeterChoice() ? ProjectileID.RollingCactus : ModContent.ProjectileType<CactusBoulderClone>();
+            int performanceLevel = RemnantOfTheAncientsMod.RemnantOfTheAncientsMod.ParticleMeter(Ultra:2,High:3,Medium: 6, Low: -1);
 
-            foreach (var point in points)
+
+            for (int i = 0; i < points.Count; i++)
             {
-                var p = Projectile.NewProjectile(npc.GetSource_FromAI(), new Vector2(point.X, point.Y + (100f * 16)), Vector2.Zero, CallUtils.TryGetProjectileFromMod(RemnantOfTheAncientsMod.RemnantOfTheAncientsMod.FargosSoulMod, "WOFReticle"), 0, 0f, Main.myPlayer);
+                Vector2 point = points[i];
+                if (Main.netMode == NetmodeID.MultiplayerClient) continue;
+
+
+                int cicleType = CallUtils.TryGetProjectileFromMod(RemnantOfTheAncientsMod.RemnantOfTheAncientsMod.FargosSoulMod, "WOFReticle");
+                var p = Projectile.NewProjectile(npc.GetSource_FromAI(), new Vector2(point.X, point.Y + (100f * 16)), Vector2.Zero, cicleType, 0, 0f, Main.myPlayer);
                 Main.projectile[p].scale = 0.5f;
+
+                int proj = (i % performanceLevel == 0) && performanceLevel > 0 ? ProjectileID.RollingCactus : ModContent.ProjectileType<CactusBoulderClone>();
                 Projectile.NewProjectile(npc.GetSource_FromAI(), point, Vector2.Zero, proj, damage, 0f, Main.myPlayer);
             }
+
+            
             static List<Vector2> GeneratePoints(Vector2 start, Vector2 end, int pointCount)
             {
                 List<Vector2> points = [];

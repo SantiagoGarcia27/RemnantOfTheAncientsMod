@@ -4718,7 +4718,7 @@ Mods: {
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedMiningSpeed}
-					{$CommonItemTooltip.ReducesDamageTakenByPercent}
+					{$CommonItemTooltip.ReducesDamageTakenByPercent@1}
 					Emite luz y proporciona un radar de peligros en las cuevas.
 					'''
 			}
@@ -5337,6 +5337,11 @@ Mods: {
 				OverhaulMeleeManaCostConfig: {
 					Label: Armas cuerpo a cuerpo gastan maná con Terraria Overhaul
 					Tooltip: Desactiva la mecanica de coste de maná en las armas cuerpo a cuerpo con proyectil
+				}
+
+				BossIntros: {
+					// Label: Boss Intros
+					// Tooltip: ""
 				}
 			}
 		}
