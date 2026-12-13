@@ -67,6 +67,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos
 			Item.defense = 0;
 		}
         public override Color nameColor => new Color(148, 214, 107);
+
 		[JITWhenModsEnabled("FargowiltasSouls")]
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{

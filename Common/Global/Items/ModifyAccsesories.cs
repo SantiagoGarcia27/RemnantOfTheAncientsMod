@@ -194,6 +194,8 @@ namespace RemnantOfTheAncientsMod.Common.Global.Items
                 player.buffImmune[BuffID.ManaSickness] = true;
             }
         }
+
+        [JITWhenModsEnabled("FargowiltasSouls")]
         public void UpdateAccessoryFargosSoulMod(Item item, Player player, bool hideVisual)
         {
             if (item.type == CallUtils.TryGetItemFromMod(RemnantOfTheAncientsMod.FargosSoulMod, "MasochistSoul"))
@@ -261,6 +263,8 @@ namespace RemnantOfTheAncientsMod.Common.Global.Items
                 ModifyTooltipsCalamityMod(item, tooltips);
             }
         }
+
+        [JITWhenModsEnabled("FargowiltasSouls")]
         public void ModifyTooltipsFargosSoulMod(Item item, List<TooltipLine> tooltips)
         {
             if (item.type == CallUtils.TryGetItemFromMod(RemnantOfTheAncientsMod.FargosSoulMod, "MasochistSoul") || item.type == CallUtils.TryGetItemFromMod(RemnantOfTheAncientsMod.FargosSoulMod, "EternitySoul"))

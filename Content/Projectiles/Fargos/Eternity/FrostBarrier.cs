@@ -16,16 +16,17 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Fargos.Eternity
     {
         public override string Texture => RemnantOfTheAncientsMod.PlaceHolderPath;
         public override void SetStaticDefaults() {}
+
+        public override bool? CanDamage() => false;
         public override void SetDefaults()
         {
-            Projectile.width = 30;
-            Projectile.height = 30;
+            Projectile.width = 120;
+            Projectile.height = 120;
             Projectile.friendly = true;
             Projectile.tileCollide = false;
-            Projectile.penetrate = 1;
+            Projectile.penetrate = -1;
             Projectile.timeLeft = 999999;
             Projectile.light = 1.0f;
-            Projectile.extraUpdates = 1;
             Projectile.ignoreWater = true;
             AIType = -1;
         }
@@ -35,22 +36,22 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Fargos.Eternity
             CheckActive(player);
 
             Projectile.Center = player.Center;
-            Point playerPosition = player.position.ToPoint();
+            Point playerCenter = player.Center.ToPoint();
 
-            int width = 20;
-            int height = 20;
-            Rectangle area = new(playerPosition.X - width / 2.ToCoordinatePosition(), playerPosition.Y - height / 2.ToCoordinatePosition(), width.ToCoordinatePosition(), height.ToCoordinatePosition());
+            int width = Projectile.width;
+            int height = Projectile.height;
+
+            Rectangle area = new(playerCenter.X - width / 2.ToCoordinatePosition(), playerCenter.Y - height / 2.ToCoordinatePosition(), width, height);
 
             foreach (Projectile projectile in Main.ActiveProjectiles)
             {
                 if (projectile.type != this.Type)
                 {
-                    if (area.Contains(projectile.position.ToPoint()) && (projectile.hostile || !projectile.friendly))
+                    if (area.Intersects(projectile.Hitbox) && (projectile.hostile || !projectile.friendly))
                     {
                         projectile.velocity *= -1;
                         projectile.friendly = true;
                         projectile.hostile = !projectile.friendly;
-                        projectile.GetAlpha(Color.Blue);
                     }
                 }
             }

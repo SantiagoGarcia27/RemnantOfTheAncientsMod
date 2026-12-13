@@ -4,6 +4,7 @@ using RemnantOfTheAncientsMod.Common.UtilsTweaks;
 using RemnantOfTheAncientsMod.Content.Buffs.Buffs.Minions;
 using SangarUtilities.Common.UtilsTweaks;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -67,6 +68,10 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms
             UnfocusDistance = new Vector2(Main.screenWidth /2, Main.screenHeight/2);
 
             if (!CheckActive(player)) return;
+
+            if (Projectile.ai[0] == 1)
+                Projectile.minionSlots = 0;
+
             FixSize();
             FindFrame();
             if (target == null || !target.active || !FoundTarget || player.HasMinionAttackTargetNPC) 
@@ -366,6 +371,10 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms
                         break;
                 }
             }
+        }
+        public override void OnSpawn(IEntitySource source)
+        {
+            base.OnSpawn(source);
         }
     }
 }

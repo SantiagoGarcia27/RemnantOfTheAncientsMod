@@ -16,7 +16,7 @@ public class ModCardSystem : ModSystem
     private bool hooked;
 
     // Configuración del efecto
-    private const float Speed = 8f;
+    private const float Speed = 11f;
     private const float ShineWidth = 3f;
     private static readonly Color ShineColor = Color.White;
 

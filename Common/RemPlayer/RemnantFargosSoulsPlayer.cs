@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using RemnantOfTheAncientsMod.Common.UtilsTweaks;
 using RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos.Eternity;
 using RemnantOfTheAncientsMod.Content.Projectiles.BossProjectiles.Gemstone;
+using RemnantOfTheAncientsMod.Content.Projectiles.Fargos.Eternity;
 using RemnantOfTheAncientsMod.Content.Projectiles.Multiclass;
 using Terraria;
 using Terraria.ID;
@@ -141,6 +142,17 @@ namespace RemnantOfTheAncientsMod.Common.RemPlayer
             }
 
             wasOnGround = onGround;
+
+        }
+
+        public override bool CanBeHitByProjectile(Projectile proj)
+        {
+            if (Player.ownedProjectileCounts[ModContent.ProjectileType<Content.Projectiles.Fargos.Eternity.FrostBarrier>()] > 0)
+            {
+                return false;
+            }
+
+            return true;
         }
     }
 }

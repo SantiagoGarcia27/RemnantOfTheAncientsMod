@@ -92,9 +92,8 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos
                     float damage = 30;
 
                     damage = player.GetTotalDamage(DamageClass.Summon).ApplyTo(damage);
-                    int index = Projectile.NewProjectile(Terraria.Entity.GetSource_None(), player.position, new Vector2(0, 2 * 16) * 10, ModContent.ProjectileType<IronBallistMinion>(), (int)damage, 1, Main.myPlayer);
+                    int index = Projectile.NewProjectile(Terraria.Entity.GetSource_None(), player.position, Vector2.Zero, ModContent.ProjectileType<IronBallistMinion>(), (int)damage, 1, Main.myPlayer, ai0:1);
                     IronBallistaProj = Main.projectile[Index];
-                    IronBallistaProj.minionSlots = 0;
                     IronBallistaProj.timeLeft = 300;
                     IronBallistaProj.originalDamage = (int)damage;
 

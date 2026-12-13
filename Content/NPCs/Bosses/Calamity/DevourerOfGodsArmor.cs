@@ -10,6 +10,7 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Bosses.Calamity
     [JITWhenModsEnabled("CalamityMod")]
     public class DevourerOfGodsArmor : ModNPC
     {
+        int ownerType = -1;
         public override bool IsLoadingEnabled(Mod mod)
         {
             return ModLoader.TryGetMod("CalamityMod", out Mod CalamityMod);
@@ -31,8 +32,13 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Bosses.Calamity
         public override void AI()
         {
             NPC NpcOwner = Main.npc[(int)NPC.localAI[2]];
+
+
             if (NpcOwner != null)
             {
+                if (ownerType > 0) ownerType = NpcOwner.type;
+                if (ownerType != NpcOwner.type) NPC.active = false;
+
                 NPC.friendly = NpcOwner.friendly;
                 NPC.Center = NpcOwner.Center;
                 NPC.rotation = NpcOwner.rotation;

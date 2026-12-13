@@ -1,4 +1,7 @@
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
+using Microsoft.Xna.Framework;
 using RemnantOfTheAncientsMod.Common;
 using RemnantOfTheAncientsMod.Common.RemPlayer;
 using RemnantOfTheAncientsMod.Common.UtilsTweaks;
@@ -18,8 +21,8 @@ using static RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos.TuxoniteEnc
 namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos
 {
     [ExtendsFromMod("FargowiltasSouls")]
-    public class ForceOfRemants : ModItem
-	{
+    public class ForceOfRemants : BaseForce
+    {
         public override bool IsLoadingEnabled(Mod mod)
         {
             return ModLoader.TryGetMod("FargowiltasSouls", out Mod FargosSoulMod) != null;
@@ -45,6 +48,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos
         int CritBonus = 50;
 
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(SpeedBonus, DamageReduction, CritBonus);
+
         [JITWhenModsEnabled("FargowiltasSouls")]
         public override void UpdateAccessory(Player player, bool hideVisual)
 		{
@@ -58,10 +62,12 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos
             player.GetModPlayer<RemnantPlayer>().AllClassBuffInflict.Add(BuffID.Electrified); 
        
         }
-        public override void ModifyTooltips(List<TooltipLine> tooltips)
+
+        [JITWhenModsEnabled("FargowiltasSouls")]
+        public override void SafeModifyTooltips(List<TooltipLine> tooltips)
         {
             Utils1.FindAndReplaceTooltip(tooltips, "&0", Utils1.TooltipHotkeyString(FargosKeybindSystem.ToggNightTp),"Tooltip1");  
-            base.ModifyTooltips(tooltips);
+            base.SafeModifyTooltips(tooltips);
         }
 
         public override void AddRecipes()

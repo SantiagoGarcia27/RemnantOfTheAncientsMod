@@ -25,6 +25,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos
         {
             return ModLoader.TryGetMod("FargowiltasSouls", out Mod FargosSoulMod) != null;
         }
+
         [ExtendsFromMod("FargowiltasSouls")]
         public class NightEffect : AccessoryEffect
         {

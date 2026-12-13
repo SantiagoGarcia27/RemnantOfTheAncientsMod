@@ -1347,8 +1347,9 @@ namespace RemnantOfTheAncientsMod.Common
                 recipe.RemoveIngredient(ItemID.SuperHealingPotion);
                 recipe.AddIngredient(ModContent.ItemType<UltraHealtingPotion>());
             }
-        } 
+        }
 
+        [JITWhenModsEnabled("FargowiltasSouls")]
         public void ModifyFargosRecipe(Recipe recipe)
         {
             if (recipe.TryGetResult(CallUtils.TryGetItemFromMod(RemnantOfTheAncientsMod.FargosSoulMod, "MasochistSoul"), out _))
