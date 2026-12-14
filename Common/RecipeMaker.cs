@@ -1327,10 +1327,6 @@ namespace RemnantOfTheAncientsMod.Common
                 recipe.RemoveTile(TileID.MythrilAnvil);
                 recipe.AddTile(TileID.Anvils);
             }
-            if (recipe.TryGetResult(ModContent.ItemType<Horizon>(), out _))
-            {
-                recipe.AddIngredient(CallUtils.TryGetItemFromMod(RemnantOfTheAncientsMod.CalamityMod, "AuricBar"), 5);
-            }
             if (recipe.TryGetResult(CallUtils.TryGetItemFromMod(RemnantOfTheAncientsMod.CalamityMod, "ElementalGauntlet"), out _))
             {
                 recipe.RemoveIngredient(ItemID.FireGauntlet);
