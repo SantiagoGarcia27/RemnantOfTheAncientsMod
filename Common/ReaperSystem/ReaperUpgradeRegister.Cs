@@ -5,6 +5,7 @@ public class ReaperUpgradeRegister
 {
     public int npcType { get; set; }
     public int itemType { get; set; }
+    public int NpcTextureType { get; set; }
     public float Progression { get; set; }
     public SoulCategory Category { get; set; }
     public float MaxValue = 1f;

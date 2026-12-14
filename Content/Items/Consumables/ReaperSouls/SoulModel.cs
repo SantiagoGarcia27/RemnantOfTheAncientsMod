@@ -17,6 +17,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Consumables.ReaperSouls
         private static readonly Color rarityColorTwo = new(191, 187, 187);
         public abstract Mod ItemMod { get; }
         public abstract int NpcType { get; }
+        public virtual int NpcTextureType => NpcType; 
         public virtual float MaxValue => 1f;
         public virtual float Increment => 1f;
         public virtual float Progression => 1f;
@@ -75,7 +76,8 @@ namespace RemnantOfTheAncientsMod.Content.Items.Consumables.ReaperSouls
                 npcType = NpcType,
                 MaxValue = MaxValue,
                 Increment = Increment,
-                Progression = Progression
+                Progression = Progression,
+                NpcTextureType = NpcTextureType
             };
 
             ListUtils.AddSecure(ref Reaper.soulData, register);

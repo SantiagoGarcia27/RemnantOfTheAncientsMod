@@ -4,6 +4,7 @@ using RemnantOfTheAncientsMod.Common.UI;
 using SangarUtilities.Common.UtilsTweaks;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -13,24 +14,21 @@ namespace RemnantOfTheAncientsMod.Common.ReaperSystem.ReaperUI
 {
     public class ReaperSoulUIExtras : ModSystem
     {
-        public static Dictionary<Mod, Dictionary<int, UIHoverImageButton>> Buttons = [];  
+        public static Dictionary<Mod, Dictionary<int, UIHoverImageButton>> Buttons = [];
+
         public static Asset<Texture2D> GetBossHead(NPC npc)
         {
+            ReaperUpgradeRegister register = Reaper.soulData.FirstOrDefault(s => s.npcType == npc.type);
+            int textureType = register?.NpcTextureType ?? npc.type;
 
-            ModLoader.TryGetMod("CalamityMod", out Mod CalamityMod);
+            int index = NPCID.Sets.BossHeadTextures[textureType];
 
-            int index = -1;
-            try
-            {
-                index = NPCID.Sets.BossHeadTextures[npc.type];
-            }
-            catch(Exception ex)
-            {
-                index = -1;
-            }
-            if (index == -1) return TextureAssets.NpcHeadBoss[1];
-            return TextureAssets.NpcHeadBoss[index];
+            if (index >= 0 && index < TextureAssets.NpcHeadBoss.Length)
+                return TextureAssets.NpcHeadBoss[index];
+
+            return TextureAssets.NpcHeadBoss[1];
         }
+
         public static bool SelectList(int npcId)
         {
             return Main.LocalPlayer.GetModPlayer<ReaperSoulsPlayer>().IsSoulLoaded(npcId);

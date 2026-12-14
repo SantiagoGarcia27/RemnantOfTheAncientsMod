@@ -30,9 +30,11 @@ namespace RemnantOfTheAncientsMod.Content.Items.Consumables.ReaperSouls
     {
         int SpeedBoost = 30;
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(SpeedBoost);
-          public override int NpcType => NPCID.KingSlime;
+        public override int NpcType => NPCID.KingSlime;
         public override Mod ItemMod => GetVanillaMod.Get("SangarUtilities");
         public override float Progression => 1f;
+        public override float MaxValue => SpeedBoost;
+        public override float Increment => 1f;
     }
     public class EyeOfCthulhuSoul : SoulModel
     {
@@ -117,6 +119,8 @@ namespace RemnantOfTheAncientsMod.Content.Items.Consumables.ReaperSouls
         public override int NpcType => NPCID.SkeletronPrime;
         public override Mod ItemMod => GetVanillaMod.Get("SangarUtilities");
         public override float Progression => 11f;
+        public override float MaxValue => 10;
+        public override float Increment => 1f;
     }
     public class DestroyerEnergyCell : SoulModel
     {
@@ -147,6 +151,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Consumables.ReaperSouls
         int DefenseBoost = 10;
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(DefenseBoost);
         public override int NpcType => NPCID.Golem;
+        public override int NpcTextureType => NPCID.GolemHead;
         public override Mod ItemMod => GetVanillaMod.Get("SangarUtilities");
         public override float Progression => 13f;
     }
@@ -171,6 +176,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Consumables.ReaperSouls
     public class MoonLordSoul : SoulModel
     {
         public override int NpcType => NPCID.MoonLordCore;
+        public override int NpcTextureType => NPCID.MoonLordHead;
         public override Mod ItemMod => GetVanillaMod.Get("SangarUtilities");
         public override float Progression => 18f;
     }

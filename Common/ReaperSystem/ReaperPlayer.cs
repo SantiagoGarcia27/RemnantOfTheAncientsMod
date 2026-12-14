@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 using RemnantOfTheAncientsMod.Common.Global.Items;
 using RemnantOfTheAncientsMod.Common.ReaperSystem;
 using RemnantOfTheAncientsMod.Common.RemPlayer;
@@ -10,6 +11,7 @@ using RemnantOfTheAncientsMod.Content.NPCs.Bosses.DesertAnnihilator;
 using RemnantOfTheAncientsMod.Content.NPCs.Bosses.FrozenAssaulter;
 using RemnantOfTheAncientsMod.Content.NPCs.Bosses.ITyrant;
 using RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms;
+using Stubble.Core.Classes;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
@@ -332,7 +334,7 @@ public class ReaperSoulsPlayer : ModPlayer
             string key = upgrade.UpgradeTagName;
 
             SoulsUpgradesLoaded.TryAdd(key, false);
-            SoulsUpgradesLoadedActive.TryAdd(key, 1f);
+            SoulsUpgradesLoadedActive.TryAdd(key, upgrade.MaxValue);
         }
     }
 
@@ -384,23 +386,56 @@ public class ReaperSoulsPlayer : ModPlayer
         }
     }
 
+    /* public override void LoadData(TagCompound tag)
+     {
+         foreach (string key in SoulsUpgradesLoaded.Keys)
+         {
+             if (tag.ContainsKey(key))
+             {
+                 SoulsUpgradesLoaded[key] = tag.GetBool(key);
+             }
+
+             string activeKey = key + "Active";
+             if (tag.ContainsKey(activeKey))
+             {
+                 object value = tag[activeKey];
+                 if (value is float floatValue) SoulsUpgradesLoadedActive[key] = floatValue;
+             }
+         }
+     }*/
+
     public override void LoadData(TagCompound tag)
     {
-        foreach (string key in SoulsUpgradesLoaded.Keys)
+        foreach (ReaperUpgradeRegister upgrade in Reaper.soulData)
         {
-            if (tag.ContainsKey(key))
-            {
-                SoulsUpgradesLoaded[key] = tag.GetBool(key);
-            }
+            string key = upgrade.UpgradeTagName;
 
+            if (tag.ContainsKey(key)) SoulsUpgradesLoaded[key] = tag.GetBool(key);
+            else LoadOldKeys(upgrade,tag);
+            
             string activeKey = key + "Active";
-            if (tag.ContainsKey(activeKey))
-            {
-                object value = tag[activeKey];
-                if (value is float floatValue) SoulsUpgradesLoadedActive[key] = floatValue;
-            }
+            
+            if (tag.ContainsKey(activeKey)) SoulsUpgradesLoadedActive[key] = tag.GetFloat(activeKey);
         }
     }
+
+    private void LoadOldKeys(ReaperUpgradeRegister upgrade, TagCompound tag)
+    {
+        string oldKey = upgrade.npcType + "ReaperUpgrade";
+        string key = upgrade.UpgradeTagName;
+
+        if (upgrade.npc.ModNPC?.Mod.Name == "CalamityMod")
+        {
+            oldKey = upgrade.npc.ModNPC.GetType().Name + "ReaperUpgrade";
+        }
+
+        string oldActiveKey = oldKey + "Active";
+
+        if (tag.ContainsKey(oldKey)) SoulsUpgradesLoaded[key] = tag.GetBool(oldKey);
+
+        if (tag.ContainsKey(oldActiveKey)) SoulsUpgradesLoadedActive[key] = tag.GetFloat(oldActiveKey);
+    }
+
     public override void SyncPlayer(int toWho, int fromWho, bool newPlayer)
     {
         SendSoulState(toWho, fromWho);
@@ -427,38 +462,6 @@ public class ReaperSoulsPlayer : ModPlayer
         packet.Send(toWho, fromWho);
     }
 
-
-    public static int GetIndexFromLoadedBossById(int id)
-    {
-        switch (id)
-        {
-            case NPCID.KingSlime: return 0;
-            case NPCID.EyeofCthulhu: return 1;
-            case NPCID.BrainofCthulhu: return 2;
-            case NPCID.QueenBee: return 3;
-            case NPCID.SkeletronHead: return 4;
-            case NPCID.Deerclops: return 5;
-            case NPCID.WallofFlesh: return 6;
-            case NPCID.QueenSlimeBoss: return 7;
-            case NPCID.SkeletronPrime: return 8;
-            case NPCID.Spazmatism: return 9;
-            case NPCID.Retinazer: return 10;
-            case NPCID.TheDestroyer: return 11;
-            case NPCID.Plantera: return 12;
-            case NPCID.Golem: return 13;
-            case NPCID.HallowBoss: return 14;
-            case NPCID.DukeFishron: return 15;
-            case NPCID.CultistBoss: return 16;
-            case NPCID.MoonLordCore: return 17;
-            default:
-                
-                if(id == NPCType<DesertAnnihilator>()) return 18;
-                else if (id == NPCType<FrozenAssaulter>()) return 19;
-                else if (id == NPCType<InfernalTyrantHead>()) return 20;
-                return -1;
-        }
-    }
-    
     public bool AllSoulsAreActive()
     {
         if(SoulsUpgradesLoaded.ContainsValue(false)) return false;
