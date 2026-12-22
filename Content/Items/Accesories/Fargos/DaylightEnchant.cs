@@ -21,7 +21,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos
     [ExtendsFromMod("FargowiltasSouls")]
     public class DaylightEnchant : BaseEnchant
     {
-
+        public override string Texture => GetType().FullName.Replace('.', '/');
         public override bool IsLoadingEnabled(Mod mod) => ModLoader.TryGetMod("FargowiltasSouls", out _);
         public override void SetStaticDefaults()
 		{

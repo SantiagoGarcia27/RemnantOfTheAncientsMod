@@ -21,6 +21,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos
     [ExtendsFromMod("FargowiltasSouls")]
     public class NightEnchant : BaseEnchant
     {
+        public override string Texture => GetType().FullName.Replace('.', '/');
         public override bool IsLoadingEnabled(Mod mod)
         {
             return ModLoader.TryGetMod("FargowiltasSouls", out Mod FargosSoulMod) != null;

@@ -39,6 +39,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories
             .AddIngredient(ItemID.LifeCrystal, 10)
             .AddIngredient(ItemID.SoulofNight, 10)
             .AddTile(TileID.MythrilAnvil)
+            .AddCondition(Condition.InMasterMode)
             .Register(); 
         }
 

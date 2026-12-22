@@ -1,6 +1,6 @@
 using FargowiltasSouls;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using Microsoft.Xna.Framework;
 using SangarUtilities.Common.UtilsTweaks;
 using System;

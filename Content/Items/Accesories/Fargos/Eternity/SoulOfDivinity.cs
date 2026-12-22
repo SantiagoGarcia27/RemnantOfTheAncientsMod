@@ -1,8 +1,10 @@
-using FargowiltasSouls.Content.Items.Accessories.Masomode;
+using FargowiltasSouls;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using RemnantOfTheAncientsMod.Common.Global;
 using RemnantOfTheAncientsMod.Common.ModCompativilitie.Fargos;
 using RemnantOfTheAncientsMod.Common.RemPlayer;
@@ -22,15 +24,23 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos.Eternity
     [AutoloadEquip(EquipType.Wings)]
 	public class SoulOfDivinity : FlightMasteryWings
 	{
-		public override bool IsLoadingEnabled(Mod mod) => ModLoader.TryGetMod("FargowiltasSouls", out Mod FargosSoulMod);
+        public override string Texture => GetType().FullName.Replace('.', '/');
+        public override bool IsLoadingEnabled(Mod mod) => ModLoader.TryGetMod("FargowiltasSouls", out Mod FargosSoulMod);
         public override bool Eternity => true;
-        public override int NumFrames => 10;
+        private const int NumFrames = 10;
+        // public override int NumFrames => 10;
         public static int WingSlotID { get; private set; }
 
 		public override void SetStaticDefaults()
 		{
 			base.SetStaticDefaults();
-			WingSlotID = Item.wingSlot;
+
+            Item.channel = true;
+            Item.autoReuse = true;
+            Item.useTime = 20;
+            Item.useAnimation = 20;
+
+            WingSlotID = Item.wingSlot;
 			Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 10,false));
 			ItemID.Sets.AnimatesAsSoul[Item.type] = true;
 		}
@@ -66,6 +76,12 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos.Eternity
 		{
 			return ModContent.GetInstance<EternitySoul>().PreDrawTooltipLine(line,ref yOffset);   
         }
+
+        public override bool CanUseItem(Player player)
+        {
+            return SandsofTime.CanUse(player);
+        }
+
         public override void SetDefaults()
 		{
 			base.SetDefaults();
@@ -82,6 +98,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos.Eternity
 
 		public override void UseItemFrame(Player player)
 		{
+			SandsofTime.Use(player);
 			SandsofTime.Use(player);
 		}
 
@@ -107,7 +124,53 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos.Eternity
             player.AddEffect<GodModeEffect>(Item);
         }
 
-		public override void AddRecipes()
+        public override bool WingUpdate(Player player, bool inUse)
+        {
+            if (inUse)
+            {
+                player.FargoSouls().wingFrameX = 0;
+
+                if (++player.wingFrameCounter >= 4)
+                {
+                    player.wingFrameCounter = 0;
+                    player.wingFrame = (player.wingFrame + 1) % NumFrames;
+                }
+            }
+            else
+            {
+                player.FargoSouls().wingFrameX = 1;
+                player.wingFrameCounter = 0;
+                player.wingFrame = player.velocity.Y != 0f ? 1 : 0;
+            }
+
+            return true;
+        }
+
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            Player player = drawInfo.drawPlayer;
+            Texture2D texture = drawData.texture;
+
+            int frameX = Main.gameMenu || player.mount.Active ? 1 : player.FargoSouls().wingFrameX;
+
+            int width = texture.Width / 2;
+            int height = texture.Height / NumFrames;
+
+            Rectangle frame = new(frameX * width, System.Math.Clamp(player.wingFrame, 0, NumFrames - 1) * height, width, height);
+
+            Vector2 position = drawData.position + new Vector2(0f, -8f * player.gravDir);
+
+            DrawData data = new(texture, position, frame, Color.White * (1f - drawInfo.shadow), player.bodyRotation, new Vector2(width / 2f, height / 2f), 1f, drawInfo.playerEffect, 0f)
+            {
+                shader = drawInfo.cWings
+            };
+
+            drawInfo.DrawDataCache.Add(data);
+
+            return false;
+        }
+
+        public override void AddRecipes()
 		{
 			CreateRecipe()
 			.AddIngredient<The_Legion>()

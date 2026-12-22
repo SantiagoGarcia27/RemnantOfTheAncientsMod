@@ -23,6 +23,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos
     [ExtendsFromMod("FargowiltasSouls")]
     public class ForceOfRemants : BaseForce
     {
+        public override string Texture => GetType().FullName.Replace('.', '/');
         public override bool IsLoadingEnabled(Mod mod)
         {
             return ModLoader.TryGetMod("FargowiltasSouls", out Mod FargosSoulMod) != null;
@@ -48,6 +49,8 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos
         int CritBonus = 50;
 
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(SpeedBonus, DamageReduction, CritBonus);
+
+        public override float DrawScaleMultiplier => 1f;
 
         [JITWhenModsEnabled("FargowiltasSouls")]
         public override void UpdateAccessory(Player player, bool hideVisual)
