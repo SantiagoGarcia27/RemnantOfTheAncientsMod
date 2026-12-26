@@ -1,13 +1,14 @@
 using Microsoft.Xna.Framework;
+using RemnantOfTheAncientsMod.Common.RemPlayer;
+using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using RemnantOfTheAncientsMod.Content.Buffs.Buffs.Minions;
+using RemnantOfTheAncientsMod.Content.Buffs.Debuff;
+using RemnantOfTheAncientsMod.Content.Dusts;
 using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static Terraria.ModLoader.ModContent;
-using RemnantOfTheAncientsMod.Content.Dusts;
-using RemnantOfTheAncientsMod.Content.Buffs.Debuff;
-using RemnantOfTheAncientsMod.Content.Buffs.Buffs.Minions;
-using RemnantOfTheAncientsMod.Common.UtilsTweaks;
 
 namespace RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms
 {
@@ -32,15 +33,15 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms
             Projectile.friendly = true;
             Projectile.minionSlots = 0.5f;
             Projectile.alpha = 75;
-            Projectile.aiStyle = 26;
+            Projectile.aiStyle = ProjAIStyleID.Pet;
             Projectile.timeLeft = 18000;
             Projectile.penetrate = -1;
             Projectile.timeLeft *= 5;
             Projectile.minion = true;
-            AIType = 266;
+            AIType = ProjectileID.BabySlime;
             Projectile.tileCollide = false;
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 10;//23
+            Projectile.localNPCHitCooldown = 10;
         }
 
 
@@ -61,7 +62,7 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
-            RemnantPlayer Modplayer = player.RemnantOfTheAncientsMod();   
+            RemnantPlayer Modplayer = player.RemnantOfTheAncients();   
             if (!CheckActive(player)) return;
             if (dust == 0f)
             {

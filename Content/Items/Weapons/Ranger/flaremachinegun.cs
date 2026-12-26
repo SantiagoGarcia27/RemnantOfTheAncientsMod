@@ -1,12 +1,11 @@
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.Localization;
 using Microsoft.Xna.Framework;
+using RemnantOfTheAncientsMod.Content.Projectiles.Ranger;
+using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Creative;
-using RemnantOfTheAncientsMod.Content.Projectiles.Ranger;
-using System;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Ranger
 {
@@ -22,8 +21,8 @@ namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Ranger
         {
             Item.damage = 29;
             Item.DamageType = DamageClass.Ranged;
-            Item.width = 60;
-            Item.height = 40;
+            Item.width = 48;
+            Item.height = 32;
             Item.useTime = 6;
             Item.useAnimation = 6;
             Item.useStyle = ItemUseStyleID.Shoot;
@@ -49,14 +48,11 @@ namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Ranger
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             type = ModContent.ProjectileType<SuperFlare>();
-            //velocity = new Vector2(velocity.X, velocity.Y).RotatedByRandom(MathHelper.ToRadians(10));
-            //position.Y += (float)Math.Cos(wave) *32;
-
-
-            Projectile.NewProjectile(source, position, velocity, type, damage, knockback);
-            var a = Projectile.NewProjectile(source, position, velocity, type, damage, knockback);
+        
+            Projectile.NewProjectile(source, position, velocity, type, damage, knockback, Owner:player.whoAmI);
+            var a = Projectile.NewProjectile(source, position, velocity, type, damage, knockback, Owner: player.whoAmI);
             Main.projectile[a].ai[2] = 1;
-            a = Projectile.NewProjectile(source, position, velocity, type, damage, knockback);
+            a = Projectile.NewProjectile(source, position, velocity, type, damage, knockback, Owner: player.whoAmI);
             Main.projectile[a].ai[2] = -1;
             return false;
         }

@@ -1,10 +1,7 @@
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Localization;
-using RemnantOfTheAncientsMod.Content.Items.Items;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Tools
 {
@@ -22,7 +19,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Tools
 		{
 			Item.damage = 9;
 			Item.DamageType = DamageClass.Melee;
-			Item.width = 40;
+			Item.width = 42;
 			Item.height = 40;
 			Item.useTime = 15;
 			Item.useAnimation = 23;

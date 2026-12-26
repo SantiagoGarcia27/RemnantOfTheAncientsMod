@@ -1,11 +1,10 @@
-using Terraria.ID;
 using Microsoft.Xna.Framework;
+using RemnantOfTheAncientsMod.Content.Projectiles.Melee;
 using Terraria;
-using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
 using Terraria.DataStructures;
-using RemnantOfTheAncientsMod.Projectiles.Melee;
-using RemnantOfTheAncientsMod.Content.Items.Items;
+using Terraria.GameContent.Creative;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Melee
 {
@@ -18,7 +17,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Melee
         public override void SetDefaults()
         {
             Item Base = new Item(ItemID.FieryGreatsword);
-            Item.damage = Base.damage + 5;
+            Item.damage = Base.damage;
             Item.DamageType = DamageClass.Melee;
             Item.width = 130;
             Item.height = 160;
@@ -31,7 +30,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Melee
             Item.UseSound = SoundID.Item45;
             Item.autoReuse = true;
             Item.value = Base.value;
-            Item.shoot = ModContent.ProjectileType<MoltenGrassSwordLeaft>();          
+            Item.shoot = ModContent.ProjectileType<MoltenLeaftBlade>();          
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
@@ -44,7 +43,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Melee
             target.AddBuff(BuffID.Poisoned, 40);
             if (RemnantOfTheAncientsMod.ParticleMeter(4) != 0)
             {
-                Projectile.NewProjectile(Projectile.GetSource_None(), target.position, new Vector2(0f, 0f), ProjectileID.DaybreakExplosion, damageDone / 10, 0);
+                Projectile.NewProjectile(Terraria.Entity.GetSource_None(), target.position, new Vector2(0f, 0f), ProjectileID.DaybreakExplosion, damageDone / 10, 0);
             }
         }
         public override void MeleeEffects(Player player, Rectangle hitbox)
@@ -58,7 +57,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Melee
             CreateRecipe()
             .AddIngredient(ItemID.FieryGreatsword, 1)
             .AddIngredient(ItemID.BladeofGrass, 1)
-            .AddIngredient<BoneBar>(2)
+            .AddRecipeGroup("anyCorruptBossScale", 5)
             .AddTile(TileID.Hellforge)
             .Register();
         }

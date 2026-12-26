@@ -1,9 +1,6 @@
 using Microsoft.Xna.Framework;
-using RemnantOfTheAncientsMod.Common.UtilsTweaks;
-using RemnantOfTheAncientsMod.Content.Buffs.Buffs.Minions;
-using RemnantOfTheAncientsMod.Content.Projectiles.BossProjectiles.Frozen;
 using RemnantOfTheAncientsMod.Content.Projectiles.Multiclass;
-using RemnantOfTheAncientsMod.Content.Projectiles.Summon.Summon.Minioms;
+using RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms;
 using System;
 using Terraria;
 using Terraria.ID;
@@ -31,7 +28,7 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Ranger
             Projectile.height = 32;
             Projectile.friendly = true;
             Projectile.minion = true;
-            Projectile.minionSlots = 1;
+            Projectile.minionSlots = 0;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 18000;
             Projectile.tileCollide = false;

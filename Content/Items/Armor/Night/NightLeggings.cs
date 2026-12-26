@@ -1,10 +1,10 @@
+using RemnantOfTheAncientsMod.Content.Items.Items;
+using SangarUtilities.Common.UtilsTweaks;
 using Terraria;
-using Terraria.ModLoader;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.GameContent.Creative;
-using RemnantOfTheAncientsMod.Content.Items.Items;
-using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using Terraria.ModLoader;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Armor.Night
 {
@@ -41,13 +41,13 @@ namespace RemnantOfTheAncientsMod.Content.Items.Armor.Night
 				 .AddIngredient(ItemID.JunglePants)
 				 .AddIngredient(ItemID.NecroGreaves)
 				 .AddIngredient(ItemID.MoltenGreaves)
-				 .AddIngredient(SangarUtilities.Common.CallUtils.GetItemFromMod(RemnantOfTheAncientsMod.CalamityMod, "PurifiedGel"), 5)
+				 .AddIngredient(CallUtils.TryGetItemFromMod(RemnantOfTheAncientsMod.CalamityMod, "PurifiedGel"), 5)
 				 .AddTile(TileID.DemonAltar)
 				 .Register();
 
 				CreateRecipe()
 				.AddIngredient(ModContent.ItemType<NightBar>(), 13)
-				.AddIngredient(SangarUtilities.Common.CallUtils.GetItemFromMod(RemnantOfTheAncientsMod.CalamityMod, "PurifiedGel"), 5)
+				.AddIngredient(CallUtils.TryGetItemFromMod(RemnantOfTheAncientsMod.CalamityMod, "PurifiedGel"), 5)
 				.AddTile(TileID.DemonAltar)
 				.Register();
 			}

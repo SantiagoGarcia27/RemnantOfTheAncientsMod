@@ -1,9 +1,9 @@
+using RemnantOfTheAncientsMod.Common.RemPlayer;
+using RemnantOfTheAncientsMod.Content.Buffs.Buffs.Minions;
+using RemnantOfTheAncientsMod.Content.Projectiles.BossProjectiles.Frozen;
 using Terraria;
 using Terraria.ID;
 using static Terraria.ModLoader.ModContent;
-using RemnantOfTheAncientsMod.Content.Projectiles.Summon.Summon.Minioms;
-using RemnantOfTheAncientsMod.Content.Buffs.Buffs.Minions;
-using RemnantOfTheAncientsMod.Content.Projectiles.BossProjectiles.Frozen;
 
 namespace RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms
 {
@@ -11,12 +11,10 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms
     {
         public override void SetStaticDefaults()
         {
-           // //DisplayName.SetDefault("Baby Frozen Assaulter Minion");
-
             Main.projFrames[Projectile.type] = 6;
             Main.projPet[Projectile.type] = true;
             ProjectileID.Sets.MinionSacrificable[Projectile.type] = true;
-            ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true; //This is necessary for right-click targeting
+            ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
         }
 
         public override void SetDefaults()
@@ -55,7 +53,6 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms
             if (modPlayer.FrozenMinion)
             { // Make sure you are resetting this bool in ModPlayer.ResetEffects. See ExamplePlayer.ResetEffects
                 Projectile.timeLeft = 2;
-
             }
         }
         public override void SelectFrame()

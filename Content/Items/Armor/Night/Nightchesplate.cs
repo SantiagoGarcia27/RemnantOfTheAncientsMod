@@ -1,10 +1,10 @@
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.Localization;
 using RemnantOfTheAncientsMod.Content.Items.Items;
+using SangarUtilities.Common.UtilsTweaks;
+using Terraria;
 using Terraria.GameContent.Creative;
-using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Armor.Night
 {
@@ -32,8 +32,8 @@ namespace RemnantOfTheAncientsMod.Content.Items.Armor.Night
 			player.buffImmune[BuffID.Shine] = true;
 			player.buffImmune[BuffID.Burning] = true;
 			player.buffImmune[BuffID.BrokenArmor] = true;
-			player.statManaMax2 += 20;
-			player.statLifeMax2 += 50;
+			player.statManaMax2 += manaBonus;
+			player.statLifeMax2 += lifeBonus;
 		}
 
 		public override void AddRecipes()
@@ -45,13 +45,13 @@ namespace RemnantOfTheAncientsMod.Content.Items.Armor.Night
                  .AddIngredient(ItemID.JungleShirt)
                  .AddIngredient(ItemID.NecroGreaves)
                  .AddIngredient(ItemID.MoltenBreastplate)
-                 .AddIngredient(SangarUtilities.Common.CallUtils.GetItemFromMod(RemnantOfTheAncientsMod.CalamityMod, "PurifiedGel"), 5)
+                 .AddIngredient(CallUtils.TryGetItemFromMod(RemnantOfTheAncientsMod.CalamityMod, "PurifiedGel"), 5)
                  .AddTile(TileID.DemonAltar)
                  .Register();
 
                 CreateRecipe()
 				.AddIngredient(ModContent.ItemType<NightBar>(), 20)
-                .AddIngredient(SangarUtilities.Common.CallUtils.GetItemFromMod(RemnantOfTheAncientsMod.CalamityMod, "PurifiedGel"), 5)
+                .AddIngredient(CallUtils.TryGetItemFromMod(RemnantOfTheAncientsMod.CalamityMod, "PurifiedGel"), 5)
 				.AddTile(TileID.DemonAltar)
                 .Register();
             }

@@ -1,10 +1,8 @@
 using RemnantOfTheAncientsMod.Content.Items.Items;
-using RemnantOfTheAncientsMod.Content.Tiles;
+using RemnantOfTheAncientsMod.Content.Tiles.Tuxonite;
 using Terraria.GameContent.Creative;
-using Terraria.Localization;
 using Terraria.ID;
 using Terraria.ModLoader;
-using RemnantOfTheAncientsMod.Content.Tiles.Tuxonite;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Placeables.Furniture
 {

@@ -1,11 +1,14 @@
-﻿using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.Localization;
-using Terraria.GameContent.Creative;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using RemnantOfTheAncientsMod.Common;
 using RemnantOfTheAncientsMod.Common.Global;
+using RemnantOfTheAncientsMod.Common.ReaperSystem;
+using RemnantOfTheAncientsMod.Common.RemPlayer;
 using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using Terraria;
+using Terraria.GameContent.Creative;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Accesories
 {
@@ -14,15 +17,31 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories
         private static readonly Color rarityColorOne = GetReaperColor(1);
 
         private static readonly Color rarityColorTwo = GetReaperColor(2);
+
+        int damageBonus = 50;
+        int meleeSizeBonus = 150;
+        int minionBonus = 1;
+        int manaBonus = 20;
+        int ammoSaveBonus = 20;
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(damageBonus, meleeSizeBonus, minionBonus,manaBonus,ammoSaveBonus);
         public override void SetStaticDefaults()
         {
             CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetModPlayer<ReaperPlayer>().ChaliceOn = true;
-            player.GetModPlayer<ReaperEffectsPlayer>().ReaperSoulsBoost(Item);
-            player.GetModPlayer<ReaperEffectsPlayer>().ReaperSoulsBoost();
+            if (Reaper.ReaperMode)
+            {
+                player.GetDamage(DamageClass.Generic) += 0.50f;
+
+                player.maxMinions += minionBonus;
+                player.statManaMax2 += manaBonus;
+                player.GetModPlayer<RemnantPlayer>().NotConsumeAmmoChance = ammoSaveBonus;
+
+                player.GetModPlayer<ReaperPlayer>().ChaliceOn = true;
+                player.GetModPlayer<ReaperEffectsPlayer>().ReaperSoulsBoost(Item);
+                player.GetModPlayer<ReaperEffectsPlayer>().ReaperSoulsBoost();
+            }
         } 
         public override void SetDefaults()
         {
@@ -30,7 +49,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories
             Item.width = 30;
             Item.accessory = true;
             Item.GetGlobalItem<CustomTooltip>().customRarity = CustomRarity.Reaper;
-            Item.GetGlobalItem<CustomTooltip>().ReaperAccesories = true;
+            Item.GetGlobalItem<CustomTooltip>().ReaperItem = true;
         }
         public override void AddRecipes() => CreateRecipe().AddTile(TileID.DemonAltar).Register();
         internal static Color GetRarityColor() => Utils1.ColorSwap(rarityColorOne, rarityColorTwo, 3f);

@@ -2,7 +2,7 @@
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 
-namespace RemnantOfTheAncientsMod
+namespace RemnantOfTheAncientsMod.Common.Configs
 {
     public class ConfigServer : ModConfig
     {
@@ -31,8 +31,14 @@ namespace RemnantOfTheAncientsMod
         [DefaultValue(true)]
         public bool VanillaWeaponsChangesConf { get; set; }
 
+        [DefaultValue(true)]
+        public bool BootFastFallConf { get; set; }
+
         [DefaultValue(false)]
         public bool BowReworkConf { get; set; }
+
+        [DefaultValue(true)]
+        public bool BossIntros { get; set; }
 
         [SliderColor(11, 181, 176, 29)]
         [Range(0f, 2f)]
@@ -46,12 +52,22 @@ namespace RemnantOfTheAncientsMod
         [Range(0f, 9999f)]
         [Increment(100f)]
         [DrawTicks]
-        [DefaultValue(999f)]
+        [DefaultValue(9999f)]
        // [//Tooltip("Defines the max stack of items")]
         public float MaxItemStackConf { get; set; }
         #endregion
 
 
+        #region tweaks
+
+        [SliderColor(11, 181, 176, 29)]
+        [Range(1f, 20f)]
+        [Increment(1f)]
+        [DrawTicks]
+        [DefaultValue(10f)]
+        public float FastExtractinatorConf { get; set; }
+
+        #endregion
         //[Label("?")]
         //[SliderColor(11, 181, 176, 29)]
         //[Range(1f, 200f)]

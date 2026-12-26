@@ -1,12 +1,10 @@
-using System;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using RemnantOfTheAncientsMod.Common.ModCompativilitie;
-using RemnantOfTheAncientsMod.World;
+using RemnantOfTheAncientsMod.Common.ReaperSystem;
+using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -17,20 +15,18 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Melee
     {
         public override void SetDefaults()
         {
-            Projectile.width = 36;       //projectile width
-            Projectile.height = 36;  //projectile height
-            Projectile.friendly = true;      //make that the projectile will not damage you
-            Projectile.DamageType = DamageClass.Melee;          // 
-            Projectile.tileCollide = false;   //make that the projectile will be destroed if it hits the terrain
-            Projectile.penetrate = 1;      //how many NPC will penetrate
-            Projectile.timeLeft = 300;   //how many time this projectile has before disepire
-            Projectile.light = 1.75f;    // projectile light
+            Projectile.width = 36;
+            Projectile.height = 36;
+            Projectile.friendly = true;
+            Projectile.DamageType = DamageClass.Melee;      
+            Projectile.tileCollide = false;
+            Projectile.penetrate = 1;
+            Projectile.timeLeft = 300;
+            Projectile.light = 1.75f;
             Projectile.extraUpdates = 1;
-            Projectile.DamageType = DamageClass.Magic;
             Projectile.ignoreWater = true;
             Projectile.scale = 0.7f;
             Projectile.timeLeft = 1000;
-            //AIType = ProjectileID.InfluxWaver;
             Projectile.aiStyle = -1;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = -1;
@@ -41,7 +37,6 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Melee
         {
             Projectile.rotation = (float)Math.Atan2(Projectile.velocity.Y, Projectile.velocity.X) + 1.00f;
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.ToRadians(45f);
-            //GetAlpha(Color.Wheat);
         }
          public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
@@ -56,7 +51,7 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Melee
                     Vector2 projectilePos = target.Center + radius * new Vector2((float)Math.Cos(spacing * i), (float)Math.Sin(spacing * i));
                     Vector2 projectileVel = 10f * (target.Center - projectilePos).SafeNormalize(Vector2.Zero);
 
-                    int proj = Projectile.NewProjectile(Projectile.GetSource_None(), projectilePos, projectileVel, ModContent.ProjectileType<SpiritGemSword>(), damageDone / 3, hit.Knockback, Main.myPlayer, 2, 2);
+                    int proj = Projectile.NewProjectile(Terraria.Entity.GetSource_None(), projectilePos, projectileVel, ModContent.ProjectileType<SpiritGemSword>(), damageDone / 3, hit.Knockback, Main.myPlayer, 2, 2);
                     float angle = (float)Math.Atan2(projectileVel.Y, projectileVel.X);
                     Main.projectile[proj].rotation = angle;
                 }
@@ -98,8 +93,15 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Melee
             base.PostDraw(lightColor);
         }
         public override bool PreDraw(ref Color lightColor)
-        {        
-            lightColor = Projectile.ai[1] switch
+        {
+            if (Projectile.ai[1] == -1)
+                lightColor = Main.DiscoColor;
+            else
+            {
+                Color c = Utils1.GetColorByID((int)Projectile.ai[1]);
+                lightColor = c;
+            }
+          /*  lightColor = Projectile.ai[1] switch
             {
                 0 => Color.Yellow,
                 1 => Color.Violet,
@@ -110,7 +112,7 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Melee
                 6 => new Color(Main.DiscoColor.R, Main.DiscoColor.G, Main.DiscoColor.B),
                 7 => Color.SandyBrown,
                 _ => Color.Black,
-            };
+            };*/
             return true;
         }
         public static Color GetRGeodeColor(int x)

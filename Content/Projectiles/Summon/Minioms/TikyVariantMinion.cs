@@ -1,14 +1,13 @@
 using Microsoft.Xna.Framework;
+using RemnantOfTheAncientsMod.Common.RemPlayer;
+using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using RemnantOfTheAncientsMod.Content.Dusts;
 using System;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static Terraria.ModLoader.ModContent;
-using RemnantOfTheAncientsMod.Content.Dusts;
-using RemnantOfTheAncientsMod.Content.Buffs.Debuff;
-using RemnantOfTheAncientsMod.Content.Buffs.Buffs.Minions;
-using RemnantOfTheAncientsMod.Common.UtilsTweaks;
-using Terraria.DataStructures;
 
 namespace RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms
 {
@@ -18,14 +17,11 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms
 
         public override void SetStaticDefaults()
         {
-           // //DisplayName.SetDefault("Baby Desert Aniquilator Minion");
             Main.projFrames[Projectile.type] = 15;
 
             Main.projPet[Projectile.type] = true;
             ProjectileID.Sets.MinionSacrificable[Projectile.type] = true;
             ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
-            //ProjectileID.Sets.CountsAsHoming[Projectile.type] = true;
-            //AIType = ProjectileID.BabySlime;
         }
 
         public sealed override void SetDefaults()
@@ -37,12 +33,12 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms
             Projectile.friendly = true;
             Projectile.minionSlots = 1f;
             Projectile.alpha = 75;
-            Projectile.aiStyle = 67;
+            Projectile.aiStyle = ProjAIStyleID.CommonFollow;
             Projectile.timeLeft = 18000;
             Projectile.penetrate = -1;
             Projectile.timeLeft *= 5;
             Projectile.minion = true;
-            AIType = 393;
+            AIType = ProjectileID.OneEyedPirate;
             Projectile.tileCollide = false;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 7;//23
@@ -59,23 +55,6 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms
             return true;
         }
 
-        /*	public override void AI()
-            {
-                Player player = Main.player[Projectile.owner];
-
-                #region Active check
-                // This is the "active check", makes sure the minion is alive while the player is alive, and despawns if not
-                if (player.dead || !player.active)
-                {
-                    player.ClearBuff(BuffType<DesertMinionBuff>());
-                }
-                if (player.HasBuff(BuffType<DesertMinionBuff>()))
-                {
-                    Projectile.timeLeft = 2;
-                }
-                #endregion
-            }*/
-
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
             fallThrough = false;
@@ -84,12 +63,10 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
-            RemnantPlayer Modplayer = player.RemnantOfTheAncientsMod();
+            RemnantPlayer Modplayer = player.RemnantOfTheAncients();
             if (!CheckActive(player)) return;
             if (dust == 0f)
             {
-                //Projectile.spawnedPlayerMinionDamageValue = val.MinionDamage();
-                // Projectile.spawnedPlayerMinionProjectileDamageValue = Projectile.damage;
                 int num = 16;
                 for (int i = 0; i < num; i++)
                 {
@@ -102,12 +79,6 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms
                 }
                 dust += 1f;
             }
-            /* if (player.MinionDamage() != Projectile.Calamity().spawnedPlayerMinionDamageValue)
-             {
-                 int damage = (int)((float)Projectile.Calamity().spawnedPlayerMinionProjectileDamageValue / Projectile.Calamity().spawnedPlayerMinionDamageValue * val.MinionDamage());
-                 Projectile.damage = damage;
-             }*/
-            //   player.AddBuff(BuffType<DesertMinionBuff>(), 3600, true);  
         }
 
         private bool CheckActive(Player owner)

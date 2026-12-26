@@ -1,4 +1,3 @@
-using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using RemnantOfTheAncientsMod.Common.UtilsTweaks;
@@ -21,7 +20,7 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Ranger
 		{
 			Projectile.width = 60;
 			Projectile.height = 60;
-			Projectile.aiStyle = 1;
+			Projectile.aiStyle = ProjAIStyleID.Arrow;
 			Projectile.friendly = true;
 			Projectile.hostile = false;
 			Projectile.DamageType = DamageClass.Ranged;
@@ -39,7 +38,7 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Ranger
 		int MaxFrameCounter;
 		public override void AI()
 		{
-			MaxFrameCounter = (int)Utils1.FormatTimeToTick(0, 0, 0, 3) / Main.projFrames[Projectile.type];
+			MaxFrameCounter = Utils1.FormatTimeToTick(0, 0, 0, 3) / Main.projFrames[Projectile.type];
 			Projectile.velocity = Vector2.Zero;
 			if (Projectile.frameCounter++ % MaxFrameCounter == 0) 
 			{

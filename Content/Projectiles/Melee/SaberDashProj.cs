@@ -1,0 +1,111 @@
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using RemnantOfTheAncientsMod.Common.Global.Items.WeaponsModels;
+using RemnantOfTheAncientsMod.Common.RemPlayer;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace RemnantOfTheAncientsMod.Content.Projectiles.Melee
+{
+    public class SaberDashProj : ModProjectile
+	{
+        public override string Texture => getTextue();
+        public override void SetStaticDefaults()
+		{
+        }
+		public override void SetDefaults()
+		{
+            Item item = ContentSamples.ItemsByType[(int)Projectile.ai[2]];
+            Projectile.width = 22;
+			Projectile.height = 22;
+			Projectile.aiStyle = -1;
+			Projectile.friendly = true;
+			Projectile.penetrate = -1;
+			Projectile.timeLeft = 1000;
+			Projectile.tileCollide = false;
+			Projectile.hide = false;
+			Projectile.DamageType = DamageClass.Melee;
+
+        }
+
+		float counter = 0;
+		int counterMax = 0;
+        bool FullCharge = false;
+        public override void AI()
+		{
+			Player player = Main.player[Projectile.owner];
+            Item BaseItem = ContentSamples.ItemsByType[(int)Projectile.ai[2]];
+			
+
+            Projectile.Center = player.Center;
+
+			if (Main.mouseRightRelease && !Main.mouseRight)
+			{
+				Projectile.Kill();
+			}
+
+			if (!FullCharge && Projectile.rotation <= 2 && Projectile.rotation >= -2)
+			{
+				float chargeSpeedBonus = player.GetAttackSpeed(DamageClass.Melee);
+                counter += 0.02f * chargeSpeedBonus;
+				Projectile.rotation = counter * player.direction;
+            }
+			else
+			{
+				Color color = new(255, 255, 255);
+				if (!FullCharge)
+				{
+					Lighting.AddLight(Projectile.Center, TorchID.Bone);
+					Rectangle rectangle = new((int)(Projectile.Center.X - 10), (int)(Projectile.Center.Y - 10), 20, 20);
+					CombatText.NewText(rectangle, Color.Cyan, "!!!", true);
+					FullCharge = true;
+                }
+				else
+				{
+					Projectile.rotation = 2 * player.direction;
+                }
+
+				if (Main.mouseLeft)
+				{
+					DashPlayer.JumpDash(player, Projectile.ai[0], Projectile.ai[1]);
+					counter = 0;
+
+					Vector2 velocity = player.velocity * 0.9f;
+					velocity.Y = 0;
+
+                   
+
+                    Projectile.NewProjectile(Terraria.Entity.GetSource_None(), Projectile.Center, velocity, ModContent.ProjectileType<SwordSlash>(), Projectile.damage, Projectile.knockBack, Main.myPlayer, Projectile.ai[0], Projectile.ai[1]);
+                    SaberGlobalItem.DashEffect(player, (int)Projectile.ai[2]);
+                    Projectile.Kill();
+				}
+			}
+		}
+        public override bool? CanDamage()
+        {
+            return false;
+        }
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+			damageDone = 0;
+            base.OnHitNPC(target, hit, damageDone);
+        }
+
+        public string getTextue()
+		{
+            Item item = ContentSamples.ItemsByType[(int)Projectile.ai[2]];
+            string Texture = item.type < ItemID.Count ? "Terraria/Images/Item_" + item.type : ItemLoader.GetItem(item.type).Texture;
+			return Texture;
+        }
+
+        public override void PostDraw(Color lightColor)
+        {
+            Player player = Main.player[Projectile.owner];
+			SpriteEffects effect = player.direction == 1 ? SpriteEffects.FlipVertically : SpriteEffects.FlipVertically | SpriteEffects.FlipHorizontally;
+			Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
+			Main.spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation , texture.Size() * 0.5f, Projectile.scale, effect, 1f);
+            base.PostDraw(lightColor);
+        }
+    }
+}

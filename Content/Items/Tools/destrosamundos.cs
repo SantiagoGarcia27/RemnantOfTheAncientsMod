@@ -1,10 +1,9 @@
 using Microsoft.Xna.Framework;
+using RemnantOfTheAncientsMod.Content.Dusts;
 using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Localization;
-using RemnantOfTheAncientsMod.Content.Dusts;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Tools
 {
@@ -24,16 +23,16 @@ namespace RemnantOfTheAncientsMod.Content.Items.Tools
 		{
 			Item.damage = 290;
 			Item.DamageType = DamageClass.Melee;
-			Item.width = 40;
-			Item.height = 40;
+			Item.width = 54;
+			Item.height = 54;
 			Item.useTime = 2; //mientras mas alto sea el useTime mas lenta será el arma. Usa un bajo UseTime para que el arma sea Rapida
 			Item.useAnimation = 20;  //Animacion normal de Pico
 			Item.pick = 250; //Potencia de Pico. 
 			Item.axe = 025; //125% = 025
-			Item.useStyle = 1; //Dejar en 1 para que el personaje use el arma de forma normal
+			Item.useStyle = ItemUseStyleID.Swing; //Dejar en 1 para que el personaje use el arma de forma normal
 			Item.knockBack = 6; //Retroceso al golpear
 			Item.value = Item.sellPrice(gold: 7);
-			Item.rare = 10;
+			Item.rare = ItemRarityID.Red;
 			Item.UseSound = SoundID.Item1;
 			Item.autoReuse = true; //Autoutilizar.  No autoutilizar -> Cambiar por "false"
 			Item.useTurn = true;

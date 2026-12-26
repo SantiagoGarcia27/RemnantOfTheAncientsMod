@@ -1,9 +1,8 @@
 ﻿using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.Localization;
 using Terraria.GameContent.Creative;
-using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Accesories
 {
@@ -11,32 +10,20 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories
     {
         public override void SetStaticDefaults()
         {
-           // //DisplayName.SetDefault("Magic Wand");
-           // //DisplayName.AddTranslation(GameCulture.FromCultureName(GameCulture.CultureName.French), "Daguette magique");
-           // //DisplayName.AddTranslation(GameCulture.FromCultureName(GameCulture.CultureName.Spanish), "Vara Mágica");
-
-
-            //Tooltip.SetDefault(//Tooltip());
-
             CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
         }
-        //public static string //Tooltip()
-        //{
-        //    return LocalizationHelper.IncreasedDamageBy//Tooltip(15, DamageClass.Summon)
-        //            //+ "\n" + LocalizationHelper.IncreasedCritBy//Tooltip(10, DamageClass.Generic);
-        //}
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(15,10);
         public override void SetDefaults()
         {
-            Item.width = 10;
-            Item.height = 14;
+            Item.width = 24;
+            Item.height = 38;
             Item.value = Item.buyPrice(0, 2, 70, 72);
             Item.rare = ItemRarityID.Pink;
             Item.accessory = true;
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetDamage(DamageClass.Magic) *= 1.15f;
+            player.GetDamage(DamageClass.Magic) += .15f;
             player.GetCritChance(DamageClass.Magic) += 10;
         }
         public override void AddRecipes()

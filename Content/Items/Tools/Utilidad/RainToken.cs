@@ -2,9 +2,6 @@ using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Localization;
-using static Terraria.ModLoader.ModContent;
-using System;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Tools.Utilidad
 {
@@ -12,12 +9,6 @@ namespace RemnantOfTheAncientsMod.Content.Items.Tools.Utilidad
     {
         public override void SetStaticDefaults()
         {
-           // //DisplayName.SetDefault("Rain Token");
-           // //DisplayName.AddTranslation(GameCulture.FromCultureName(GameCulture.CultureName.French), "Jeton de pluie");
-           // //DisplayName.AddTranslation(GameCulture.FromCultureName(GameCulture.CultureName.Spanish), "Ficha de lluvia");
-            //Tooltip.SetDefault("Summons the rain");
-            //Tooltip.AddTranslation(GameCulture.FromCultureName(GameCulture.CultureName.French), "Invoque la pluie");
-            //Tooltip.AddTranslation(GameCulture.FromCultureName(GameCulture.CultureName.Spanish), "Convoca a la lluvia ");
             CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 99;
         }
 
@@ -25,11 +16,11 @@ namespace RemnantOfTheAncientsMod.Content.Items.Tools.Utilidad
         {
             Item.width = 20;
             Item.height = 20;
-            Item.rare = 5;
+            Item.rare = ItemRarityID.Pink;
             Item.useAnimation = 20;
             Item.useTime = 20;
             Item.maxStack = 99;
-            Item.useStyle = 4;
+            Item.useStyle = ItemUseStyleID.HoldUp;
             Item.UseSound = SoundID.Item60;
             Item.consumable = true;
         }
@@ -57,7 +48,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Tools.Utilidad
             Main.raining = false;
             Main.rainTime = 0;
             Main.maxRaining = 0f;
-            NetMessage.SendData(7);
+            NetMessage.SendData(MessageID.WorldData);
         }
 
         private static void RainOn()
@@ -83,7 +74,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Tools.Utilidad
             Main.rainTime = (int)(Main.rainTime * num3);
             RainStuff();
             Main.raining = true;
-            NetMessage.SendData(7);
+            NetMessage.SendData(MessageID.WorldData);
         }
 
         private static void RainStuff()

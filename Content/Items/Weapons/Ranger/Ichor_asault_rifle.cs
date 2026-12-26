@@ -1,0 +1,53 @@
+using Microsoft.Xna.Framework;
+using RemnantOfTheAncientsMod.Content.Projectiles.Ranger;
+using Terraria;
+using Terraria.GameContent.Creative;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Ranger
+{
+    public class Ichor_asault_rifle : ModItem
+    {
+        public override void SetStaticDefaults()
+        {
+
+            CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+        }
+        public override void SetDefaults()
+        {
+            Item.damage = 35;
+            Item.DamageType = DamageClass.Ranged;
+            Item.width = 64;
+            Item.height = 24;
+            Item.useTime = 10;
+            Item.useAnimation = 10;
+            Item.useStyle = ItemUseStyleID.Shoot;
+            Item.noMelee = true;
+            Item.knockBack = 5;
+            Item.value = 100000;
+            Item.rare = ItemRarityID.LightRed;
+            Item.UseSound = SoundID.Item36;
+            Item.autoReuse = true;
+            Item.shoot = ModContent.ProjectileType<HeavyIchorBullet>();
+            Item.shootSpeed = 100f;
+            //Item.useAmmo = AmmoID.Bullet;
+        }
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+        {
+          //  if (type == ProjectileID.Bullet) type = ProjectileID.IchorBullet;
+        }
+        public override Vector2? HoldoutOffset()
+        {
+            return new Vector2(-10, 5);
+        }
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+            .AddIngredient(ItemID.Ichor, 40)
+            .AddIngredient(ItemID.Minishark, 1)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
+        }
+    }
+}

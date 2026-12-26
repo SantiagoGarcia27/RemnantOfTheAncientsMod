@@ -1,0 +1,51 @@
+using RemnantOfTheAncientsMod.Content.Items.Items;
+using SangarUtilities.Common.UtilsTweaks;
+using Terraria;
+using Terraria.ID;
+using static Terraria.ModLoader.ModContent;
+
+namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Melee.saber
+{
+    public class NightSaber : SaberBase
+	{
+        public override Item ItemBase => new(ItemID.NightsEdge);
+        public override float[] DashStrength => [1f, 0.75f];
+  
+		public override void AddRecipes()
+		{
+			if (RemnantOfTheAncientsMod.CalamityMod != null)
+			{
+				CreateRecipe()
+				.AddRecipeGroup("CorruptSaber")
+				.AddIngredient(ItemType<GrassSaber>())
+				.AddIngredient(ItemID.Muramasa, 1)
+				.AddIngredient(ItemType<FireSaber>())
+				.AddIngredient(CallUtils.TryGetItemFromMod(RemnantOfTheAncientsMod.CalamityMod, "PurifiedGel"), 5)
+				.AddTile(TileID.DemonAltar)
+				.Register();
+
+				Recipe.Create(ItemID.NightsEdge)
+				.AddIngredient(ItemType<NightBar>(), 10)
+				.AddIngredient(CallUtils.TryGetItemFromMod(RemnantOfTheAncientsMod.CalamityMod, "PurifiedGel"), 5)
+				.AddTile(TileID.DemonAltar)
+				.Register();
+			}
+			else
+			{
+				CreateRecipe()
+				.AddRecipeGroup("CorruptSaber")
+				.AddIngredient(ItemType<GrassSaber>())
+				.AddIngredient(ItemID.Muramasa, 1)
+				.AddIngredient(ItemType<FireSaber>())
+				.AddTile(TileID.DemonAltar)
+				.Register();
+
+				CreateRecipe()
+				 .AddIngredient(ItemType<NightBar>(), 10)
+				 .AddTile(TileID.DemonAltar)
+				 .Register();
+			}
+		}
+	}
+}
+

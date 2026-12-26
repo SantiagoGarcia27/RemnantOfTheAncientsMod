@@ -1,5 +1,5 @@
-using System;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -10,10 +10,6 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Mage
 {
     public class SkyCutterS : ModProjectile
     {
-        public override void SetStaticDefaults()
-        {
-           // //DisplayName.SetDefault("SkyCutterS"); 
-        }
         public override void SetDefaults()
         {
             Projectile.width = 46;     
@@ -25,7 +21,6 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Mage
             Projectile.timeLeft = 20000;
             Projectile.light = 1.75f;
             Projectile.extraUpdates = 1;
-            Projectile.DamageType = DamageClass.Magic;
             Projectile.ignoreWater = true;
             Projectile.scale = 0.7f;
             AIType = ProjectileID.InfluxWaver;

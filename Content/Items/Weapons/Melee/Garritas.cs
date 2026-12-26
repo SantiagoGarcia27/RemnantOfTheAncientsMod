@@ -1,8 +1,8 @@
+using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
-using Microsoft.Xna.Framework;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Melee
 {
@@ -16,8 +16,8 @@ namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Melee
 		{
 			Item.damage = 800;
 			Item.DamageType = DamageClass.Melee;
-			Item.width = 10;
-			Item.height = 10;
+			Item.width = 38;
+			Item.height = 32;
 			Item.useTime = 10;
 			Item.useAnimation = 10;
 			Item.useStyle = ItemUseStyleID.Swing;
@@ -32,7 +32,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Melee
 			target.AddBuff(BuffID.Daybreak, 240);
 			if (RemnantOfTheAncientsMod.ParticleMeter(4) != 0)
 			{
-				Projectile.NewProjectile(Projectile.GetSource_None(), target.position, new Vector2(0f, 0f), ProjectileID.SolarWhipSwordExplosion, damageDone / 10, 0);
+				Projectile.NewProjectile(Terraria.Entity.GetSource_None(), target.Center, new Vector2(0f, 0f), ProjectileID.SolarWhipSwordExplosion, damageDone / 10, 0);
 			}
 		}
 

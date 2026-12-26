@@ -1,10 +1,10 @@
-﻿using Terraria;
-using Terraria.ModLoader;
-using Terraria.Localization;
-using Terraria.GameContent.Creative;
+﻿using Microsoft.Xna.Framework;
+using RemnantOfTheAncientsMod.Common.RemPlayer;
 using RemnantOfTheAncientsMod.Content.Projectiles.Multiclass;
-using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Accesories
 {
@@ -19,15 +19,15 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories
             player.GetModPlayer<RemnantPlayer>().HealingDrone = true;
             player.GetModPlayer<RemnantPlayer>().InterceptionDrone = true;
 
-            if(player.ownedProjectileCounts[ModContent.ProjectileType<InterceptionDrone>()] < 2)
+            if(player.ownedProjectileCounts[ModContent.ProjectileType<InterceptionDrone>()] < 1)
             {
-                Projectile.NewProjectile(Projectile.GetSource_None(), player.Center, Vector2.Zero, ModContent.ProjectileType<InterceptionDrone>(), 1, 0, Main.myPlayer, 1 * 10);
-                Projectile.NewProjectile(Projectile.GetSource_None(), player.Center, Vector2.Zero, ModContent.ProjectileType<InterceptionDrone>(), 1, 0, Main.myPlayer, 2 * 10);
+                Projectile.NewProjectile(Terraria.Entity.GetSource_None(), player.Center, Vector2.Zero, ModContent.ProjectileType<InterceptionDrone>(), 1, 0, player.whoAmI, 10);
+                Projectile.NewProjectile(Terraria.Entity.GetSource_None(), player.Center, Vector2.Zero, ModContent.ProjectileType<InterceptionDrone>(), 1, 0, player.whoAmI, 20);
             }
-            if (player.ownedProjectileCounts[ModContent.ProjectileType<HealingDrone>()] < 2)
+            if (player.ownedProjectileCounts[ModContent.ProjectileType<HealingDrone>()] < 1)
             {
-                Projectile.NewProjectile(Projectile.GetSource_None(), player.Center, Vector2.Zero, ModContent.ProjectileType<HealingDrone>(), 1, 0, Main.myPlayer, 1 * 1 * 10);
-                Projectile.NewProjectile(Projectile.GetSource_None(), player.Center, Vector2.Zero, ModContent.ProjectileType<HealingDrone>(), 1, 0, Main.myPlayer, 1 * 2 * 10);
+                Projectile.NewProjectile(Terraria.Entity.GetSource_None(), player.Center, Vector2.Zero, ModContent.ProjectileType<HealingDrone>(), 1, 0, player.whoAmI, 10);
+                Projectile.NewProjectile(Terraria.Entity.GetSource_None(), player.Center, Vector2.Zero, ModContent.ProjectileType<HealingDrone>(), 1, 0, player.whoAmI, 20);
             }
         }
         public override void SetDefaults()

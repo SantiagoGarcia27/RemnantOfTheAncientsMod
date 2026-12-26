@@ -1,14 +1,13 @@
-using System;
-using CalamityMod.Items.Potions.Alcohol;
 using Microsoft.Xna.Framework;
 using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace RemnantOfTheAncientsMod.Content.Projectiles.Ranger
+namespace RemnantOfTheAncientsMod.Content.Projectiles.BossProjectiles.Infernum
 {
     [JITWhenModsEnabled("InfernumMode")]
     public class FrozenHommingIceBlock : ModProjectile
@@ -28,7 +27,7 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Ranger
         {
             Projectile.width = 22;
             Projectile.height = 2;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             Projectile.friendly = false;
             Projectile.hostile = true;
             Projectile.DamageType = DamageClass.Magic;
@@ -65,10 +64,9 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Ranger
         {
             Player target = null;
             float sqrMaxDetectDistance = maxDetectDistance * maxDetectDistance;
-            for (int k = 0; k < RemnantOfTheAncientsMod.MaxPlayers; k++)
-            {
-                Player target_ = Main.player[k];
-                if (!target_.dead && target_.active)
+            foreach(Player target_ in Main.ActivePlayers) 
+            { 
+                if (!target_.dead)
                 {     
                     float sqrDistanceToTarget = Vector2.DistanceSquared(target_.Center, Projectile.Center);
                     if (sqrDistanceToTarget < sqrMaxDetectDistance)
@@ -102,8 +100,8 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Ranger
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.Frostburn2, (int)Utils1.FormatTimeToTick(0, 0, 0, 5));
-            target.AddBuff(BuffID.Frozen, (int)Utils1.FormatTimeToTick(0, 0, 0, 1));
+            target.AddBuff(BuffID.Frostburn2, Utils1.FormatTimeToTick(0, 0, 0, 5));
+            target.AddBuff(BuffID.Frozen, Utils1.FormatTimeToTick(0, 0, 0, 1));
             SoundEngine.PlaySound(SoundID.Item10, Projectile.position);
             if (Math.Abs(Projectile.velocity.X - Projectile.oldVelocity.X) > float.Epsilon) Projectile.velocity.X = -Projectile.oldVelocity.X;
             if (Math.Abs(Projectile.velocity.Y - Projectile.oldVelocity.Y) > float.Epsilon) Projectile.velocity.Y = -Projectile.oldVelocity.Y;

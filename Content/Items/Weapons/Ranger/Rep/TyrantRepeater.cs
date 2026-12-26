@@ -1,8 +1,8 @@
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.ModLoader;
-using Terraria.ID;
 using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Ranger.Rep
 {
@@ -16,8 +16,8 @@ namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Ranger.Rep
         {
             Item.damage = 42;
             Item.DamageType = DamageClass.Ranged;
-            Item.width = 76;
-            Item.height = 26;
+            Item.width = 64;
+            Item.height = 42;
             Item.maxStack = 1;
             Item.useTime = 15;
             Item.useAnimation = 30;
@@ -46,6 +46,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Ranger.Rep
                 Vector2 perturbedSpeed = velocity.RotatedBy(MathHelper.Lerp(-rotation, rotation, i / (numberProjectiles - 1))) * .2f;
 
                 Projectile.NewProjectile(source, position, velocity, type, damage * 2, 1, player.whoAmI);
+                Projectile.NewProjectile(source, position, (velocity / 2).RotatedByRandom(10), ProjectileID.Flames, damage / 2, 1, player.whoAmI);
             }
 
             return false; 

@@ -1,9 +1,8 @@
 using Terraria;
+using Terraria.GameContent.Creative;
+using Terraria.GameContent.Events;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
-using Terraria.Localization;
-using Terraria.GameContent.Events;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Tools.Utilidad
 {
@@ -11,12 +10,6 @@ namespace RemnantOfTheAncientsMod.Content.Items.Tools.Utilidad
 	{
 		public override void SetStaticDefaults()
 		{
-			//DisplayName.SetDefault("Sandstorm Token");
-			//DisplayName.AddTranslation(GameCulture.FromCultureName(GameCulture.CultureName.French), "Jeton de tempête de sable");
-			//DisplayName.AddTranslation(GameCulture.FromCultureName(GameCulture.CultureName.Spanish), "Ficha arenosa");
-			//Tooltip.SetDefault("Summons the sandstorm");
-			//Tooltip.AddTranslation(GameCulture.FromCultureName(GameCulture.CultureName.French), "Invoque la tempête de sable");
-			//Tooltip.AddTranslation(GameCulture.FromCultureName(GameCulture.CultureName.Spanish), "Convoca la tormenta de arena");
 			CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 99;
 		}
 
@@ -24,11 +17,11 @@ namespace RemnantOfTheAncientsMod.Content.Items.Tools.Utilidad
 		{
 			Item.width = 20;
 			Item.height = 20;
-			Item.rare = 5;
+			Item.rare = ItemRarityID.Pink;
 			Item.useAnimation = 20;
 			Item.useTime = 20;
 			Item.maxStack = 99;
-			Item.useStyle = 4;
+			Item.useStyle = ItemUseStyleID.HoldUp;
 			Item.UseSound = SoundID.Item60;
 			Item.consumable = true;
 		}
@@ -64,7 +57,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Tools.Utilidad
 		private static void SandstormStuff()
 		{
 			Sandstorm.IntendedSeverity = (Sandstorm.Happening ? (0.4f + Main.rand.NextFloat()) : ((Main.rand.Next(3) != 0) ? (Main.rand.NextFloat() * 0.3f) : 0f));
-			NetMessage.SendData(7);
+			NetMessage.SendData(MessageID.WorldData);
 		}
 
 	}

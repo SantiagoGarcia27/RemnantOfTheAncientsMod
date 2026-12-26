@@ -1,9 +1,8 @@
 ﻿using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.Localization;
 using Terraria.GameContent.Creative;
-using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Accesories
 {
@@ -17,15 +16,15 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(10);
         public override void SetDefaults()
         {
-            Item.width = 10;
-            Item.height = 14;
+            Item.width = 32;
+            Item.height = 32;
             Item.value = Item.buyPrice(0, 0, 70, 72);
             Item.rare = ItemRarityID.Green;
             Item.accessory = true;
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetDamage(DamageClass.Magic) *= 1.10f;
+            player.GetDamage(DamageClass.Magic) += .10f;
         }
     }
 }

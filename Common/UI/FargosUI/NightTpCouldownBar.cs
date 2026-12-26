@@ -1,13 +1,13 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using RemnantOfTheAncientsMod.Common.RemPlayer;
+using System.Collections.Generic;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
-using Terraria.GameContent;
-using System.Collections.Generic;
-using Terraria.Localization;
-using RemnantOfTheAncientsMod.World;
 
 namespace RemnantOfTheAncientsMod.Common.UI.FargosUI
 {
@@ -53,8 +53,10 @@ namespace RemnantOfTheAncientsMod.Common.UI.FargosUI
 		}
 
 		public override void Draw(SpriteBatch spriteBatch) {
-			// This prevents drawing unless we are using an ExampleCustomResourceWeapon
-			if (!Main.LocalPlayer.GetModPlayer<RemnantFargosSoulsPlayer>().NightTp || RemnantFargosSoulsPlayer.NightTpCouldown == 0)
+            // This prevents drawing unless we are using an ExampleCustomResourceWeapon
+            RemnantFargosSoulsPlayer remnantFargosSoulsPlayer = Main.LocalPlayer.GetModPlayer<RemnantFargosSoulsPlayer>();
+
+            if (!remnantFargosSoulsPlayer.NightTp || remnantFargosSoulsPlayer.NightTpCouldown == 0)
 				return;
 
 			base.Draw(spriteBatch);
@@ -64,33 +66,33 @@ namespace RemnantOfTheAncientsMod.Common.UI.FargosUI
 		protected override void DrawSelf(SpriteBatch spriteBatch) {
 			base.DrawSelf(spriteBatch);
 
-			//var modPlayer = Main.LocalPlayer.GetModPlayer<ExampleResourcePlayer>();
-			// Calculate quotient
-			float quotient = (float)RemnantFargosSoulsPlayer.NightTpCouldown / RemnantFargosSoulsPlayer.NightTpCouldownMax; // Creating a quotient that represents the difference of your currentResource vs your maximumResource, resulting in a float of 0-1f.
-			quotient = Utils.Clamp(quotient, 0f, 1f); // Clamping it to 0-1f so it doesn't go over that.
+            RemnantFargosSoulsPlayer remnantFargosSoulsPlayer = Main.LocalPlayer.GetModPlayer<RemnantFargosSoulsPlayer>();
 
-			// Here we get the screen dimensions of the barFrame element, then tweak the resulting rectangle to arrive at a rectangle within the barFrame texture that we will draw the gradient. These values were measured in a drawing program.
+            float quotient = (float)remnantFargosSoulsPlayer.NightTpCouldown / remnantFargosSoulsPlayer.NightTpCouldownMax; 
+			quotient = Utils.Clamp(quotient, 0f, 1f); 
+			
 			Rectangle hitbox = barFrame.GetInnerDimensions().ToRectangle();
 			hitbox.X += 12;
 			hitbox.Width -= 24;
 			hitbox.Y += 8;
 			hitbox.Height -= 16;
 
-			// Now, using this hitbox, we draw a gradient by drawing vertical lines while slowly interpolating between the 2 colors.
 			int left = hitbox.Left;
 			int right = hitbox.Right;
 			int steps = (int)((right - left) * quotient);
 			for (int i = 0; i < steps; i += 1) {
-				// float percent = (float)i / steps; // Alternate Gradient Approach
 				float percent = (float)i / (right - left);
 				spriteBatch.Draw(TextureAssets.MagicPixel.Value, new Rectangle(left + i, hitbox.Y, 1, hitbox.Height), Color.Lerp(gradientA, gradientB, percent));
 			}
 		}
 
 		public override void Update(GameTime gameTime) {
-            if (!Main.LocalPlayer.GetModPlayer<RemnantFargosSoulsPlayer>().NightTp)
+
+            RemnantFargosSoulsPlayer remnantFargosSoulsPlayer = Main.LocalPlayer.GetModPlayer<RemnantFargosSoulsPlayer>();
+
+            if (!remnantFargosSoulsPlayer.NightTp)
                 return;
-			text.SetText(NightCouldownUISystem.Text.Format(RemnantFargosSoulsPlayer.NightTpCouldown/60,"s"));
+			text.SetText(NightCouldownUISystem.Text.Format(remnantFargosSoulsPlayer.NightTpCouldown/60,"s"));
 			base.Update(gameTime);
 		}
 	}

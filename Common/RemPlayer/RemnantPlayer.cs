@@ -1,36 +1,39 @@
+using CalamityMod;
 using Microsoft.Xna.Framework;
-using Terraria;
-using Terraria.DataStructures;
-using Terraria.ID;
-using Terraria.ModLoader;
-using static Terraria.ModLoader.ModContent;
-using System.Collections.Generic;
-using RemnantOfTheAncientsMod.World;
-using RemnantOfTheAncientsMod.Content.Dusts;
-using RemnantOfTheAncientsMod.Content.Buffs.Debuff;
-using RemnantOfTheAncientsMod.Content.Buffs.Buffs.Scrolls;
-using RemnantOfTheAncientsMod.Content.Buffs.Buffs;
-using RemnantOfTheAncientsMod.Content.Projectiles.Multiclass;
-using Terraria.Audio;
-using Terraria.GameInput;
+using RemnantOfTheAncientsMod.Common.Configs;
+using RemnantOfTheAncientsMod.Common.Global.Items;
+using RemnantOfTheAncientsMod.Common.Global.NPCs;
+using RemnantOfTheAncientsMod.Common.Global.Projectiles;
+using RemnantOfTheAncientsMod.Common.ReaperSystem;
+using RemnantOfTheAncientsMod.Common.ReaperSystem.ReaperUI;
 using RemnantOfTheAncientsMod.Common.UtilsTweaks;
-using RemnantOfTheAncientsMod.Content.Items.Consumables.Pociones;
+using RemnantOfTheAncientsMod.Common.World;
+using RemnantOfTheAncientsMod.Content.Buffs.Buffs;
+using RemnantOfTheAncientsMod.Content.Buffs.Buffs.Scrolls;
+using RemnantOfTheAncientsMod.Content.Buffs.Debuff;
+using RemnantOfTheAncientsMod.Content.Dusts;
 using RemnantOfTheAncientsMod.Content.Items.Armor.Cosmetic.Sangar;
 using RemnantOfTheAncientsMod.Content.Items.Armor.Cosmetic.TTIM;
-using Terraria.Chat;
-using Terraria.Localization;
-using Terraria.UI;
-using RemnantOfTheAncientsMod.Common.UI.ReaperUI;
-using RemnantOfTheAncientsMod.Common.Global.NPCs;
-using RemnantOfTheAncientsMod.Common;
+using RemnantOfTheAncientsMod.Content.Items.Consumables.Pociones;
+using RemnantOfTheAncientsMod.Content.Projectiles.BossProjectiles.Desert;
 using RemnantOfTheAncientsMod.Content.Projectiles.Fargos.Eternity;
-using CalamityMod;
+using RemnantOfTheAncientsMod.Content.Projectiles.Multiclass;
+using System.Collections.Generic;
+using System.Linq;
+using Terraria;
+using Terraria.Audio;
+using Terraria.Chat;
+using Terraria.DataStructures;
 using Terraria.GameContent;
-using RemnantOfTheAncientsMod.Common.Global.Items;
-using ReLogic.Content;
-using Microsoft.Xna.Framework.Graphics;
+using Terraria.GameContent.Creative;
+using Terraria.GameInput;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+using Terraria.UI;
+using static Terraria.ModLoader.ModContent;
 
-namespace RemnantOfTheAncientsMod
+namespace RemnantOfTheAncientsMod.Common.RemPlayer
 {
 
     public class RemnantPlayer : ModPlayer
@@ -54,21 +57,22 @@ namespace RemnantOfTheAncientsMod
 		public bool hBurn;
 		public bool Marble_Erosion;
 		public bool CursedMark;
-		#endregion
+        #endregion
 
-		#region pets
-		public bool TortugaPet;
+        #region pets
+        public bool TortugaPet;
 		public bool TwitchPet;
 		public bool YtPet;
 		#endregion
-		public bool Hell_Fire;
 		public int healHurt;
 
-		public bool anyBossIsAlive;
+
+		public Item starRampageBaseItem;
+        public bool anyBossIsAlive;
 		public bool MoneyCollector;
 		public List<int> ScrollsBuff = [];
-		public static int DummyMode = 0;
-		public static int SolverMode = 0;
+		public int DummyMode = 0;
+		public int SolverMode = 0;
 		/*
 			0 = Move,
 			1 = BlackHole,
@@ -77,31 +81,31 @@ namespace RemnantOfTheAncientsMod
 		public bool Inmortal;
 
 
-		public static bool DaylightArmorSetBonus;
-		public static bool CanWormHole;
+		public bool DaylightArmorSetBonus;
+		public bool CanWormHole;
 		public bool HealingDrone;
 		public bool InterceptionDrone;
 		public bool DesertHeraldSetBonus;
+		public bool FlinxArmorSetBonus;
 		public bool BrainDogde;
 		public float EnemyProjectilesScaleBouns = 1;
 		public float EnemyProjectilesSpeedScaleBouns = 1;
+		
+        #region tuxonite
+        public bool tuxoniteStealth;
+		public int tuxoniteStealthDuration = 0;
+		public float tuxoniteStealthCounter = 0;
 
-		public int StyleStat = 0;
-		#region tuxonite
-		public static bool tuxoniteStealth;
-		public static int tuxoniteStealthDuration = 0;
-		public static float tuxoniteStealthCounter = 0;
 
+        #endregion
 
-		#endregion
+        public float GenericChargeCouldown { get; set; }
+		public float GenericChargeCouldownMax = Utils1.FormatTimeToTick(0, 0, 1, 0);
 
-		public static float GenericChargeCouldown { get; set; }
-		public static float GenericChargeCouldownMax = (int)Utils1.FormatTimeToTick(0, 0, 1, 0);
+		public float GenericAmmoAmmount { get; set; }
+		public float GenericAmmoAmmountMax = 0;
 
-		public static float GenericAmmoAmmount { get; set; }
-		public static float GenericAmmoAmmountMax = 0;
-
-		public float ChargeBonus = 1;
+	
 		public bool AutoCharge = false;
 
 		public List<int> MinionsBuffInflict = [];
@@ -110,13 +114,19 @@ namespace RemnantOfTheAncientsMod
 		public List<int> RangerBuffInflict = [];
 		public List<int> TrowerBuffInflict = [];
 		public List<int> AllClassBuffInflict = [];
+
+		public int numTurrets = 0;
 		public int MinionCritChance = 0;
+		public int NotConsumeAmmoChance = 0;
 
 		public bool SpectralLantern;
 
+		public bool TrueShadowMist;
 
-		#region Couldowns
-		public bool CouwldownHolySaber;
+		public Dictionary<int,bool> PlayerTalkToday = [];
+
+        #region Couldowns
+        public bool CouwldownHolySaber;
 		#endregion
 
 		public static List<int> DevSuits =
@@ -143,11 +153,12 @@ namespace RemnantOfTheAncientsMod
 		];
 		public bool SummonerArea;
 
+		public int MaxCrusherSaphire = 5;
+
         public override void ResetEffects()
 		{
 			Burn_Sand = false;
 			hBurn = false;
-			Hell_Fire = false;
 			Marble_Erosion = false;
 			CursedMark = false;
 
@@ -171,7 +182,8 @@ namespace RemnantOfTheAncientsMod
 			DaylightArmorSetBonus = false;
 			HealingDrone = false;
 			InterceptionDrone = false;
-			DesertHeraldSetBonus = false;
+			FlinxArmorSetBonus = false;
+            DesertHeraldSetBonus = false;
 			CanWormHole = false;
 			BrainDogde = false;
 			Inmortal = false;
@@ -179,28 +191,32 @@ namespace RemnantOfTheAncientsMod
 			EnemyProjectilesScaleBouns = 1;
 			EnemyProjectilesSpeedScaleBouns = 1;
 
-			MinionCritChance = 0;
-			StyleStat = 0;
-
-			ChargeBonus = 1;
+			NotConsumeAmmoChance = 0;
+            MinionCritChance = 0;
+				
 			AutoCharge = false;
 			SummonerArea = false;
 
-			if (MinionsBuffInflict.Count > 0) MinionsBuffInflict.Clear();
+			TrueShadowMist = false;
+
+
+            if (MinionsBuffInflict.Count > 0) MinionsBuffInflict.Clear();
 			if (MeleeBuffInflict.Count > 0) MeleeBuffInflict.Clear();
 			if (MageBuffInflict.Count > 0) MageBuffInflict.Clear();
 			if (RangerBuffInflict.Count > 0) RangerBuffInflict.Clear();
 			if (TrowerBuffInflict.Count > 0) TrowerBuffInflict.Clear();
 			if (AllClassBuffInflict.Count > 0) AllClassBuffInflict.Clear();
-		}
+			MaxCrusherSaphire = 5;
+        }
 
 		public override void Load()
 		{
 			On_Player.TryGettingDevArmor += Player_TryGettingDevArmor;
-			base.Load();
+            base.Load();
 		}
 
-		public override bool PreKill(double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genGore, ref PlayerDeathReason damageSource)
+ 
+        public override bool PreKill(double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genGore, ref PlayerDeathReason damageSource)
 		{
 			if (Inmortal)
 			{
@@ -208,33 +224,33 @@ namespace RemnantOfTheAncientsMod
 				Player.lifeRegen = 999;
 				return false;
 			}
+
 			return true;
 		}
 		private static void Player_TryGettingDevArmor(On_Player.orig_TryGettingDevArmor orig, Player player, IEntitySource source)
 		{
-			//TryGettingPatreonOrDevArmor(source, this);
 			Dictionary<int, List<int>> Suits = new()
 			{
-				{ 0, new List<int>() { 666, 667, 668, 665 }},
-				{ 1, new List<int>() { 1554, 1555, 1556, 1586}},
-				{ 2, new List<int>()  { 1554, 1587, 1588, 1586 }},
-				{ 3, new List<int>() { 1557, 1558, 1559, 1585 }},
-				{ 4, new List<int>()  { 1560, 1561, 1562, 1584 }},
-				{ 5, new List<int>() { 1563, 1564, 1565, 3582 }},
-				{ 6, new List<int>() { 1566, 1567, 1568}},
-				{ 7, new List<int>() { 1580, 1581, 1582, 1583 }},
-				{ 8, new List<int>()  { 3226, 3227, 3228, 3288 }},
-				{ 9, new List<int>() { 3583, 3581, 3578, 3579 }},
-				{ 10, new List<int>() { 3585, 3586, 3587, 3588 }},
-				{ 11, new List<int>() { 3589, 3590, 3591, 3592 }},
-				{ 12, new List<int>() { 3368, 3921, 3922, 3923 }},
-				{ 13, new List<int>() { 3925, 3926, 3927, 3928 }},
-				{ 14, new List<int>() { 4732, 4733, 4734, 4730 }},
-				{ 15, new List<int>() { 4747, 4748, 4749, 4746 }},
-				{ 16, new List<int>() { 4751, 4752, 4753, 4750 }},
-				{ 17, new List<int>() { 4755, 4756, 4757, 4754 }},
-				{ 18, new List<int>() { ItemType<Sangar_Head>(), ItemType<Sangar_Body>(), ItemType<Sangar_Legs>() }},
-				{ 19, new List<int>() { ItemType<Ttim_Head>(), ItemType<Ttim_Body>(), ItemType<Ttim_Legs>() }}
+				{ 0, [ItemID.RedsHelmet, ItemID.RedsBreastplate, ItemID.RedsLeggings]},
+				{ 1, [ItemID.CenxsTiara, ItemID.CenxsBreastplate, ItemID.CenxsDressPants, ItemID.CenxsDress, ItemID.CenxsWings]},
+				{ 2, [1554, 1587, 1588, 1586] },
+				{ 3, [1557, 1558, 1559, 1585] },
+				{ 4, [1560, 1561, 1562, 1584] },
+				{ 5, [1563, 1564, 1565, 3582] },
+				{ 6, [1566, 1567, 1568] },
+				{ 7, [1580, 1581, 1582, 1583 ] },
+				{ 8, [3226, 3227, 3228, 3288 ] },
+				{ 9, [3583, 3581, 3578, 3579 ] },
+				{ 10, [3585, 3586, 3587, 3588 ] },
+				{ 11, [3589, 3590, 3591, 3592 ] },
+				{ 12, [3368, 3921, 3922, 3923 ] },
+				{ 13, [3925, 3926, 3927, 3928 ] },
+				{ 14, [4732, 4733, 4734, 4730 ] },
+				{ 15, [4747, 4748, 4749, 4746 ] },
+				{ 16, [4751, 4752, 4753, 4750 ] },
+				{ 17, [4755, 4756, 4757, 4754 ] },
+				{ 18, [ItemType<Sangar_Head>(), ItemType<Sangar_Body>(), ItemType<Sangar_Legs>() ] },
+				{ 19, [ItemType<Ttim_Head>(), ItemType<Ttim_Body>(), ItemType<Ttim_Legs>() ] }
 
 			};
 
@@ -259,7 +275,7 @@ namespace RemnantOfTheAncientsMod
 		public override void UpdateDead()
 		{
 			Burn_Sand = false;
-			Hell_Fire = false;
+			Player.ClearBuff(BuffType<Burning_Sand>());
 			hBurn = false;
 			MoneyCollector = false;
 			Marble_Erosion = false;
@@ -277,38 +293,39 @@ namespace RemnantOfTheAncientsMod
 		}
 		public static void CheckInventory(Player player)
 		{
-			CanWormHole = Utils1.IsItemOnPlayerInventory(ItemType<EndlessWormHole>(), player);
+			player.GetModPlayer<RemnantPlayer>().CanWormHole = Utils1.IsItemOnPlayerInventory(ItemType<EndlessWormHole>(), player);
 		}
 
 		private static int ChanceTomb(float config)
 		{
-			if (config == 0 || config == 1) return (int)config++;
-			return 0;
+			if (config == 0) return 0;
+			if (config == 1) return 2;
+			return 1; 
 		}
 		public override void UpdateBadLifeRegen()
 		{
-			if (Burn_Sand || Hell_Fire || hBurn)
+			if (Burn_Sand || hBurn)
 			{
 				if (Player.lifeRegen > 0) Player.lifeRegen = 0;
 				Player.lifeRegenTime = 0;
 				Player.lifeRegen -= 16;
 			}
 		}
+        public override bool PreItemCheck()
+        {  
+            return true;
+        }
+
 		public override void PostUpdate()
 		{
-			Player.opacityForAnimation = 1;
+            Player.opacityForAnimation = 1;
 
-
-			if (MoneyCollector)
-			{
-				MoneyColectorBuff.UpdateCoins(Player);
-			}
+            if (MoneyCollector) MoneyColectorBuff.UpdateCoins(Player);
+			
 			CheckInventory(Player);
 
-			if (Utils1.IsItemOnPlayerInventory(ItemType<EndlessWormHole>()))
-			{
-				WormHoleEffect(Player);
-			}
+			if (Utils1.IsItemOnPlayerInventory(ItemType<EndlessWormHole>())) WormHoleEffect(Player);
+			
 			SpawnMimics(Player);
 
 			Item heldItem = Player.HeldItem;
@@ -316,7 +333,6 @@ namespace RemnantOfTheAncientsMod
 			if (heldItem != null && heldItem.type > ItemID.None)
 			{
 				float ChargeMax = heldItem.GetGlobalItem<RemnantGlobalItem>().ChargeMax;
-				//Main.NewText(ChargeMax);
 
 				if (heldItem.maxStack > 0 && ChargeMax > 0)
 				{
@@ -328,7 +344,8 @@ namespace RemnantOfTheAncientsMod
 					GenericAmmoAmmountMax = heldItem.GetGlobalItem<RemnantGlobalItem>().CurrentAmmoMax;
 				}
 			}
-		}
+			if (TrueShadowMist) ToggleTrueShadowMist();
+        }
 		public override bool FreeDodge(Player.HurtInfo info)
 		{
 			if (BrainDogde)
@@ -346,85 +363,82 @@ namespace RemnantOfTheAncientsMod
 		public override void OnEnterWorld()
 		{
 			AddScrollBuff();
-			if (ModLoader.TryGetMod("CalamityMod", out Mod CalamityMod)) CalamityMessage();
-			foreach (Asset<Texture2D> asset in TextureAssets.Item)
+			if (ModLoader.TryGetMod("CalamityMod", out Mod CalamityMod))
 			{
-				RemnantGlobalItem.oldTexture.Add(asset);
+                CalamityMessage();
 			}
 
+            if (RemnantGlobalItem.oldTexture.Count == 0)
+            {
+                RemnantGlobalItem.oldTexture.AddRange(TextureAssets.Item);
+            }
 
-		}
+            if (Utils1.IsAprilFoolDay() && GetInstance<ConfigClient>().AprilFoolsDay)
+			{
+				ChatHelper.SendChatMessageFromClient(new ChatMessage("Happy April Fools Day, if you want to disable this, go to settings"));
+			}
+        }
 		[JITWhenModsEnabled("CalamityMod")]
 		public static void CalamityMessage()
 		{
-			if (GetInstance<CalamityConfig>().RemoveReforgeRNG)
+            if (GetInstance<CalamityServerConfig>().RemoveReforgeRNG)
 			{
-				ChatHelper.BroadcastChatMessage(NetworkText.From(Language.GetTextValue("Mods.RemnantOfTheAncientsMod.ChatMessage.CalamityReforgeConfig", Language.GetTextValue("Mods.CalamityMod.Configs.CalamityConfig.RemoveReforgeRNG.Label"))), Color.Red);
+				ChatHelper.BroadcastChatMessage(NetworkText.From(Language.GetTextValue("Mods.RemnantOfTheAncientsMod.ChatMessage.CalamityReforgeConfig", Language.GetTextValue("Mods.CalamityMod.Configs.CalamityConfig.CalamityServerConfig.Label"))), Color.Red);
 			}
 		}
 		public static void WormHoleEffect(Player player)
 		{
 			if (Main.mapFullscreen && Main.netMode == NetmodeID.MultiplayerClient && Main.myPlayer == player.whoAmI && player.team > 0 && Main.mouseLeft && Main.mouseLeftRelease)
 			{
-				for (int k = 0; k < 255; k++)
-				{
-					if (Main.player[k].active && !Main.player[k].dead && k != Main.myPlayer && player.team == Main.player[k].team)
-					{
-						Vector2 mouse = new Vector2(PlayerInput.MouseX, PlayerInput.MouseY);
-						float num2 = DistanceUtils.ToTilePosition(Main.player[k].position.X + Main.player[k].width / 2) * Main.mapFullscreenScale;
-						float num7 = DistanceUtils.ToTilePosition(Main.player[k].position.Y + Main.player[k].gfxOffY + Main.player[k].height / 2) * Main.mapFullscreenScale;
-						num2 += -Main.mapFullscreenPos.X * Main.mapFullscreenScale + Main.screenWidth / 2 - 6f;
-						float num8 = num7 + (0f - Main.mapFullscreenPos.Y * Main.mapFullscreenScale + Main.screenHeight / 2 - 4f - Main.mapFullscreenScale / 5f * 2f);
-						float num3 = num2 + 4f - 14f * Main.UIScale;
-						float num4 = num8 + 2f - 14f * Main.UIScale;
-						float num5 = num3 + 28f * Main.UIScale;
-						float num6 = num4 + 28f * Main.UIScale;
 
-						if (mouse.X >= num3 && mouse.X <= num5 && mouse.Y >= num4 && mouse.Y <= num6)
-						{
-							SoundEngine.PlaySound(SoundID.Item12, new Vector2(-1f, 120f));
-							Main.mouseLeftRelease = false;
-							Main.mapFullscreen = false;
-							player.UnityTeleport(Main.player[k].position);
-							break;
-						}
+				foreach (Player ObjPlayer in Main.ActivePlayers)
+				{
+					if (ObjPlayer.dead || ObjPlayer.whoAmI == Main.myPlayer || player.team != ObjPlayer.team) continue;
+
+					Vector2 mouse = new(PlayerInput.MouseX, PlayerInput.MouseY);
+
+					float num2 = DistanceUtils.ToTilePosition(ObjPlayer.position.X + ObjPlayer.width / 2) * Main.mapFullscreenScale;
+					float num7 = DistanceUtils.ToTilePosition(ObjPlayer.position.Y + ObjPlayer.gfxOffY + ObjPlayer.height / 2) * Main.mapFullscreenScale;
+					num2 += -Main.mapFullscreenPos.X * Main.mapFullscreenScale + Main.screenWidth / 2 - 6f;
+					float num8 = num7 + (-Main.mapFullscreenPos.Y * Main.mapFullscreenScale + Main.screenHeight / 2 - 4f - Main.mapFullscreenScale / 5f * 2f);
+					float num3 = num2 + 4f - 14f * Main.UIScale;
+					float num4 = num8 + 2f - 14f * Main.UIScale;
+					float num5 = num3 + 28f * Main.UIScale;
+					float num6 = num4 + 28f * Main.UIScale;
+
+					if (mouse.X >= num3 && mouse.X <= num5 && mouse.Y >= num4 && mouse.Y <= num6)
+					{
+						SoundEngine.PlaySound(SoundID.Item12, new Vector2(-1f, 120f));
+						Main.mouseLeftRelease = false;
+						Main.mapFullscreen = false;
+						player.UnityTeleport(ObjPlayer.position);
+						break;
 					}
+
 				}
 			}
 		}
-		public static void ApplyBuffToAllPlayers(int BuffId, int Hours, int Minutes, int Seconds)
+        public static void ApplyBuffToAllPlayers(int BuffId, int Hours, int Minutes, int Seconds)
 		{
 			int BuffTime = (Seconds * 60) + (Minutes * 60 * 60) + (Hours * 60 * 60 * 60);
-			int MaxPlayer = RemnantOfTheAncientsMod.MaxPlayerOnline();
-			for (int CurrentPlayer = 0; CurrentPlayer <= MaxPlayer; CurrentPlayer++)
+			foreach(Player player in Main.ActivePlayers)
 			{
-				Main.player[CurrentPlayer].AddBuff(BuffId, BuffTime);
-			}
+				player.AddBuff(BuffId, BuffTime);
+            }
 		}
 		public static void ClearBuffToAllPlayers(int BuffId)
 		{
-			int MaxPlayer = RemnantOfTheAncientsMod.MaxPlayerOnline();
-			for (int CurrentPlayer = 0; CurrentPlayer <= MaxPlayer; CurrentPlayer++)
-			{
-				Main.player[CurrentPlayer].ClearBuff(BuffId);
+            foreach (Player player in Main.ActivePlayers)
+            {
+                player.ClearBuff(BuffId);
 			}
 		}
 		public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
 		{
 			if (drawInfo.shadow == 0f && Main.rand.NextBool(4))
 			{
-				if (Burn_Sand)
-				{
-					SpawnDust(DustType<QuemaduraA>());
-				}
-				if (Hell_Fire)
-				{
-					SpawnDust(DustType<Hell_Fire_P>());
-				}
-				if (hBurn)
-				{
-					SpawnDust(DustType<HollyBurn_P>());
-				}
+				if (Burn_Sand) SpawnDust(DustType<QuemaduraA>());
+				if (hBurn) SpawnDust(DustType<HollyBurn_P>());		
 			}
 			void SpawnDust(int id)
 			{
@@ -439,14 +453,15 @@ namespace RemnantOfTheAncientsMod
 
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 		{
-			//item.GetGlobalItem<FchangesItem>().ReaperSize(item);
-			if (hit.DamageType == DamageClass.Melee)// item.noMelee && !item.noUseGraphic)
+			
+			if (hit.DamageType == DamageClass.Melee)
 			{
 				foreach (int b in MeleeBuffInflict)
 				{
 					target.AddBuff(b, 300);
 				}
 			}
+
 		}
 		public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone) //This is the same as the one in OnHitNPC, but for melee projectiles.
 		{
@@ -490,7 +505,7 @@ namespace RemnantOfTheAncientsMod
 				target.AddBuff(b, 300);
 			}
 		}
-		public void UndeadInmunity()
+		public void UnreadInmunity()
 		{
 			Player.buffImmune[BuffID.Blackout] = true;
 			Player.buffImmune[BuffID.Horrified] = true;
@@ -499,6 +514,7 @@ namespace RemnantOfTheAncientsMod
 			Player.buffImmune[BuffID.TheTongue] = true;
 			Player.buffImmune[BuffID.CursedInferno] = true;
 			Player.buffImmune[BuffID.Ichor] = true;
+			Player.buffImmune[BuffID.VortexDebuff] = true;
 			AnkInmunity();
 		}
 		public void AnkInmunity()
@@ -529,7 +545,7 @@ namespace RemnantOfTheAncientsMod
 			ScrollsBuff.Add(BuffType<Infernal>());
 			ScrollsBuff.Add(BuffType<QueenSlimeScrollBuff>());
 		}
-		public void ScrollInmunity(int buff)
+		public void ScrollImmunity(int buff)
 		{
 			AddScrollBuff();
 			foreach (int Scrollbuff in ScrollsBuff)
@@ -541,22 +557,14 @@ namespace RemnantOfTheAncientsMod
 		public bool PlayerHaveScroll()
 		{
 			AddScrollBuff();
-			try
+			foreach (int Scrollbuff in ScrollsBuff)
 			{
-				foreach (int Scrollbuff in ScrollsBuff)
+				if (Player.HasBuff(Scrollbuff))
 				{
-					if (Player.HasBuff(Scrollbuff))
-					{
-						return true;
-					}
+					return true;
 				}
-				return false;
 			}
-			catch
-			{
-				return false;
-			}
-
+			return false;
 		}
 		public int SearchCurrenScrollEffect()
 		{
@@ -567,12 +575,19 @@ namespace RemnantOfTheAncientsMod
 			}
 			return -1;
 		}
-		public void ExoticA(int l, int m, int m2, int p, Item item)
+		public void ToggleTrueShadowMist()
 		{
-			Player.lifeRegen += l;
-			Player.manaRegenBonus = m;
-			Player.statManaMax2 += m2;
-			Player.GetArmorPenetration(DamageClass.Generic) += p;
+			if (TrueShadowMist && Player.ownedProjectileCounts[ProjectileType<TrueShadowMistProj>()] < 1)
+			{
+				Projectile.NewProjectile(Terraria.Entity.GetSource_None(), Player.Center, Vector2.Zero, ProjectileType<TrueShadowMistProj>(), 0, 0, Main.myPlayer);
+            }
+		}
+		public void ExoticA(int lifeRegen, int manaRegen, int manaMax, int armorPenetration, Item item)
+		{
+			Player.lifeRegen += lifeRegen;
+			Player.manaRegenBonus = manaRegen;
+			Player.statManaMax2 += manaMax;
+			Player.GetArmorPenetration(DamageClass.Generic) += armorPenetration;
 			Player.pStone = true;
 			if (Player.whoAmI == Main.myPlayer)
 			{
@@ -612,12 +627,6 @@ namespace RemnantOfTheAncientsMod
 			Player.buffImmune[BuffID.ShadowFlame] = true;
 		}
 
-		public void SpawnMinionItem(Player player)
-		{
-			if (InterceptionDrone) SpawnHelper(player.Center, Vector2.Zero, ProjectileType<InterceptionDrone>(), 1, 0, Main.myPlayer);
-			if (HealingDrone) SpawnHelper(player.Center, new Vector2(7f, 2f), ProjectileType<InterceptionDrone>(), 1, 0, Main.myPlayer);
-
-		}
 		public void SpawnHelper(Vector2 center, Vector2 velocity, int type, int damage, int knockback, int owner, float Ai0 = 0, float Ai1 = 0)
 		{
 			if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[type] < 1 && Player.whoAmI == Main.myPlayer)
@@ -631,55 +640,75 @@ namespace RemnantOfTheAncientsMod
 			if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[proj] < 1 && Player.whoAmI == Main.myPlayer)
 			{
 				Vector2 velocity = Player.velocity * 1.5f;
-				var projectile = Projectile.NewProjectileDirect(Player.GetSource_FromAI(), Player.Center, velocity, proj, damage, knockback, Main.myPlayer);
-				projectile.originalDamage = damage;
-			}
+				int index = Projectile.NewProjectile(Player.GetSource_FromAI(), Player.Center, velocity, proj, damage, knockback, Main.myPlayer);
+				Projectile p = Main.projectile[index];
+                p.originalDamage = damage;
+                p.minion = true;
+                p.minionSlots = 0;
+                p.friendly = true;
+                p.hostile = false;
+
+            }
 		}
+
+
 
 		public static void KillMinion(int proj) => Main.projectile[proj].Kill();
 
-		public override void OnHitByNPC(NPC npc, Player.HurtInfo hurtInfo)
-		{
-			if (DesertHeraldSetBonus)
-			{
-				Projectile.NewProjectile(Projectile.GetSource_None(), npc.position, Vector2.Zero, ProjectileID.SandnadoFriendly, 30, 0, Main.myPlayer);
-			}
+        public override void ModifyHurt(ref Player.HurtModifiers modifiers)
+        {
 			if (CursedMark)
 			{
-				hurtInfo.Damage *= 2;
+				modifiers.FinalDamage *= 2;
 			}
+
+            base.ModifyHurt(ref modifiers);
+        }
+
+		public override void OnHitByNPC(NPC npc, Player.HurtInfo hurtInfo)
+		{
+			if (DesertHeraldSetBonus) 
+				Projectile.NewProjectile(Terraria.Entity.GetSource_None(), npc.position, Vector2.Zero, ProjectileID.SandnadoFriendly, 30, 0, Main.myPlayer);
+			
+			
+			
+			if(Player.HasBuff(BuffID.ShadowDodge))
+				Player.AddBuff(BuffType<HolyCouldownDebuff>(), Utils1.FormatTimeToTick(0, 0, 0, 5));
+            
 			base.OnHitByNPC(npc, hurtInfo);
 		}
 
 		public override void OnHitByProjectile(Projectile proj, Player.HurtInfo hurtInfo)
 		{
 			if (DesertHeraldSetBonus)
-			{
-				Projectile.NewProjectile(Projectile.GetSource_None(), Main.npc[proj.owner].position, Vector2.Zero, ProjectileID.SandnadoFriendly, 30, 0, Main.myPlayer);
-			}
+				Projectile.NewProjectile(Terraria.Entity.GetSource_None(), Player.position, Vector2.Zero, ProjectileID.SandnadoFriendly, 30, 0, Main.myPlayer);
+			
 			base.OnHitByProjectile(proj, hurtInfo);
 		}
 
 		public static int lastChest = -1;
 		public static void SpawnMimics(Player player)
 		{
-			if (Main.netMode != NetmodeID.MultiplayerClient)
+			if (Main.netMode == NetmodeID.MultiplayerClient) return;
+			
+			if (player.chest == -1 && lastChest >= 0 && Main.chest[lastChest] != null)
 			{
-				if (player.chest == -1 && lastChest >= 0 && Main.chest[lastChest] != null)
-				{
-					int x = Main.chest[lastChest].x;
-					int y2 = Main.chest[lastChest].y;
-					RemnantGlobalNPC.BigMimicSummonCheck(x, y2, player);
-				}
-				if (lastChest != player.chest && player.chest >= 0 && Main.chest[player.chest] != null)
-				{
-					int x2 = Main.chest[player.chest].x;
-					int y3 = Main.chest[player.chest].y;
-					Projectile.GasTrapCheck(x2, y3, player);
-					ItemSlot.forceClearGlowsOnChest = true;
-				}
-				lastChest = player.chest;
+				int x = Main.chest[lastChest].x;
+				int y = Main.chest[lastChest].y;
+
+				RemnantGlobalNPC.BigMimicSummonCheck(x, y, player);
 			}
+			if (lastChest != player.chest && player.chest >= 0 && Main.chest[player.chest] != null)
+			{
+				int x = Main.chest[player.chest].x;
+				int y = Main.chest[player.chest].y;
+
+				Projectile.GasTrapCheck(x, y, player);
+
+				ItemSlot.forceClearGlowsOnChest = true;
+			}
+			lastChest = player.chest;
+			
 		}
 		static Projectile proj;
 		public void SpawnProjectileOnMouse(int id)
@@ -689,12 +718,13 @@ namespace RemnantOfTheAncientsMod
 
 			if (CountOfProj <= 0)
 			{
-				proj = Projectile.NewProjectileDirect(Projectile.GetSource_None(), MousePosition, Vector2.Zero, ProjectileID.RollingCactus, 10, 0, Player.whoAmI);
+				proj = Projectile.NewProjectileDirect(Terraria.Entity.GetSource_None(), MousePosition, Vector2.Zero, ProjectileType<CactusBoulderClone>(), 15, 0, Player.whoAmI);
 				proj.friendly = true;
 				proj.hostile = false;
 				proj.tileCollide = false;
+				proj.velocity = Vector2.Zero;
 			}
-			proj.position = MousePosition;
+			proj.Center = MousePosition;
 		}
 		public Projectile SpawnProjectileOnMouse(int id,int damage, Projectile p)
 		{
@@ -703,16 +733,14 @@ namespace RemnantOfTheAncientsMod
 
 			if (CountOfProj <= 0)
 			{
-				p = Projectile.NewProjectileDirect(Projectile.GetSource_None(), MousePosition, Vector2.Zero, ProjectileID.RollingCactus, damage, 0, Player.whoAmI);
+				p = Projectile.NewProjectileDirect(Terraria.Entity.GetSource_None(), MousePosition, Vector2.Zero, ProjectileType<CactusBoulderClone>(), damage, 0, Player.whoAmI, ai2:1);
 				p.friendly = true;
 				p.hostile = false;
 				p.tileCollide = false;
-				p.timeLeft = 50;
+				p.velocity = Vector2.Zero;
+				p.timeLeft = 150;
 			}
-			if (p != null)
-			{
-				p.position = MousePosition;
-			}
+
 			return p;
 		}
 		public void UpdateMaxTurrets()
@@ -720,58 +748,64 @@ namespace RemnantOfTheAncientsMod
 			if (Main.myPlayer != Player.whoAmI)
 				return;
 
-			List<Projectile> list = [];
-			for (int i = 0; i < 1000; i++)
+			List<Projectile> turrets = [];
+			foreach(Projectile projectile in Main.ActiveProjectiles)	
 			{
-				if (Main.projectile[i].WipableTurret)
-					list.Add(Main.projectile[i]);
+				if (projectile.WipableTurret) turrets.Add(projectile);
 			}
+			
 
-			int num = 0;
-			while (list.Count > Player.maxTurrets && ++num < 1000)
+            int num = 0;
+			while (turrets.Count > Player.maxTurrets && ++num < 1000)
 			{
-				Projectile p = list[0];
-				for (int j = 0; j < list.Count; j++)
+				Projectile p = turrets[0];
+				for (int j = 0; j < turrets.Count; j++)
 				{
-					if (list[j].timeLeft < p.timeLeft)
-                        p = list[j];
+					if (turrets[j].timeLeft < p.timeLeft)
+                        p = turrets[j];
 				}
 
                 p.Kill();
-				list.Remove(p);
+				turrets.Remove(p);
 			}
-		}
-	}
-    public class RemnantKeybindPlayer : ModPlayer
-    {
+            numTurrets = turrets.Count;
+        }
+    }
+	public class RemnantKeybindPlayer : ModPlayer
+	{
 		ReaperSoulsUISystem ReaperUI = null;
-        public override void ProcessTriggers(TriggersSet triggersSet)
-        {
-            if (KeybindSystem.TogleReaperInterface.JustPressed)
-            {
-				if (ReaperUI == null)			
-					ReaperUI = GetInstance<ReaperSoulsUISystem>();	
 
-				if (ReaperUI.IsVisible()) 
-					ReaperUI.HideMyUI();             
-				else 
-					ReaperUI.ShowMyUI();	
-            }
+		public override void ProcessTriggers(TriggersSet triggersSet)
+		{
+           
+
+            if (KeybindSystem.TogleReaperInterface.JustPressed)
+			{
+				if (ReaperUI == null)
+					ReaperUI = GetInstance<ReaperSoulsUISystem>();
+
+				if (ReaperUI.IsVisible())
+					ReaperUI.HideMyUI();
+				else
+					ReaperUI.ShowMyUI();
+			}
 			if (RemnantOfTheAncientsMod.FargosSoulMod != null)
 			{
-                if (Player.GetModPlayer<RemnantFargosSoulsPlayer>().FrostBarrier && FargosKeybindSystem.TogleFrostBarrier.JustPressed && !Player.HasBuff<FrostBarrierCouldown>() && Player.ownedProjectileCounts[ModContent.ProjectileType<FrostBarrier>()] == 0)
+                RemnantFargosSoulsPlayer remnantFargosSoulsPlayer = Player.GetModPlayer<RemnantFargosSoulsPlayer>();
+
+                if (remnantFargosSoulsPlayer.FrostBarrier && FargosKeybindSystem.TogleFrostBarrier.JustPressed && !Player.HasBuff<FrostBarrierCouldown>() && Player.ownedProjectileCounts[ProjectileType<FrostBarrier>()] == 0)
 				{
-					Projectile.NewProjectile(Projectile.GetSource_None(), Player.position, Vector2.Zero, ModContent.ProjectileType<FrostBarrier>(), 0, 0, Player.whoAmI);
+					Projectile.NewProjectile(Terraria.Entity.GetSource_None(), Player.position, Vector2.Zero, ProjectileType<FrostBarrier>(), 0, 0, Player.whoAmI);
 				}
 				if (FargosKeybindSystem.ToggNightTp.JustPressed)
 				{
-					if (Player.GetModPlayer<RemnantFargosSoulsPlayer>().NightTp)
+					if (remnantFargosSoulsPlayer.NightTp)
 					{
-						if (RemnantFargosSoulsPlayer.NightTpCouldown == 0)
+						if (remnantFargosSoulsPlayer.NightTpCouldown == 0)
 						{
 							int x = Player.tileTargetX * 16;
 							int y = Player.tileTargetY * 16;
-							Vector2 pos = new Vector2(x, y);
+							Vector2 pos = new(x, y);
 							for (int i = 0; i < 55; i++)
 							{
 								Dust.NewDustDirect(Player.position * 16, 10, 10, DustID.Corruption);
@@ -783,12 +817,53 @@ namespace RemnantOfTheAncientsMod
 							{
 								Dust.NewDustDirect(pos, 10, 10, DustID.Corruption);
 							}
-                            RemnantFargosSoulsPlayer.NightTpCouldown = RemnantFargosSoulsPlayer.NightTpCouldownMax;
+                            remnantFargosSoulsPlayer.NightTpCouldown = remnantFargosSoulsPlayer.NightTpCouldownMax;
 						}
 					}
 				}
+			}
+		}
+        public override void OnEnterWorld()
+        {
+            ShopUtils.maxStyleStat = 0;
+            int sum = 0;
+            if (ModifyAccsesories.mayoresEstiloAccesorios.Max() > 0)
+            {
+                foreach (int estilo in ModifyAccsesories.mayoresEstiloAccesorios)
+                {
+                    sum += estilo;
+                }
             }
+            if (ModifyAccsesories.mayoresEstiloArmaduras.Max() > 0)
+            {
+                foreach (int estilo in ModifyAccsesories.mayoresEstiloArmaduras)
+                {
+                    sum += estilo;
+                }
+            }
+            ShopUtils.maxStyleStat = sum;
+            base.OnEnterWorld();
         }
+
+        public override void ModifyHitByProjectile(Projectile proj,ref Player.HurtModifiers modifiers)
+        {
+            if (!proj.hostile || proj.reflected)
+                return;
+
+            float damageMult = Main.GameModeInfo.EnemyDamageMultiplier;
+
+            if (Main.GameModeInfo.IsJourneyMode)
+            {
+                var power = CreativePowerManager.Instance.GetPower<CreativePowers.DifficultySliderPower>();
+
+                if (power.GetIsUnlocked())
+                    damageMult = power.StrengthMultiplierToGiveNPCs;
+            }
+
+            if (damageMult != 0f && !proj.GetGlobalProjectile<RemnantGlobalProjectile>().useVanillaDamageScale)
+                modifiers.SourceDamage /= damageMult * 2;
+        }
+
     }
 }//hola
 

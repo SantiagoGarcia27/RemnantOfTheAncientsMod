@@ -1,11 +1,12 @@
-﻿using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using RemnantOfTheAncientsMod.Common.Global;
+using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using RemnantOfTheAncientsMod.Content.Projectiles.Mage.Lazer;
+using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Creative;
-using RemnantOfTheAncientsMod.Content.Projectiles.Mage.Lazer;
-using RemnantOfTheAncientsMod.Common.Global;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Magic
 {
@@ -23,7 +24,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Magic
 			Item.DamageType = DamageClass.Magic;
 			Item.channel = true;
 			Item.autoReuse = true;
-			Item.mana = 1;
+			Item.mana = 10;
 			Item.rare = ItemRarityID.Orange;
 			Item.width = 30;
 			Item.height = 34;
@@ -42,8 +43,8 @@ namespace RemnantOfTheAncientsMod.Content.Items.Weapons.Magic
 			float ceilingLimit = target.Y;
 			for (int i = 0; i < 1; i++)
 			{
-				position = target - new Vector2(Main.rand.Next(-10, 10) * 16, 600f);
-				position.Y -= (100 * i);
+				position = target - new Vector2(Main.rand.Next(-10, 11).ToCoordinatePosition(), 600f);
+				position.Y -= 100 * i;
 				Vector2 heading;
 				heading = new Vector2(0, 20);
 				heading.Normalize();

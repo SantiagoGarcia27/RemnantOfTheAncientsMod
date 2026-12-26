@@ -1,9 +1,8 @@
 using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.Localization;
 using Terraria.Audio;
 using Terraria.GameContent.Creative;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace RemnantOfTheAncientsMod.Content.Items.Consumables.BossSummon
 {
@@ -22,8 +21,8 @@ namespace RemnantOfTheAncientsMod.Content.Items.Consumables.BossSummon
         
         public override void SetDefaults()
         {
-            Item.width = 20;
-            Item.height = 20;
+            Item.width = 26;
+            Item.height = 26;
             Item.maxStack = 999;
             Item.value = 0;
             Item.rare = ItemRarityID.Green;
@@ -41,7 +40,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Consumables.BossSummon
             SoundEngine.PlaySound(SoundID.Roar, player.position);
 
             int type = Main.dayTime ? NPCID.DungeonGuardian : NPCID.SkeletronHead;
-            if (Main.netMode != 1)
+            if (Main.netMode != NetmodeID.MultiplayerClient)
             {
                 
                 NPC.SpawnOnPlayer(player.whoAmI, type);

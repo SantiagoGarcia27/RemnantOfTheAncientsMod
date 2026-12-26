@@ -1,28 +1,21 @@
-using Terraria;
-using Microsoft.Xna.Framework;
-using static Terraria.ModLoader.ModContent;
-using Terraria.ModLoader;
-using RemnantOfTheAncientsMod.Content.Dusts;
-using Terraria.ID;
-using System.Collections.Generic;
-using Terraria.GameContent.ItemDropRules;
-using Terraria.DataStructures;
-using RemnantOfTheAncientsMod.Common.UtilsTweaks;
-using RemnantOfTheAncientsMod.Content.Items.Items;
-using System;
-using RemnantOfTheAncientsMod.Content.Items.Consumables.Pociones;
-using RemnantOfTheAncientsMod.Content.Items.Placeables.MusicBox;
-using RemnantOfTheAncientsMod.Common.Systems;
-using RemnantOfTheAncientsMod.Content.Items.Accesories;
-using static RemnantOfTheAncientsMod.Content.Items.Consumables.Pociones.Endless_Basic_Potion_Kit;
-using RemnantOfTheAncientsMod.Content.Items.Consumables.tresure_bag;
-using CalamityMod.NPCs;
 using CalamityMod;
+using CalamityMod.NPCs;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using RemnantOfTheAncientsMod.Content.Items.Armor.Cosmetic.Strawberry;
-using Terraria.GameContent;
-using RemnantOfTheAncientsMod.Content.Items.Items.Guides;
+using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using RemnantOfTheAncientsMod.Content.Dusts;
+using RemnantOfTheAncientsMod.Content.Items.Items;
 using RemnantOfTheAncientsMod.Content.Items.Weapons.Ranger;
+using SangarUtilities.Common;
+using SangarUtilities.Common.UtilsTweaks;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Terraria;
+using Terraria.GameContent.ItemDropRules;
+using Terraria.ID;
+using Terraria.ModLoader;
+using static Terraria.ModLoader.ModContent;
 
 namespace RemnantOfTheAncientsMod.Common.Global.NPCs
 {
@@ -42,8 +35,6 @@ namespace RemnantOfTheAncientsMod.Common.Global.NPCs
         public bool CanDrop = true;
 
         #region shadowDodge 
-        public bool shadowDodge;
-
         public float shadowDodgeCount;
         public int shadowDodgeTimer;
         public bool onHitDodge;
@@ -66,6 +57,9 @@ namespace RemnantOfTheAncientsMod.Common.Global.NPCs
 
         public static float DamageBonus = 1f;
         public static float LifeBonus = 1f;
+        public float DamageReduction = 0f;
+
+        public bool ShouldDrawBossBar = true;
 
         public override void ResetEffects(NPC NPC)
         {
@@ -78,7 +72,7 @@ namespace RemnantOfTheAncientsMod.Common.Global.NPCs
             //DamageBonus = 1f;
             //LifeBonus = 1f;
         }
-        public static void setStatBonus(float DamageBonusMultiplier = 1f, float LifeBonusMultiplier = 1f, char type = '*')
+        public static void SetStatBonus(float DamageBonusMultiplier = 1f, float LifeBonusMultiplier = 1f, char type = '*')
         {
             switch (type)
             {
@@ -103,86 +97,47 @@ namespace RemnantOfTheAncientsMod.Common.Global.NPCs
 
         public override void SetDefaults(NPC npc)
         {
-            if (npc.type == NPCID.BigMimicCrimson)
+            if (npc.type == NPCID.BigMimicCrimson || npc.type == NPCID.BigMimicCorruption)
             {
                 npc.lifeMax *= 2;
                 npc.defense += 10;
             }
-            if (npc.type == NPCID.BigMimicCorruption)
-            {
-                npc.lifeMax *= 2;
-                npc.defense += 10;
-            }
-
-            //if (npc.boss) 
-            //{
-            //	GetItemForTreasureBag(npc.type);
-            //}
         }
 
-        public override void UpdateLifeRegen(NPC NPC, ref int damage)
+        public override void UpdateLifeRegen(NPC npc, ref int damage)
         {
-            if (Burn_Sand)
-            {
-                if (NPC.lifeRegen > 0)
-                {
-                    NPC.lifeRegen = 0;
-                }
-                NPC.lifeRegen -= 16;
-                if (damage < 4)
-                {
-                    damage = 4;
-                }
-            }
-            if (hBurn)
-            {
-                if (NPC.lifeRegen > 0)
-                {
-                    NPC.lifeRegen = 0;
-                }
-                NPC.lifeRegen -= 16;
-                if (damage < 4)
-                {
-                    damage = 4;
-                }
-            }
-            if (Hell_Fire)
-            {
-                if (NPC.lifeRegen > 0)
-                {
-                    NPC.lifeRegen = 0;
-                }
-                NPC.lifeRegen -= 16;
-                if (damage < 6)
-                {
-                    damage = 6;
-                }
-            }
+            if (damage < 0) damage = 0;
+            int stackedDamage = damage;
+
+            if (Burn_Sand) stackedDamage += 4;
+            if (hBurn) stackedDamage += 4;   
+            if (Hell_Fire) stackedDamage += 6;
+
+            if (stackedDamage <= 0)
+                return;
+
+            if (npc.lifeRegen > 0)
+                npc.lifeRegen = 0;
+
+            npc.lifeRegen -= stackedDamage * 2;
+
+            if (damage < stackedDamage)
+                damage = stackedDamage;
+
+            npc.lifeRegenExpectedLossPerSecond = stackedDamage;
         }
         int timer = 0;
         public void SetDebuffs(NPC NPC)
         {
             if (NPC.HasBuff(BuffID.Electrified))
             {
-                if (NPC.lifeRegen > 0)
-                {
-                    NPC.lifeRegen = 0;
-                }
-                NPC.lifeRegen -= 16;
+                if (NPC.lifeRegen > 0) NPC.lifeRegen = -16;
+
                 int damage = 1;
-                if (timer++ % 6 == 0)
-                    NPC.SimpleStrikeNPC(damage, Main.player[Main.myPlayer].direction, false, 0f, DamageClass.Generic, false, 0, false);
-            }
-            if (NPC.HasBuff(BuffID.Stoned))
-            {
-                NPC.velocity = Vector2.Zero;
-            }
-            if (NPC.HasBuff(BuffID.TitaniumStorm))
-            {
-                //NPC.velocity = Vector2.Zero;
-
+                if (timer++ % 6 == 0) NPC.SimpleStrikeNPC(damage, 0, false, 0f, DamageClass.Generic, false, 0, false);
             }
 
+            if (NPC.HasBuff(BuffID.Stoned)) NPC.velocity = Vector2.Zero;          
         }
         public static bool BigMimicSummonCheck(int x, int y, Player user)
         {
@@ -202,7 +157,7 @@ namespace RemnantOfTheAncientsMod.Common.Global.NPCs
             {
                 ushort num5 = Main.tile[Main.chest[num].x, Main.chest[num].y].TileType;
                 int num6 = Main.tile[Main.chest[num].x, Main.chest[num].y].TileFrameX / 36;
-                if (TileID.Sets.BasicChest[num5] && (num5 != 21 || num6 < 5 || num6 > 6) && Main.chest[num].item[i] != null && Main.chest[num].item[i].type > 0)
+                if (TileID.Sets.BasicChest[num5] && (num5 != 21 || num6 < 5 || num6 > 6) && Main.chest[num].item[i] != null && Main.chest[num].item[i].type > ItemID.None)
                 {
                     if (Main.chest[num].item[i].type == ItemID.GoldenKey)
                     {
@@ -212,12 +167,9 @@ namespace RemnantOfTheAncientsMod.Common.Global.NPCs
                     else if (Main.chest[num].item[i].type == ItemType<JungleKey>())
                     {
                         num2 += Main.chest[num].item[i].stack;
-                        KeyId = ModContent.ItemType<JungleKey>();
+                        KeyId = ItemType<JungleKey>();
                     }
-                    //else if (Main.chest[num].item[i].type == 3091)
-                    //{
-                    //    num3 += Main.chest[num].item[i].stack;
-                    //}
+                   
                     else
                     {
                         num4++;
@@ -226,26 +178,21 @@ namespace RemnantOfTheAncientsMod.Common.Global.NPCs
             }
             if (num4 == 0 && num2 == 1)
             {
-                //if (num2[0] != 1)
-                //{
-                //_ = 1;
-                // }
-                if (TileID.Sets.BasicChest[Main.tile[x, y].TileType])
+                Tile tile = Main.tile[x, y];
+                if (TileID.Sets.BasicChest[tile.TileType])
                 {
-                    if (Main.tile[x, y].TileFrameX % 36 != 0)
-                    {
-                        x--;
-                    }
-                    if (Main.tile[x, y].TileFrameY % 36 != 0)
-                    {
-                        y--;
-                    }
+                    if (tile.TileFrameX % 36 != 0) x--;
+                    if (tile.TileFrameY % 36 != 0) y--;
+                    
                     int number = Chest.FindChest(x, y);
+                   
                     for (int j = 0; j < 40; j++)
                     {
                         Main.chest[num].item[j] = new Item();
                     }
+
                     Chest.DestroyChest(x, y);
+
                     for (int k = x; k <= x + 1; k++)
                     {
                         for (int l = y; l <= y + 1; l++)
@@ -256,64 +203,42 @@ namespace RemnantOfTheAncientsMod.Common.Global.NPCs
                             }
                         }
                     }
+
                     int number2 = 1;
-                    if (Main.tile[x, y].TileType == 467)
-                    {
-                        number2 = 5;
-                    }
+                    if (tile.TileType == TileID.Containers2) number2 = 5;
+                    
                     NetMessage.SendData(MessageID.ChestUpdates, -1, -1, null, number2, x, y, 0f, number);
                     NetMessage.SendTileSquare(-1, x, y, 3);
                 }
+
                 int npcId = GetMimicId(KeyId, user);
-                int num8 = NPC.NewNPC(user.GetSource_TileInteraction(x, y), x * 16 + 16, y * 16 + 32, npcId);
-                Main.npc[num8].whoAmI = num8;
-                NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, num8);
-                Main.npc[num8].BigMimicSpawnSmoke();
+                int npcIndex = NPC.NewNPC(user.GetSource_TileInteraction(x, y), (x + 1).ToCoordinatePosition(), (y + 2).ToCoordinatePosition(), npcId);
+
+                Main.npc[npcIndex].whoAmI = npcIndex;
+                NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);
+                Main.npc[npcIndex].BigMimicSpawnSmoke();
             }
             return false;
         }
         public static int GetMimicId(int KeyId, Player user)
         {
-            if (KeyId == ItemID.GoldenKey)
-            {
-                return user.ZoneSnow ? NPCID.IceMimic : NPCID.Mimic;
-            }
-            else if (KeyId == ModContent.ItemType<JungleKey>())
-            {
-                return NPCID.BigMimicJungle;
-            }
+            if (KeyId == ItemID.GoldenKey) return user.ZoneSnow ? NPCID.IceMimic : NPCID.Mimic;
+            if (KeyId == ItemType<JungleKey>()) return NPCID.BigMimicJungle;
             return NPCID.Mimic;
         }
 
-
-        public void GetItemForTreasureBag(int npcId)
-        {
-            List<IItemDropRule> rulesForNPCID = Main.ItemDropsDB.GetRulesForItemID(npcId);
-            List<DropRateInfo> list = new List<DropRateInfo>();
-            DropRateInfoChainFeed ratesInfo = new DropRateInfoChainFeed(1f);
-            foreach (IItemDropRule item3 in rulesForNPCID)
-            {
-                item3.ReportDroprates(list, ratesInfo);
-            }
-        }
         public override void AI(NPC npc)
         {
             UpdateImmunity();
             SetDebuffs(npc);
 
-            if (npc.HasBuff(BuffID.ShadowDodge))
-            {
-                shadowDodge = true;
-            }
-            if (npc.HasBuff(BuffID.Slow))
-            {
-                npc.velocity.X /= 2;
-            }
+            if (npc.HasBuff(BuffID.Slow)) npc.velocity.X /= 2;
+            
             base.AI(npc);
         }
         public override void ModifyHitByItem(NPC npc, Player player, Item item, ref NPC.HitModifiers modifiers)
         {
-            if (shadowDodge)
+            if (npc.HasBuff(BuffID.ShadowDodge))
             {
                 ShadowDodge(npc);
                 modifiers.FinalDamage.Flat = 0;
@@ -322,11 +247,15 @@ namespace RemnantOfTheAncientsMod.Common.Global.NPCs
             {
                 modifiers.SetCrit();
             }
+            if(DamageReduction > 0)
+            {
+                modifiers.FinalDamage.Flat *= 1 - DamageReduction /100;
+            }
             base.ModifyHitByItem(npc, player, item, ref modifiers);
         }
         public override void ModifyHitByProjectile(NPC npc, Projectile projectile, ref NPC.HitModifiers modifiers)
         {
-            if (shadowDodge)
+            if (npc.HasBuff(BuffID.ShadowDodge))
             {
                 ShadowDodge(npc);
                 modifiers.FinalDamage.Flat = 0;
@@ -337,55 +266,52 @@ namespace RemnantOfTheAncientsMod.Common.Global.NPCs
             }
             base.ModifyHitByProjectile(npc, projectile, ref modifiers);
         }
-        public override void HitEffect(NPC npc, NPC.HitInfo hit)
-        {
-
-            base.HitEffect(npc, hit);
-        }
         public override void ModifyHitPlayer(NPC npc, Player target, ref Player.HurtModifiers modifiers)
         {
-            if (CanMakeCrit)
-            {
-                if ((int)Main.rand.NextFloat(100) <= CritChance)
-                {
-                    modifiers.FinalDamage *= 2;
-                    //npc.damage *= 2;
-                }
-            }
+            if (CanMakeCrit && (int)Main.rand.NextFloat(100) <= CritChance) modifiers.FinalDamage *= 2;      
         }
 
         public override void DrawEffects(NPC NPC, ref Color drawColor)
         {
-            int type = DustType<PlaceHolder>();
-            int torchColor = 0;
+            List<int> dustTypes = [];
+            List<int> torchColors = [];
+
             if (Burn_Sand)
             {
-                type = DustType<QuemaduraA>();
-                torchColor = TorchID.Desert;
+                dustTypes.Add(DustType<QuemaduraA>());
+                torchColors.Add(TorchID.Desert);
             }
             if (Hell_Fire)
             {
-                type = DustType<Hell_Fire_P>();
-                torchColor = TorchID.Torch;
+                dustTypes.Add(DustType<Hell_Fire_P>());
+                torchColors.Add(TorchID.Torch);
             }
             if (hBurn)
             {
-                type = DustType<HollyBurn_P>();
-                torchColor = TorchID.White;
+                dustTypes.Add(DustType<HollyBurn_P>());
+                torchColors.Add(TorchID.White);
             }
 
-            if (Main.rand.Next(4) < 3 && type != DustType<PlaceHolder>())
+            foreach (var (type, torchColor) in dustTypes.Zip(torchColors, (type, torchColor) => (type, torchColor)))
             {
-                int dust = Dust.NewDust(NPC.position - new Vector2(2f, 2f), NPC.width + 4, NPC.height + 4, type, NPC.velocity.X * 0.4f, NPC.velocity.Y * 0.4f, 100, default(Color), 3.5f);
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity *= 1.8f;
-                Main.dust[dust].velocity.Y -= 0.5f;
-                if (Main.rand.NextBool(4))
+                int factor = 4;
+                int ammount = RemnantOfTheAncientsMod.ParticleMeter(factor);
+
+                if (Main.rand.Next(factor) > ammount / 2)
                 {
-                    Main.dust[dust].noGravity = false;
-                    Main.dust[dust].scale *= 0.5f;
+                    int index = Dust.NewDust(NPC.position - new Vector2(2f, 2f), NPC.width + 4, NPC.height + 4, type, NPC.velocity.X * 0.4f, NPC.velocity.Y * 0.4f, 100, default, 3.5f);
+                    Dust dust = Main.dust[index];
+                    dust.noGravity = true;
+                    dust.velocity *= 1.8f;
+                    dust.velocity.Y -= 0.5f;
+
+                    if (Main.rand.NextBool(4))
+                    {
+                        dust.noGravity = false;
+                        dust.scale *= 0.5f;
+                    }
+                    Lighting.AddLight(NPC.position, torchColor);
                 }
-                Lighting.AddLight(NPC.position, torchColor);
             }
         }
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
@@ -399,181 +325,38 @@ namespace RemnantOfTheAncientsMod.Common.Global.NPCs
                 base.ModifyNPCLoot(npc, npcLoot);
             }
         }
-        public override void OnSpawn(NPC npc, IEntitySource source)
-        {
-            if (npc.boss)
-            {
-                if (RemnantOfTheAncientsMod.CalamityMod != null)
-                {
-                    if (Main.netMode != NetmodeID.Server && !Main.player[Main.myPlayer].dead && Main.player[Main.myPlayer].active && Vector2.Distance(Main.player[Main.myPlayer].Center, npc.Center) < 6400f)
-                    {
-                        Main.player[Main.myPlayer].AddBuff(SangarUtilities.Common.CallUtils.GetBuffFromMod(RemnantOfTheAncientsMod.CalamityMod, "BossEffects"), 2);
-                    }
-                }
-            }
-            base.OnSpawn(npc, source);
-        }
         public override bool PreAI(NPC npc)
         {
-            if (npc.boss)
-            {
-                if (RemnantOfTheAncientsMod.CalamityMod != null)
+            if (npc.boss && RemnantOfTheAncientsMod.CalamityMod != null)
+            {         
+                foreach(Player player in Main.ActivePlayers)
                 {
-                    if (Main.netMode != NetmodeID.Server && !Main.player[Main.myPlayer].dead && Main.player[Main.myPlayer].active && Vector2.Distance(Main.player[Main.myPlayer].Center, npc.Center) < 6400f)
+                    if(!player.dead && Vector2.Distance(player.Center, npc.Center) < 6400f)
                     {
-                        Main.player[Main.myPlayer].AddBuff(SangarUtilities.Common.CallUtils.GetBuffFromMod(RemnantOfTheAncientsMod.CalamityMod, "BossEffects"), 2);
+                        player.AddBuff(CallUtils.TryGetBuffFromMod(RemnantOfTheAncientsMod.CalamityMod, "BossEffects"), 2);
                     }
                 }
             }
             return base.PreAI(npc);
         }
 
-        public override void ModifyActiveShop(NPC npc, string shopName, Item[] items)
-        {
-            foreach (Item item in items)
-            {
-                if (item is not null)
-                {
-                    decimal discount = Main.LocalPlayer.GetModPlayer<RemnantPlayer>().StyleStat != 0 ? (decimal)(1f - (Main.LocalPlayer.GetModPlayer<RemnantPlayer>().StyleStat / 100f)) : 1;
-                    discount = (float)discount > 0.1f ? discount : (decimal)0.1;
-
-                    item.shopCustomPrice = (int?)Math.Round((item.shopCustomPrice ?? item.value) * discount);
-                }
-            }
-        }
-        public override void SetupTravelShop(int[] shop, ref int nextSlot)
-        {
-            shop[nextSlot] = ModContent.ItemType<Strawberry_Hairpin>();
-            nextSlot++;
-            base.SetupTravelShop(shop, ref nextSlot);
-        }
-
-        public override void ModifyShop(NPCShop shop)
-        {
-            if (RemnantOfTheAncientsMod.AlchemistNPCMod != null)
-            {
-                if (shop.NpcType == SangarUtilities.Common.CallUtils.GetNpcFromMod(RemnantOfTheAncientsMod.AlchemistNPCMod, "Brewer"))
-                {
-                    string SHOP_4 = "MorePotions/Atheria";
-                    if (shop.Name == SHOP_4)
-                    {
-                        shop.Add(new Item(ItemType<Money_Collector_Potion>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 1, 50, 0) })
-                        .Add(new Item(ItemType<Commander_Potion>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 2, 50, 0) }, Condition.DownedEowOrBoc);
-                    }
-                }
-                if (shop.NpcType == SangarUtilities.Common.CallUtils.GetNpcFromMod(RemnantOfTheAncientsMod.AlchemistNPCMod, "Alchemist"))
-                {
-                    string BaseShop = "BaseShop";
-                    if (shop.Name == BaseShop)
-                    {
-                        shop.Add(new Item(ItemType<NecroticRestauration>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 0, 50, 0) }, Condition.DownedSkeletron);
-                    }
-                }
-                if (shop.NpcType == SangarUtilities.Common.CallUtils.GetNpcFromMod(RemnantOfTheAncientsMod.AlchemistNPCMod, "Musician"))
-                {
-                    string Sh5 = "Sh5";
-                    if (shop.Name == Sh5)
-                    {
-                        shop.Add(new Item(ItemType<DesertMusicBox>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 10, 0, 0) }, new Condition("Mods.RemnantOfTheAncientsMod.Conditions.DownedDesert", () => RemnantDownedBossSystem.downedDesert))
-                            .Add(new Item(ItemType<FrozenMusicBox>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 10, 0, 0) }, new Condition("Mods.RemnantOfTheAncientsMod.Conditions.DownedFrozen", () => RemnantDownedBossSystem.downedFrozen))
-                               .Add(new Item(ItemType<Frozenp2MusicBox>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 10, 0, 0) }, new Condition("Mods.RemnantOfTheAncientsMod.Conditions.DownedFrozen", () => RemnantDownedBossSystem.downedFrozen))
-                            .Add(new Item(ItemType<InfernalMusicBox>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 10, 0, 0) }, new Condition("Mods.RemnantOfTheAncientsMod.Conditions.DownedTyrant", () => RemnantDownedBossSystem.downedTyrant));
-                    }
-                }
-                if (shop.NpcType == SangarUtilities.Common.CallUtils.GetNpcFromMod(RemnantOfTheAncientsMod.AlchemistNPCMod, "Tinkerer"))
-                {
-                    string Shop1 = "MovementMisc";
-                    string Shop2 = "Combat";
-                    if (shop.Name == Shop1)
-                    {
-                        shop.Add(new Item(ItemType<Boot>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 5, 0, 0) });
-                    }
-                    if (shop.Name == Shop2)
-                    {
-                        shop.Add(new Item(ItemType<magic_stick>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 20, 0, 0) }, Condition.DownedEyeOfCthulhu);
-                    }
-                }
-                if (shop.NpcType == SangarUtilities.Common.CallUtils.GetNpcFromMod(RemnantOfTheAncientsMod.AlchemistNPCMod, "YoungBrewer"))
-                {
-                    string Shop1 = "Combinations";
-                    string Shop2 = "Flasks";
-                    if (shop.Name == Shop1)
-                    {
-                        shop.Add(new Item(ItemType<Ranger_Potion_Kit>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 5, 0, 0) })
-                            .Add(new Item(ItemType<Summon_Potion_Kit>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 4, 0, 0) })
-                            .Add(new Item(ItemType<Melee_Potion_Kit>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 3, 0, 0) })
-                            .Add(new Item(ItemType<Mage_Potion_Kit>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 4, 0, 0) })
-                            .Add(new Item(ItemType<Advanced_Potion_Kit>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 4, 0, 0) })
-                            .Add(new Item(ItemType<Tank_Potion_Kit>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 8, 0, 0) })
-                            .Add(new Item(ItemType<Exploration_Potion_Kit>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 15, 0, 0) })
-                            .Add(new Item(ItemType<Ultimate_Potion_Kit>()) { shopCustomPrice = Utils1.FormatMoney(0, 1, 0, 0, 0) }, Condition.DownedMoonLord);
-                    }
-                    if (shop.Name == Shop2)
-                    {
-                        shop.Add(new Item(ItemType<Sand_Flask>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 2, 0, 0) }, new Condition("Mods.RemnantOfTheAncientsMod.Conditions.DownedDesert", () => RemnantDownedBossSystem.downedDesert));
-                    }
-                }
-                if (shop.NpcType == SangarUtilities.Common.CallUtils.GetNpcFromMod(RemnantOfTheAncientsMod.AlchemistNPCMod, "Operator"))
-                {
-                    string MaterialShop = "Materials";
-                    string ModMaterialShop = "ModMaterials";
-                    string Bags1Shop = "ModBags1";
-                    string Bags2Shop = "ModBags2";
-                    if (shop.Name == MaterialShop)
-                    {
-                        shop.Add(new Item(ItemID.Cobweb) { shopCustomPrice = Utils1.FormatMoney(0, 0, 0, 50, 0) });
-                    }
-                    if (shop.Name == ModMaterialShop)
-                    {
-                        shop.Add(new Item(ItemType<Sand_escense>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 5, 0, 0) }, new Condition("Mods.RemnantOfTheAncientsMod.Conditions.DownedDesert", () => RemnantDownedBossSystem.downedDesert))
-                            .Add(new Item(ItemType<Ice_escense>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 1, 50, 0) }, new Condition("Mods.RemnantOfTheAncientsMod.Conditions.DownedFrozen", () => RemnantDownedBossSystem.downedFrozen))
-                            .Add(new Item(ItemType<Neutrum_Fragment>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 10, 0, 0) }, Condition.DownedMoonLord)
-                            .Add(new Item(ItemType<CelestialAmalgamate>()) { shopCustomPrice = Utils1.FormatMoney(0, 40, 0, 0, 0) }, Condition.DownedMoonLord);
-                    }
-                    if (shop.Name == Bags1Shop)
-                    {
-                        shop.Add(new Item(ItemType<desertBag>()) { shopCustomPrice = Utils1.FormatMoney(0, 1, 50, 0, 0) }, new Condition("Mods.RemnantOfTheAncientsMod.Conditions.DownedDesert", () => RemnantDownedBossSystem.downedDesert));
-
-                    }
-                    if (shop.Name == Bags2Shop)
-                    {
-                        shop.Add(new Item(ItemType<frostBag>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 1, 50, 0) }, new Condition("Mods.RemnantOfTheAncientsMod.Conditions.DownedFrozen", () => RemnantDownedBossSystem.downedFrozen))
-                            .Add(new Item(ItemType<infernalBag>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 2, 50, 0) }, new Condition("Mods.RemnantOfTheAncientsMod.Conditions.DownedTyrant", () => RemnantDownedBossSystem.downedTyrant));
-                    }
-                }
-            }
-            if (shop.NpcType == NPCID.GoblinTinkerer)
-            {
-                shop.Add(new Item(ItemType<Terracoin>()) { shopCustomPrice = Utils1.FormatMoney(0, 5, 50, 0, 0) }, Condition.IsNpcShimmered, Condition.Hardmode);
-                shop.Add(new Item(ItemType<AReforge_Guide>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 2, 0, 0) }, Condition.IsNpcShimmered);
-            }
-            if (shop.NpcType == NPCID.ArmsDealer)
-            {
-                shop.Add(new Item(ItemType<QuickDraw>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 1, 0, 0) });
-            }
-            if (shop.NpcType == NPCID.SkeletonMerchant)
-            {
-                shop.Add(new Item(ItemType<Darksign>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 7, 0, 0) }, Condition.DownedEyeOfCthulhu);
-            }
-            base.ModifyShop(shop);
-        }
+    
         public void SetImmuneTimeForAllTypes(int time)
         {
-
             immune = true;
             immuneTime = time;
-            for (int i = 0; i < hurtCooldowns.Length; i++)
-            {
-                hurtCooldowns[i] = time;
-            }
+
+            for (int i = 0; i < hurtCooldowns.Length; i++) hurtCooldowns[i] = time;
+            
         }
         public void ShadowDodge(NPC npc)
         {
             SetImmuneTimeForAllTypes(longInvince ? 120 : 80);
-
+            shadowDodgeCount = 0f;
             if (npc.HasBuff(BuffID.ShadowDodge))
             {
                 npc.RequestBuffRemoval(BuffID.ShadowDodge);
+                npc.buffTime[npc.FindBuffIndex(BuffID.ShadowDodge)] = 0;
             }
 
             PutHallowedArmorSetBonusOnCooldown();
@@ -613,6 +396,7 @@ namespace RemnantOfTheAncientsMod.Common.Global.NPCs
             {
                 immuneAlpha = 0;
             }
+
             for (int i = 0; i < hurtCooldowns.Length; i++)
             {
                 if (hurtCooldowns[i] > 0)
@@ -623,145 +407,109 @@ namespace RemnantOfTheAncientsMod.Common.Global.NPCs
         }
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (shadowDodge)
+            if (npc.HasBuff(BuffID.ShadowDodge))
             {
-                shadowDodgeCount += 1f;
-                if (shadowDodgeCount > 30f)
-                {
-                    shadowDodgeCount = 30f;
-                }
+                if (shadowDodgeCount++ > 30f) shadowDodgeCount = 30f;
             }
             else
             {
-                shadowDodgeCount -= 1f;
-                if (shadowDodgeCount < 0f)
-                {
-                    shadowDodgeCount = 0f;
-                }
+                if (shadowDodgeCount-- < 0f) shadowDodgeCount = 0f;
             }
-            //if (shadowDodgeCount > 0f)
-            //{
-            //    string _texture = npc.type < NPCID.Count ? "Terraria/Images/NPC_" + npc.type : NPCLoader.GetNPC(npc.type).Texture;
-            //    var Texture = ModContent.Request<Texture2D>(_texture);
 
-            //    Vector2 pos = npc.Center - Main.screenPosition + new Vector2(0f, npc.gfxOffY);
+            if (shadowDodgeCount > 0f)
+            {
+                string _texture = npc.type < NPCID.Count ? "Terraria/Images/NPC_" + npc.type : NPCLoader.GetNPC(npc.type).Texture;
+                var Texture = Request<Texture2D>(_texture);
 
-            //    SpriteEffects rotation = npc.direction == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+                Vector2 pos = npc.Center - Main.screenPosition + new Vector2(0f, npc.gfxOffY);
 
-            //    Main.EntitySpriteDraw((Texture2D)Texture, pos - new Vector2(3 * 16, 0), npc.frame, Color.Gray, npc.rotation, Texture.Size() * 0.18f, npc.scale, rotation, 0);
-            //    Main.EntitySpriteDraw((Texture2D)Texture, pos + new Vector2(1.5f * 16f, 0), npc.frame, Color.Gray, npc.rotation, Texture.Size() * 0.18f, npc.scale, rotation, 0);
-            //}
+                SpriteEffects rotation = npc.direction == -1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            base.PostDraw(npc, spriteBatch, screenPos, drawColor);
-        }
-        public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
+                Main.EntitySpriteDraw((Texture2D)Texture, pos - new Vector2(3 * 16, 0), npc.frame, Color.Gray, npc.rotation, Texture.Size() * 0.18f, npc.scale, rotation, 0);
+                Main.EntitySpriteDraw((Texture2D)Texture, pos + new Vector2(1.5f * 16f, 0), npc.frame, Color.Gray, npc.rotation, Texture.Size() * 0.18f, npc.scale, rotation, 0);
+            }
+
             if (CursedMark)
             {
                 SpriteEffects effects = SpriteEffects.None;
-                Vector2 vectorFrame = new(1, 1);/*new(TextureAssets.Npc[npc.type].Value.Width / 2, TextureAssets.Npc[npc.type].Value.Height / Main.npcFrameCount[npc.type] / 2);*/
-                Vector2 position = new Vector2(npc.Center.X + 0.5f * 16, npc.Center.Y - (TextureAssets.Npc[npc.type].Value.Height / Main.npcFrameCount[npc.type])) - Main.screenPosition;
-                var a = Request<Texture2D>("RemnantOfTheAncientsMod/Content/Effects/Effect/CurseMarkEffect");
-                position -= new Vector2(a.Width(), a.Height() / Main.npcFrameCount[npc.type]) /*/ 2f*/;
-                position += vectorFrame * 1f + new Vector2(0f, 4f + npc.gfxOffY);
-                Main.spriteBatch.Draw((Texture2D)a, position, null/*npc.frame*/, new Color(Color.White.R, Color.White.G, Color.White.B, 100), 0/*npc.rotation*/, vectorFrame, npc.scale, effects, 0f);
+                Vector2 origin = new(npc.width, npc.height);
+                Vector2 position = npc.Center;
+
+                position.X += (npc.width / 2);
+                position.Y -= (npc.height);
+                position -= Main.screenPosition;
+
+                var texture = Request<Texture2D>("RemnantOfTheAncientsMod/Content/Effects/Effect/CurseMarkEffect");
+                float rotation = 0f;
+                Color color = new(Color.White.R, Color.White.G, Color.White.B, 100);
+                float scale = Math.Max(npc.scale, 1f);
+
+                Main.spriteBatch.Draw((Texture2D)texture, position, null, color, rotation, origin, scale, effects, 1f);
             }
-            return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
+            base.PostDraw(npc, spriteBatch, screenPos, drawColor);
         }
+
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
-            if (onHitDodge && shadowDodgeTimer == 0)
-            {
-                npc.AddBuff(BuffID.ShadowDodge, 1800);
-            }
+            if (onHitDodge && shadowDodgeTimer == 0) npc.AddBuff(BuffID.ShadowDodge, 1800);
+            
             base.OnHitPlayer(npc, target, hurtInfo);
         }
         public override bool? CanBeHitByItem(NPC npc, Player player, Item item)
         {
-            if (immune)
-            {
-                return false;
-            }
+            if (immune) return false;
             return base.CanBeHitByItem(npc, player, item);
         }
         public override bool? CanBeHitByProjectile(NPC npc, Projectile projectile)
         {
-            if (immune)
-            {
-                return false;
-            }
+            if (immune) return false; 
             return base.CanBeHitByProjectile(npc, projectile);
         }
 
-        public static Mod GetMod(NPC npc)
-        {
-            ModLoader.TryGetMod("SangarUtilities", out Mod TerrariaMod);
-            ModNPC ModNpc = npc.ModNPC;
-            Mod mod = TerrariaMod;
-            if (ModNpc == null)
-                mod = ModNpc.Mod;
-            return mod;
-        }
         public static Mod GetMod(int type)
         {
             NPC npc = ContentSamples.NpcsByNetId[type];
-            ModLoader.TryGetMod("SangarUtilities", out Mod TerrariaMod);
-            ModNPC ModNpc = npc.ModNPC;
-            Mod mod = TerrariaMod;
-            if (ModNpc != null)
-                mod = ModNpc.Mod;
-            return mod;
+
+            if(npc.ModNPC != null && npc.ModNPC.Mod != null) return npc.ModNPC.Mod;
+            if (ModLoader.TryGetMod("SangarUtilities", out Mod TerrariaMod)) return TerrariaMod; 
+            
+            return null;
         }
-        public static int CountBoss(Mod mod)
+
+        public static int CountBoss(Mod mod) => CountBoss(mod,new List<int>());
+        public static int CountBoss(Mod mod, List<NPC> banned)
         {
-            int count = 0;
-            if (mod == null)
-                return 0;
-            foreach (NPC npc in SangarUtilities.Common.NpcList.BossList[mod])
-            {
-                count++;
-            }
-            return count;
-        }
-        public static int CountBoss(Mod mod,List<NPC> banned)
-        {
-            int count = 0;
-            if (mod == null)
-                return 0;
-            if (mod == RemnantOfTheAncientsMod.RemnantOfTheAncients)
-                return 3;
-            foreach (NPC npc in SangarUtilities.Common.NpcList.BossList[mod])
-            {
-                if (!banned.Contains(npc))
-                {
-                    count++;
-                }
-            }
-            return count;
+            List<int> _banned = banned.Select(n => n.type).ToList();
+            return CountBoss(mod, _banned);
         }
         public static int CountBoss(Mod mod, List<int> banned)
         {
+            if (mod == null) return 0;
+            if (mod == RemnantOfTheAncientsMod.RemnantOfTheAncients) return 3;
+            if (banned.Count == 0) return NpcList.BossList.Count;
+
             int count = 0;
-            if (mod == RemnantOfTheAncientsMod.RemnantOfTheAncients)
-                return 3;
-            foreach (NPC npc in SangarUtilities.Common.NpcList.BossList[mod])
+            foreach (NPC npc in NpcList.BossList[mod])
             {
-                if (!banned.Contains(npc.type))
-                {
-                    count++;
-                }
+                if (!banned.Contains(npc.type)) count++;
             }
             return count;
         }
-
+       
+        public static void DeleteBuff(NPC npc,int buffId)
+        { 
+            int idex = npc.FindBuffIndex(buffId);
+            if(idex >= 0) npc.DelBuff(idex);
+        }
+ 
         [JITWhenModsEnabled("CalamityMod")]
         public static void SetNpcDamageReductionCalamity(NPC npc, float normal, float revenge, float death, float bossrush, float infernum)
         {
-            if (SangarUtilities.Common.DificultyUtils.InfernumMode)
+            if (npc.TryGetGlobalNPC(out CalamityGlobalNPC calamityGlobal))
             {
-                npc.GetGlobalNPC<CalamityGlobalNPC>().DR = infernum;
+                if (DificultyUtils.InfernumMode) calamityGlobal.DR = infernum;                
+                else npc.DR_NERD(normal, revenge, death, bossrush);
             }
-            else npc.DR_NERD(normal, revenge, death, bossrush);
         }
     }
 }

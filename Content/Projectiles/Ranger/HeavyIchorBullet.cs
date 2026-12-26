@@ -1,8 +1,7 @@
-using System;
 using Microsoft.Xna.Framework;
 using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -21,7 +20,7 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Ranger
         {
             Projectile.width = 22;
             Projectile.height = 2;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             Projectile.friendly = true;
             Projectile.hostile = false;
             Projectile.DamageType = DamageClass.Ranged;
@@ -61,7 +60,7 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles.Ranger
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.Ichor, (int)Utils1.FormatTimeToTick(0, 0, 0, 20));
+            target.AddBuff(BuffID.Ichor, Utils1.FormatTimeToTick(0, 0, 0, 20));
             base.OnHitNPC(target, hit, damageDone);
         }
     }

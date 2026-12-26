@@ -1,0 +1,470 @@
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
+using RemnantOfTheAncientsMod.Common.Global.Items;
+using RemnantOfTheAncientsMod.Common.ReaperSystem;
+using RemnantOfTheAncientsMod.Common.RemPlayer;
+using RemnantOfTheAncientsMod.Content.Buffs.Buffs;
+using RemnantOfTheAncientsMod.Content.Items.Accesories;
+using RemnantOfTheAncientsMod.Content.Items.Armor.Reaper;
+using RemnantOfTheAncientsMod.Content.Items.Consumables.DificultChanger;
+using RemnantOfTheAncientsMod.Content.NPCs.Bosses.DesertAnnihilator;
+using RemnantOfTheAncientsMod.Content.NPCs.Bosses.FrozenAssaulter;
+using RemnantOfTheAncientsMod.Content.NPCs.Bosses.ITyrant;
+using RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms;
+using Stubble.Core.Classes;
+using System.Collections.Generic;
+using System.Linq;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
+using static RemnantOfTheAncientsMod.Netcode;
+using static Terraria.ModLoader.ModContent;
+
+
+public class ReaperPlayer : ModPlayer
+{
+    public bool ChaliceOn;
+    public bool ReaperFirstTime;
+    public override void ResetEffects()
+    {      
+        ChaliceOn = false;
+    }
+    public override void OnEnterWorld()
+    {
+    }
+
+    public override IEnumerable<Item> AddStartingItems(bool mediumCoreDeath)
+    {
+        if (mediumCoreDeath) return [new Item(ItemType<ReaperToggler>())];
+        return [new Item(ItemType<ReaperToggler>())];
+    }
+    public void DropReaperStarterKit()
+    {
+        if (!ReaperFirstTime)
+        {
+            Item.NewItem(Player.GetSource_DropAsItem(), Player.position, ItemID.ReaperHood);
+            Item.NewItem(Player.GetSource_DropAsItem(), Player.position, ItemID.ReaperRobe);
+            Item.NewItem(Player.GetSource_DropAsItem(), Player.position, ItemType<ReaperPants>());
+            Item.NewItem(Player.GetSource_DropAsItem(), Player.position, ItemType<ReaperChalice>());
+        }
+    }
+
+    public override void SaveData(TagCompound tag)
+    {
+        tag["ChaliceOn"] = ChaliceOn;
+        tag["ReaperFirstTime"] = ReaperFirstTime;
+        base.SaveData(tag);
+    }
+
+    public override void LoadData(TagCompound tag)
+    {
+        ChaliceOn = tag.GetBool("ChaliceOn");
+        ReaperFirstTime = tag.GetBool("ReaperFirstTime");
+        base.LoadData(tag);
+    }
+}
+public class ReaperEffectsPlayer : ModPlayer
+{
+    private static List<NPC> _hallucinationCandidates = [];
+    public bool ReaperSoulBoost;
+
+   
+
+    public Mod TerrariaMod;
+    public Mod RemnantOfTheAncientsM;
+    public Mod CalamityMod;
+
+
+    public override void Initialize()
+    {
+        base.Initialize();
+    }
+    public override void ResetEffects()
+    {
+        ReaperSoulBoost = false;
+    }
+
+    public override void OnEnterWorld()
+    {
+        ModLoader.TryGetMod("SangarUtilities", out TerrariaMod);
+        ModLoader.TryGetMod("RemnantOfTheAncientsMod", out RemnantOfTheAncientsM);
+        ModLoader.TryGetMod("CalamityMod", out CalamityMod);
+    }
+   
+    public override void UpdateEquips()
+    {
+        if (Player.wingTimeMax > 4) 
+            ReaperGlobalItem.ReaperWingsNerf(Player);
+    }       
+   
+    public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
+    {
+        float respawnMult = RespawnTimeCalculator();
+        float respawnTime = Player.respawnTimer * respawnMult;
+        Player.respawnTimer = (int)respawnTime;  
+    }
+   
+    public override void PostUpdateBuffs()
+    {
+        if (Reaper.ReaperMode)
+            Player.AddBuff(BuffType<ReaperBuff>(), 2);
+        
+    }   
+    private float RespawnTimeCalculator()
+    {
+        bool DesertAnhilatorActivated = SoulIsEnabled(NPCType<DesertAnnihilator>());
+
+        bool MoonlordRespawnActivated = SoulIsEnabled(NPCID.MoonLordCore);
+
+        if (Reaper.ReaperMode)
+        {
+            if (DesertAnhilatorActivated && !MoonlordRespawnActivated) 
+                return ReaperSoulBoost ? 0.7f : 0.8f;
+            else if (!DesertAnhilatorActivated && MoonlordRespawnActivated) 
+                return ReaperSoulBoost ? 0.5f : 0.7f;
+            else if (DesertAnhilatorActivated && MoonlordRespawnActivated) 
+                return ReaperSoulBoost ? 0.3f : 0.5f;
+        }
+        return 1;
+    }
+    public override bool FreeDodge(Player.HurtInfo info)
+    {
+        if (SoulIsEnabled(NPCID.BrainofCthulhu) && Reaper.ReaperMode)
+        {
+            if (Main.rand.NextBool(6))
+            {
+                Player.BrainOfConfusionDodge();
+                Player.SetImmuneTimeForAllTypes(120);
+                Dust.QuickDust(Player.position, Color.Gray);
+                return true;
+            }
+        }
+        return base.FreeDodge(info);
+    }
+    public void ReaperSoulsBoost()
+    {
+        bool ChaliceOn = Player.GetModPlayer<ReaperPlayer>().ChaliceOn;
+        float OgPlayerSpeed = Player.moveSpeed;
+        if (Reaper.ReaperMode && ChaliceOn)
+        {
+            if (SoulIsEnabled(NPCID.KingSlime))
+            {
+                float speedForce = (SoulsUpgradesLoadedActive(NPCID.KingSlime) / 100) + 1;
+                Player.moveSpeed = ReaperSoulBoost ? OgPlayerSpeed + speedForce * 1.25f : OgPlayerSpeed + speedForce;
+            }
+            if (SoulIsEnabled(NPCID.EyeofCthulhu))
+            {
+                Player.statLifeMax2 += ReaperSoulBoost ? 20 : 10;
+            }
+            if (SoulIsEnabled(NPCID.BrainofCthulhu))
+            {
+                Player.lifeRegen += ReaperSoulBoost ? 10 : 5;
+            }
+            if (SoulIsEnabled(NPCID.QueenBee))
+            {
+                Player.honey = true;
+                Player.strongBees = true;   
+            }
+            if (SoulIsEnabled(NPCID.SkeletronHead))
+            {
+                Player.statDefense += ReaperSoulBoost ? 10 : 5;
+            }
+            if (SoulIsEnabled(NPCID.WallofFlesh))
+            {
+                Player.GetDamage(DamageClass.Generic) += ReaperSoulBoost ? .20f : .10f;
+            }
+            if (SoulIsEnabled(NPCType<FrozenAssaulter>())) 
+                Player.GetModPlayer<RemnantPlayer>().FrostInmune();
+            if (SoulIsEnabled(NPCID.QueenSlimeBoss)) 
+                Player.statLifeMax2 += ReaperSoulBoost ? 30 : 15;
+            if (SoulIsEnabled(NPCID.TheDestroyer)) 
+                Player.pickSpeed -= ReaperSoulBoost ? 0.7f : 0.35f;
+            if (SoulIsEnabled(NPCID.Spazmatism)) 
+                Player.GetModPlayer<RemnantPlayer>().FireInmune();
+            if (SoulIsEnabled(NPCID.SkeletronPrime))
+            {
+                float JumpForce = SoulsUpgradesLoadedActive(NPCID.SkeletronPrime);
+                Player.findTreasure = true;
+                Player.dangerSense = ReaperSoulBoost;
+                Player.jumpSpeedBoost += ReaperSoulBoost ? JumpForce * 2 : JumpForce;
+            }
+            if (SoulIsEnabled(NPCID.HallowBoss))
+            {
+                Player.empressBrooch = true;
+                if (ReaperSoulBoost)
+                {
+                    Player.wingAccRunSpeed *= 2;
+                }
+            }
+
+            if (SoulIsEnabled(NPCType<InfernalTyrantHead>()))
+            {
+                Player.fireWalk = true;
+                Player.lavaImmune = true;
+                Player.GetDamage(DamageClass.Generic) += ReaperSoulBoost ? .20f : .10f;
+            }
+            if (SoulIsEnabled(NPCID.Golem)) 
+                Player.statDefense += ReaperSoulBoost ? 15 : 10;
+
+            if (Reaper.ReaperMode && SoulIsEnabled(NPCID.DukeFishron))
+            {
+                int damage = ReaperSoulBoost ? 280 : 140;
+                Player.GetModPlayer<RemnantPlayer>().AddMinion(ProjectileType<TempestClone>(), damage, 10f);
+                Player.aggro -= ReaperSoulBoost? 2400 : 400;            
+            }
+            if (SoulIsEnabled(NPCID.CultistBoss))
+            {
+                int damage = ReaperSoulBoost ? 980 : 680;
+                Player.GetModPlayer<RemnantPlayer>().AddMinion(ProjectileType<IceMistF>(), damage, 10f); 
+            }
+        }
+    }
+    public void ReaperSoulsBoost(Item item)
+    {
+        bool ChaliceOn = Player.GetModPlayer<ReaperPlayer>().ChaliceOn;
+        //float OgPlayerSpeed = Player.moveSpeed;
+        if (Reaper.ReaperMode && ChaliceOn)
+        {
+            if (SoulIsEnabled(NPCID.BrainofCthulhu))
+            {
+                Player.brainOfConfusionItem = item;
+            }
+            if (SoulIsEnabled(NPCID.Plantera))
+            {
+                Player.sporeSac = true;
+                Player.SporeSac(item);
+                Player.statLifeMax2 += ReaperSoulBoost ? 15 : 10;
+            }
+            if (SoulIsEnabled(NPCID.Deerclops))
+            {
+                SpawnHallucination(item);
+                if (ReaperSoulBoost)
+                {
+                    SpawnHallucination(item);
+                }
+            }
+        }
+    }
+
+    public bool SoulIsEnabled(int type)
+    {
+        ReaperSoulsPlayer souls = Player.GetModPlayer<ReaperSoulsPlayer>();
+        return souls.IsSoulLoaded(type) && souls.GetSoulActiveValue(type) > 0f;
+    }
+
+    public bool SoulsUpgradesLoaded(int type) => Player.GetModPlayer<ReaperSoulsPlayer>().IsSoulLoaded(type);
+    public float SoulsUpgradesLoadedActive(int type) => Player.GetModPlayer<ReaperSoulsPlayer>().GetSoulActiveValue(type);
+    
+
+    private void SpawnHallucination(Item item)
+    {
+        if (Player.whoAmI != Main.myPlayer) return;
+
+        Player.insanityShadowCooldown = Utils.Clamp(Player.insanityShadowCooldown - 1, 0, 100);
+
+        if (Player.insanityShadowCooldown > 0) return;
+
+        Player.insanityShadowCooldown = Main.rand.Next(20, 101);
+        float num = 500f;
+        int damage = 10;
+        if (Player.getDPS() >= 1) damage = Player.getDPS() / 4; //18;
+        _hallucinationCandidates.Clear();
+        for (int i = 0; i < 200; i++)
+        {
+            NPC nPC = Main.npc[i];
+            if (nPC.CanBeChasedBy(this) && !(Player.Distance(nPC.Center) > num) && Collision.CanHitLine(Player.position, Player.width, Player.height, nPC.position, nPC.width, nPC.height)) _hallucinationCandidates.Add(nPC);
+        }
+        if (_hallucinationCandidates.Count != 0)
+        {
+            Projectile.RandomizeInsanityShadowFor(Main.rand.NextFromCollection(_hallucinationCandidates), isHostile: false, out var spawnposition, out var spawnvelocity, out var ai, out var ai2);
+            Projectile.NewProjectile(new EntitySource_ItemUse(Player, item), spawnposition, spawnvelocity, ProjectileID.InsanityShadowFriendly, damage, 0f, Player.whoAmI, ai, ai2);
+        }
+    }
+
+    public override void OnHitByNPC(NPC npc, Player.HurtInfo hurtInfo)
+    {
+        if(SoulIsEnabled(NPCID.QueenBee)) QueenBeeEffect(hurtInfo);
+        base.OnHitByNPC(npc, hurtInfo);
+    }
+
+    public override void OnHitByProjectile(Projectile proj, Player.HurtInfo hurtInfo)
+    {
+        if (SoulIsEnabled(NPCID.QueenBee)) QueenBeeEffect(hurtInfo);
+        base.OnHitByProjectile(proj, hurtInfo);
+    }
+
+    internal void QueenBeeEffect(Player.HurtInfo hurtInfo)
+    {
+        if (!Reaper.ReaperMode || !Player.GetModPlayer<ReaperPlayer>().ChaliceOn) return;
+        if (SoulIsEnabled(NPCID.QueenBee))
+        {
+            int damage = Player.beeDamage(ReaperSoulBoost ? 80 : 20);
+            float knockback = Player.beeKB(ReaperSoulBoost ? 1 : 10);
+
+            Projectile.NewProjectile(Player.GetSource_OnHurt(hurtInfo.DamageSource), Player.Center, Vector2.Zero, ProjectileID.Bee, damage, knockback, Player.whoAmI);
+        }
+    }
+}
+
+public class ReaperSoulsPlayer : ModPlayer
+{
+    public Dictionary<string, bool> SoulsUpgradesLoaded = new(){};
+    public Dictionary<string, float> SoulsUpgradesLoadedActive = new() { };
+
+   /* public bool[] SoulsUpgradesLoaded =
+    [
+        false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false,
+        false, false, false, false
+    ];
+    public float[] SoulsUpgradesLoadedActive =
+    [
+        1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f,
+        1f, 1f, 1f
+    ];
+    public Dictionary<int, bool> SoulsUpgradesMaybeLoaded = [];
+    public Dictionary<int, float> SoulsUpgradesMaybeLoadedActive = [];*/
+
+
+    public override void Initialize()
+    {
+        foreach (var upgrade in Reaper.soulData)
+        {
+            string key = upgrade.UpgradeTagName;
+
+            SoulsUpgradesLoaded.TryAdd(key, false);
+            SoulsUpgradesLoadedActive.TryAdd(key, upgrade.MaxValue);
+        }
+    }
+
+    public bool IsSoulLoaded(int type)
+    {
+        string key = GetUpgradeTagName(type);
+
+        if(key == null) return false;
+
+        if (SoulsUpgradesLoaded.TryGetValue(key, out bool value)) return value;
+        return false;
+    }
+
+    public void SetSoulLoaded(int type, bool value)
+    {
+        string key = GetUpgradeTagName(type);
+        if (key == null) return;
+        SoulsUpgradesLoaded[key] = value;
+    }
+
+    public float GetSoulActiveValue(int type)
+    {
+        string key = GetUpgradeTagName(type);
+
+        if (key == null) return 0f;
+
+        if (SoulsUpgradesLoadedActive.TryGetValue(key, out float value)) return value;
+        return 0f;
+    }
+
+    public void SetSoulActiveValue(int type, float value)
+    {
+        string key = GetUpgradeTagName(type);
+        if (key == null) return;
+        SoulsUpgradesLoadedActive[key] = value;
+    }
+
+    private static string GetUpgradeTagName(int type)
+    {
+        return Reaper.soulData.FirstOrDefault(upgrade => upgrade.npcType == type)?.UpgradeTagName;
+    }
+
+    public override void SaveData(TagCompound tag)
+    {
+        foreach(string key in SoulsUpgradesLoaded.Keys)
+        {
+            tag[key] = SoulsUpgradesLoaded[key];
+            tag[key + "Active"] = (float)SoulsUpgradesLoadedActive[key];
+        }
+    }
+
+    /* public override void LoadData(TagCompound tag)
+     {
+         foreach (string key in SoulsUpgradesLoaded.Keys)
+         {
+             if (tag.ContainsKey(key))
+             {
+                 SoulsUpgradesLoaded[key] = tag.GetBool(key);
+             }
+
+             string activeKey = key + "Active";
+             if (tag.ContainsKey(activeKey))
+             {
+                 object value = tag[activeKey];
+                 if (value is float floatValue) SoulsUpgradesLoadedActive[key] = floatValue;
+             }
+         }
+     }*/
+
+    public override void LoadData(TagCompound tag)
+    {
+        foreach (ReaperUpgradeRegister upgrade in Reaper.soulData)
+        {
+            string key = upgrade.UpgradeTagName;
+
+            if (tag.ContainsKey(key)) SoulsUpgradesLoaded[key] = tag.GetBool(key);
+            else LoadOldKeys(upgrade,tag);
+            
+            string activeKey = key + "Active";
+            
+            if (tag.ContainsKey(activeKey)) SoulsUpgradesLoadedActive[key] = tag.GetFloat(activeKey);
+        }
+    }
+
+    private void LoadOldKeys(ReaperUpgradeRegister upgrade, TagCompound tag)
+    {
+        string oldKey = upgrade.npcType + "ReaperUpgrade";
+        string key = upgrade.UpgradeTagName;
+
+        if (upgrade.npc.ModNPC?.Mod.Name == "CalamityMod")
+        {
+            oldKey = upgrade.npc.ModNPC.GetType().Name + "ReaperUpgrade";
+        }
+
+        string oldActiveKey = oldKey + "Active";
+
+        if (tag.ContainsKey(oldKey)) SoulsUpgradesLoaded[key] = tag.GetBool(oldKey);
+
+        if (tag.ContainsKey(oldActiveKey)) SoulsUpgradesLoadedActive[key] = tag.GetFloat(oldActiveKey);
+    }
+
+    public override void SyncPlayer(int toWho, int fromWho, bool newPlayer)
+    {
+        SendSoulState(toWho, fromWho);
+    }
+
+    public void SendSoulState(int toWho = -1, int fromWho = -1)
+    {
+        ModPacket packet = Mod.GetPacket();
+
+        packet.Write((byte)RemnantOfTheAncientsModMessageType.SoulsUpgrades);
+        packet.Write((byte)Player.whoAmI);
+
+        packet.Write(SoulsUpgradesLoaded.Count);
+
+        foreach (var kvp in SoulsUpgradesLoaded)
+        {
+            string key = kvp.Key;
+
+            packet.Write(key);
+            packet.Write(kvp.Value);
+            packet.Write(SoulsUpgradesLoadedActive[key]);
+        }
+
+        packet.Send(toWho, fromWho);
+    }
+
+    public bool AllSoulsAreActive()
+    {
+        if(SoulsUpgradesLoaded.ContainsValue(false)) return false;
+        return true;
+    }
+}

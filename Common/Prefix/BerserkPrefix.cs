@@ -1,9 +1,7 @@
-using RemnantOfTheAncientsMod.Prefixe;
 using Terraria;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace RemnantOfTheAncientsMod.Prefixe
+namespace RemnantOfTheAncientsMod.Common.Prefix
 {
     public class Berserk : ModPrefix
     {

@@ -1,11 +1,10 @@
+using RemnantOfTheAncientsMod.Content.Items.Items;
 using Terraria;
+using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent.ItemDropRules;
 using Terraria.ModLoader.Utilities;
-using Terraria.Localization;
-using RemnantOfTheAncientsMod.Content.Items.Items;
-using Terraria.GameContent.Bestiary;
 
 namespace RemnantOfTheAncientsMod.Content.NPCs
 {
@@ -28,7 +27,7 @@ namespace RemnantOfTheAncientsMod.Content.NPCs
 
 		public override void SetDefaults()
 		{
-			NPC.width = 32;
+			NPC.width = 36;
 			NPC.height = 32;
 			NPC.damage = 25;
 			NPC.defense = 56;
@@ -37,7 +36,7 @@ namespace RemnantOfTheAncientsMod.Content.NPCs
 			NPC.DeathSound = SoundID.NPCDeath1;
 			NPC.value = 25f;
 			NPC.knockBackResist = 0.2f;
-			NPC.aiStyle = 1;
+			NPC.aiStyle = NPCAIStyleID.Slime;
 			AIType = NPCID.BlueSlime;
 			AnimationType = NPCID.BlueSlime;
 			Banner = Item.NPCtoBanner(NPCID.BlueSlime); ;
@@ -57,7 +56,7 @@ namespace RemnantOfTheAncientsMod.Content.NPCs
         public override void ModifyNPCLoot(NPCLoot NPCLoot)
 		{
 			NPCLoot.Add(ItemDropRule.Common(ItemID.Gel, 1));
-			NPCLoot.Add(ItemDropRule.Common(ModContent.ItemType<Reinforced_iron_ore>()));
+			NPCLoot.Add(ItemDropRule.Common(ModContent.ItemType<ReinforcedIronOre>()));
 		}
 
 		public override float SpawnChance(NPCSpawnInfo spawnInfo)

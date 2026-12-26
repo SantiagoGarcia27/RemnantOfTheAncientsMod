@@ -1,30 +1,29 @@
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using RemnantOfTheAncientsMod.Common.World;
+using RemnantOfTheAncientsMod.Content.Dusts;
+using RemnantOfTheAncientsMod.Content.Items.Tools.Utilidad;
+using RemnantOfTheAncientsMod.Content.Items.Weapons.Magic;
+using RemnantOfTheAncientsMod.Content.Projectiles.BossProjectiles.InfernalTyrant;
 using System;
 using System.Collections.Generic;
-using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.Personalities;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using RemnantOfTheAncientsMod.Content.Items.Tools.Utilidad;
-using RemnantOfTheAncientsMod.Content.Items.Weapons.Magic;
-using static Terraria.ModLoader.ModContent;
-using Terraria.GameContent.Events;
-using Terraria.GameContent;
-using ReLogic.Content;
-using Microsoft.Xna.Framework.Graphics;
-using Terraria.GameContent.Bestiary;
-using Terraria.GameContent.Personalities;
 using Terraria.Utilities;
-using RemnantOfTheAncientsMod.World;
-using Terraria.Audio;
-using RemnantOfTheAncientsMod.Content.Dusts;
-using RemnantOfTheAncientsMod.Content.Projectiles.BossProjectile;
-using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using static Terraria.ModLoader.ModContent;
 
 namespace RemnantOfTheAncientsMod.Content.NPCs.Town
 {
 
-	[AutoloadHead]
+    [AutoloadHead]
 	public class Time_Wizard : ModNPC
 	{
 		public override void SetStaticDefaults()
@@ -54,10 +53,6 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Town
 				.SetNPCAffection(NPCID.Angler, AffectionLevel.Dislike)
 				.SetNPCAffection(NPCID.BestiaryGirl, AffectionLevel.Hate)
 				.SetNPCAffection(NPCID.Demolitionist, AffectionLevel.Hate);
-			//DisplayName.SetDefault("Time Wizard");
-			//DisplayName.AddTranslation(GameCulture.FromCultureName(GameCulture.CultureName.French), "Magicien du temps");
-			//DisplayName.AddTranslation(GameCulture.FromCultureName(GameCulture.CultureName.Spanish), "Mago del tiempo");
-
 		}
 
 		public override void SetDefaults()
@@ -66,7 +61,7 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Town
 			NPC.friendly = true;
 			NPC.width = 18;
 			NPC.height = 40;
-			NPC.aiStyle = 7;
+			NPC.aiStyle = NPCAIStyleID.Passive;
 			NPC.damage = 10;
 			NPC.defense = 15;
 			NPC.lifeMax = 250;
@@ -91,29 +86,32 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Town
 				Dust.NewDust(NPC.position, NPC.width, NPC.height, DustType<Sparkle>());
 			}
 		}
-		public List<int> SpawnItems = new List<int>()
-		{
+		public HashSet<int> SpawnItems =
+		[
 			ItemID.GoldWatch,
 			ItemID.PlatinumWatch,
 			ItemID.GPS,
 			ItemID.PDA,
 			ItemID.CellPhone,
-			ItemID.Shellphone
-		};
+			ItemID.Shellphone,
+			ItemID.ShellphoneDummy,
+			ItemID.ShellphoneHell,
+			ItemID.ShellphoneOcean,
+			ItemID.ShellphoneSpawn
+		];
 		public override bool CanTownNPCSpawn(int numTownNPCs)
 		{
-			for (int k = 0; k < 255; k++)
+			if (NPC.downedBoss2)
 			{
-				Player player = Main.player[k];
-				if (!player.active) continue;
-
-				foreach (Item item in player.inventory)
+				foreach (Player player in Main.ActivePlayers)
 				{
-					if (SpawnItems.Contains(item.type))
+					foreach (Item item in player.inventory)
 					{
-						if (NPC.downedBoss2)
+						if (SpawnItems.Contains(item.type))
 						{
+
 							return true;
+
 						}
 					}
 				}
@@ -122,14 +120,14 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Town
 		}
 		public override List<string> SetNPCNameList()
 		{
-			return new List<string>()
-			{
-				"Gand Alf",
+			return
+            [
+                "Gand Alf",
 				"Dio",
 				"Gabriel",
 				"Johy",
 				"Harry"
-			};
+			];
 		}
 		public override void OnChatButtonClicked(bool firstButton, ref string shop)
 		{
@@ -163,7 +161,7 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Town
 
 		public override string GetChat()
 		{
-			WeightedRandom<string> chat = new WeightedRandom<string>();
+			WeightedRandom<string> chat = new();
 			int Wizard = NPC.FindFirstNPC(NPCID.Wizard);
 			int Clothier = NPC.FindFirstNPC(NPCID.Clothier);
 
@@ -200,59 +198,7 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Town
 			string a = imput.Replace("\u00BF", "¿").Replace("\u00A1", "¡").Replace("\u00E1", "á").Replace("\u00ED", "í");
 			return a;
 		}
-		//public bool FindItemInventoriPlayer(int ItemChoise)
-		//{
-		//	for (int k = 0; k < 255; k++)
-		//	{
-		//		Player player = Main.player[k];
-		//		if (!player.active)
-		//		{
-		//			continue;
-		//		}
-
-		//		foreach (Item item in player.inventory)
-		//		{
-		//			if (item.type == ItemChoise) return true;
-		//		}
-
-		//	}
-		//	return false;
-		//}
-
-
-
-		//public override void SetupShop(Chest shop, ref int nextSlot)
-		//{
-		//          AddShopItem(shop, nextSlot, ItemType<DayToken>(), Item.buyPrice(0, 1, 0, 0));
-		//          nextSlot++;
-		//          AddShopItem(shop, nextSlot, ItemType<NightToken>(), Item.buyPrice(0, 1, 0, 0));
-		//          nextSlot++;
-
-		//          if (Main.raining)
-		//	{
-		//              AddShopItem(shop, nextSlot, ItemType<RainToken>(), Item.buyPrice(0, 1, 0, 0));
-		//              nextSlot++;
-		//          }
-		//	if (Sandstorm.Happening)
-		//	{
-		//              AddShopItem(shop, nextSlot, ItemType<SandstormToken>(), Item.buyPrice(0, 1, 0, 0));
-		//              nextSlot++;
-		//          }
-		//	if (NPC.downedQueenBee)
-		//	{
-		//              AddShopItem(shop, nextSlot, ItemType<Judgment>(), Item.buyPrice(0, 2, 0, 0));
-		//              nextSlot++;
-		//          }
-		//          if (NPC.FindFirstNPC(NPCID.GoblinTinkerer) >= 0)
-		//          {
-		//              AddShopItem(shop, nextSlot, ItemType<PlayerStatViewer>(), Item.buyPrice(0, 40, 0, 0));
-		//              nextSlot++;
-		//          }
-		//	if (Main.hardMode)
-		//	{
-		//              AddShopItem(shop, nextSlot, ItemID.Sundial, Item.buyPrice(0, 20, 0, 0));
-		//              nextSlot++;
-		//          }
+		
 		public const string ShopName = "Shop";
 		public override void AddShops()
 		{
@@ -262,7 +208,8 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Town
 			.Add(new Item(ItemType<RainToken>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 1, 0, 0) },Condition.InRain)
 			.Add(new Item(ItemType<SandstormToken>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 1, 0, 0) },Condition.InSandstorm)
 			.Add(new Item(ItemType<Judgment>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 2, 0, 0) }, Condition.DownedQueenBee)
-			.Add(new Item(ItemType<PlayerStatViewer>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 40, 0, 0) }, new Condition("Mods.RemnantOfTheAncientsMod.Conditions.TinkererAlive", () => NPC.FindFirstNPC(NPCID.GoblinTinkerer) >= 0))
+            .Add(new Item(ItemType<BossSummonSaver>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 2, 0, 0) }, Condition.DownedSkeletron)
+            .Add(new Item(ItemType<PlayerStatViewer>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 40, 0, 0) }, new Condition("Mods.RemnantOfTheAncientsMod.Conditions.TinkererAlive", () => NPC.FindFirstNPC(NPCID.GoblinTinkerer) >= 0))
 			.Add(new Item(ItemID.Sundial) { shopCustomPrice = Utils1.FormatMoney(0, 0, 20, 0, 0) },Condition.Hardmode)
 			.Register();
 		}

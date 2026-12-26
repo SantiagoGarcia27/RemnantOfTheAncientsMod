@@ -1,17 +1,18 @@
 using Microsoft.Xna.Framework;
+using RemnantOfTheAncientsMod.Common.RemPlayer;
+using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using RemnantOfTheAncientsMod.Content.Items.Accesories;
+using RemnantOfTheAncientsMod.Content.Items.Tools;
 using System;
+using System.Linq;
 using Terraria;
+using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using static Terraria.ModLoader.ModContent;
 using Terraria.ModLoader.Utilities;
-using System.Linq;
 using Terraria.Utilities;
-using RemnantOfTheAncientsMod.Content.Items.Tools;
-using RemnantOfTheAncientsMod.Common.UtilsTweaks;
-using Terraria.GameContent.Bestiary;
-using RemnantOfTheAncientsMod.Content.Items.Accesories;
+using static Terraria.ModLoader.ModContent;
 
 namespace RemnantOfTheAncientsMod.Content.NPCs
 {
@@ -124,7 +125,9 @@ namespace RemnantOfTheAncientsMod.Content.NPCs
                 else if (player.inventory.Any(item => !item.IsAir && item.pick < 70 && item.pick > 0))
                 {
                     Item item = player.inventory.FirstOrDefault(item => !item.IsAir && item.pick < 70 && item.pick > 0);
-                    Main.npcChatText = Language.GetTextValue("Mods.RemnantOfTheAncientsMod.Dialogue.MinerSoul.ThanksDialogue1");
+                    string text = Language.GetTextValue("Mods.RemnantOfTheAncientsMod.Dialogue.MinerSoul.ThanksDialogue", item.Name);
+                    CombatText.NewText(new Rectangle((int)NPC.Center.X,(int)NPC.Center.Y, 1,1), new Color(255, 255, 255), text);
+                   // Main.npcChatText = Language.GetTextValue("Mods.RemnantOfTheAncientsMod.Dialogue.MinerSoul.ThanksDialogue1");
                     int IronPickaxeItemIndex = player.FindItem(item.type);
                     player.inventory[IronPickaxeItemIndex].TurnToAir();
                     player.QuickSpawnItem(NPC.GetSource_Loot(), ItemType<Ghost_Pickaxe>());
@@ -136,7 +139,7 @@ namespace RemnantOfTheAncientsMod.Content.NPCs
         }
         public void UpgradeItem(Player player, int input, int inputCount, int output, int outputCount, int money, int moneyCount)
         {
-            Main.npcChatText = Main.npcChatText = Language.GetTextValue("Mods.RemnantOfTheAncientsMod.Dialogue.MinerSoul.ThanksDialogue2");
+            Main.npcChatText = Main.npcChatText = Language.GetTextValue("Mods.RemnantOfTheAncientsMod.Dialogue.MinerSoul.UpgradeItem");
             int ItemIndex = player.FindItem(input);
             player.inventory[ItemIndex].TurnToAir();
             player.QuickSpawnItem(NPC.GetSource_Loot(), output, outputCount);
@@ -164,7 +167,7 @@ namespace RemnantOfTheAncientsMod.Content.NPCs
             var npcShop = new NPCShop(Type, ShopName);
 
             npcShop.Add(new Item(ItemType<ironstonepickaxe>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 1, 0, 0) })
-            .Add(new Item(ModContent.ItemType<SpectralLantern>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 5, 20, 0) }, Condition.DownedEyeOfCthulhu)
+            .Add(new Item(ItemType<SpectralLantern>()) { shopCustomPrice = Utils1.FormatMoney(0, 0, 5, 20, 0) }, Condition.DownedEyeOfCthulhu)
             .Add(new Item(ItemID.Torch) { shopCustomPrice = Utils1.FormatMoney(0, 0, 0, 30, 0) })
             .Add(new Item(ItemID.Wood) { shopCustomPrice = Utils1.FormatMoney(0, 0, 0, 20, 0) })
             .Add(new Item(ItemID.DirtBlock) { shopCustomPrice = Item.buyPrice(0, 0, 0, 2) })

@@ -1,14 +1,15 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using RemnantOfTheAncientsMod.Common.RemPlayer;
+using RemnantOfTheAncientsMod.Common.UtilsTweaks;
+using System.Collections.Generic;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
+using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
-using Terraria.GameContent;
-using System.Collections.Generic;
-using Terraria.Localization;
-using Terraria.ID;
-using RemnantOfTheAncientsMod.Common.UtilsTweaks;
 
 namespace RemnantOfTheAncientsMod.Common.UI.ChargeBar
 {
@@ -25,8 +26,8 @@ namespace RemnantOfTheAncientsMod.Common.UI.ChargeBar
 		public override void OnInitialize() {
 			
 			area = new UIElement();
-			area.Left.Set(-area.Width.Pixels - (600 * 1.5f) +60, 1f);
-            area.Top.Set(400, 0f); 
+			area.Left.Set(0, 0f);
+			area.Top.Set(0, 0f); 
 			area.Width.Set(81, 0f); 
 			area.Height.Set(25, 0f);
 
@@ -36,23 +37,30 @@ namespace RemnantOfTheAncientsMod.Common.UI.ChargeBar
             barFrame.Width.Set(75, 0f);
             barFrame.Height.Set(30, 0f);
 
-            textAmmo = new UIText("0/0", 0.8f); // text to show stat
-            textAmmo.Width.Set(31, 0f);//138
-            textAmmo.Height.Set(25, 0f);
-            textAmmo.Top.Set(-20, 0f);
-            textAmmo.Left.Set(20, 0f);
+			textAmmo = new UIText("0/0", 0.8f); // text to show stat
+			textAmmo.Width.Set(31, 0f);//138
+			textAmmo.Height.Set(25, 0f);
+			textAmmo.Top.Set(-22, 0f);
+			textAmmo.Left.Set(20, 0f);
 
 			gradientA = new Color(176, 176, 176); // A dark purple
 			gradientB = new Color(224, 119, 49); // A light purple
 
-			area.Append(textAmmo);
 			area.Append(barFrame);
+			area.Append(textAmmo);
 			Append(area);
 		}
 
 		public override void Draw(SpriteBatch spriteBatch) {
-                if (Main.LocalPlayer.HeldItem.stack <= 0 || RemnantPlayer.GenericAmmoAmmountMax <= 0 || RemnantPlayer.GenericAmmoAmmount == RemnantPlayer.GenericAmmoAmmountMax)
-					return;
+			RemnantPlayer remnantPlayer = Main.LocalPlayer.GetModPlayer<RemnantPlayer>();
+
+            if (Main.LocalPlayer.HeldItem.stack <= 0 ||
+				remnantPlayer.GenericAmmoAmmountMax <= 0 ||
+				remnantPlayer.GenericAmmoAmmount >= remnantPlayer.GenericAmmoAmmountMax)
+            {
+                return;
+            }
+
             base.Draw(spriteBatch);
         }
 
@@ -61,7 +69,8 @@ namespace RemnantOfTheAncientsMod.Common.UI.ChargeBar
 		{
 			base.DrawSelf(spriteBatch);
 
-			float quotient = (float)RemnantPlayer.GenericAmmoAmmount / RemnantPlayer.GenericAmmoAmmountMax; 
+            RemnantPlayer remnantPlayer = Main.LocalPlayer.GetModPlayer<RemnantPlayer>();
+            float quotient = (float)remnantPlayer.GenericAmmoAmmount / remnantPlayer.GenericAmmoAmmountMax; 
 			quotient = Utils.Clamp(quotient, 0f, 1f); 
 
 			Rectangle hitbox = barFrame.GetInnerDimensions().ToRectangle();
@@ -85,14 +94,21 @@ namespace RemnantOfTheAncientsMod.Common.UI.ChargeBar
 		}
 
 		public override void Update(GameTime gameTime) {
-            if (RemnantPlayer.GenericAmmoAmmountMax <= 0)
-                return;
+            RemnantPlayer remnantPlayer = Main.LocalPlayer.GetModPlayer<RemnantPlayer>();
+
+            if (remnantPlayer.GenericAmmoAmmountMax <= 0)
+				return;
 			Player player = Main.LocalPlayer;
 
-           
-            Item item = Utils1.ChooseAmmo(player.HeldItem, AmmoID.Bullet);
-            textAmmo.SetText(GenericAmmoCouldownUISystem.Text.Format(RemnantPlayer.GenericAmmoAmmount + "/" + RemnantPlayer.GenericAmmoAmmountMax + (item != null? $"[I:{item.type}]": "")));
-            base.Update(gameTime);
+			Vector2 screenPos = (player.position - Main.screenPosition) / Main.UIScale;
+			float barX = screenPos.X + (player.width / 2f / Main.UIScale) - (area.Width.Pixels / 2f);
+			float barY = screenPos.Y - 40;
+			area.Left.Set(barX, 0f);
+			area.Top.Set(barY, 0f);
+
+			Item item = Utils1.ChooseAmmo(player, player.HeldItem);
+			textAmmo.SetText(GenericAmmoCouldownUISystem.Text.Format(remnantPlayer.GenericAmmoAmmount + "/" + remnantPlayer.GenericAmmoAmmountMax + (item != null? $" [I:{item.type}]": "")));
+			base.Update(gameTime);
 		}
 	}
 

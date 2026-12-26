@@ -4,7 +4,7 @@ using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace RemnantOfTheAncientsMod.Common.UI.ReaperUI
+namespace RemnantOfTheAncientsMod.Common.UI.BookUI
 {
     [Autoload(Side = ModSide.Client)] // This attribute makes this class only load on a particular side. Naturally this makes sense here since UI should only be a thing clientside. Be wary though that accessing this class serverside will error
 	public class BookUISystem : ModSystem
@@ -45,9 +45,7 @@ namespace RemnantOfTheAncientsMod.Common.UI.ReaperUI
 		// Adding a custom layer to the vanilla layer list that will call .Draw on your interface if it has a state
 		// Setting the InterfaceScaleType to UI for appropriate UI scaling
 		public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers) {
-			
-			
-			
+	
 			int mouseTextIndex = layers.FindIndex(layer => layer.Name.Equals("Vanilla: Mouse Text"));
 			if (mouseTextIndex != -1) {
 				layers.Insert(mouseTextIndex, new LegacyGameInterfaceLayer(

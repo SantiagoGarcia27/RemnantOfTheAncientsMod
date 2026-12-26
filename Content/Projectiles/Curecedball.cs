@@ -1,13 +1,13 @@
-using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using RemnantOfTheAncientsMod.Content.Buffs.Debuff;
+using System;
 using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static Terraria.ModLoader.ModContent;
-using Terraria.Audio;
-using Terraria.GameContent;
-using RemnantOfTheAncientsMod.Content.Buffs.Debuff;
 
 namespace RemnantOfTheAncientsMod.Content.Projectiles
 {
@@ -32,7 +32,7 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles
 			Projectile.extraUpdates = 1;
 			Main.projFrames[Projectile.type] = 3;
 			Projectile.ignoreWater = true;
-			Projectile.aiStyle = ProjectileID.BallofFire;
+			//Projectile.aiStyle = ProjectileID.BallofFire;
 			Projectile.CloneDefaults(ProjectileID.BallofFire);
 
 		}
@@ -69,7 +69,7 @@ namespace RemnantOfTheAncientsMod.Content.Projectiles
 			Main.instance.LoadProjectile(Projectile.type);
 			Texture2D texture = TextureAssets.Projectile[Projectile.type].Value;
 
-			// Redraw the projectile with the color not influenced by light
+			// Redraw the projectile with the MainColor not influenced by light
 			Vector2 drawOrigin = new Vector2(texture.Width * 0.5f, Projectile.height * 0.5f);
 			for (int k = 0; k < Projectile.oldPos.Length; k++)
 			{

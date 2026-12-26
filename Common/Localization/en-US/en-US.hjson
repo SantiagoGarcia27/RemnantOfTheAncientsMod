@@ -6,24 +6,16 @@ Mods: {
 			To fix it please disable the "{0}" option in calamity settings.
 			'''
 
-		SetBonus: {
-			Tuxonite:
-				'''
-				Randomly puts you in stealth, 
-				increasing ranged ability and reducing chance for enemies to target you
-				'''
-			Daylight:
-				'''
-				During the day, doubles the health regeneration.
-				At night increases max mana by 20.
-				Bright Daisy no cost mana.
-				'''
-		}
-
 		Messages: {
 			Reaper: {
 				On: Welcome to hell, now you're a reaper.
 				Off: Well your soul is free... for now.
+			}
+
+			RaiderInvasions: {
+				DisplayName: Raider assault
+				StartMessage: A raider assault has arrived!
+				DefeatMessage: A raider assault has been defeated!
 			}
 		}
 
@@ -36,7 +28,7 @@ Mods: {
 				FarFromHome: Could you please get me back to my house?
 				DislikeCrowded: There are too many people around, it makes it hard for me to focus on my studies.
 				HateCrowded: I can't test my spells with so many people around!
-				LikeBiome: "{BiomeName} is a very nice place to live."
+				LikeBiome: "{BiomeName} is a very nice place to live"
 				LoveBiome: I love {BiomeName}.
 				DislikeBiome: It's way too cold in {BiomeName}, I'm freezing!
 				HateBiome: Its kind of hard to view the sky while being attacked by monsters in {BiomeName}.
@@ -49,7 +41,7 @@ Mods: {
 
 		Dialogue: {
 			Time_Wizard: {
-				WizardDialogue: "{0}?, He is a great friend of mine, I remember when we studied at the school of witchcraft."
+				WizardDialogue: "{0}?, He is a great friend of mine, I remember when we studied at the school of witchcraft"
 				ClotierDialogue:
 					'''
 					Oh? You're approaching me? Instead of running away, you're coming right to me?
@@ -73,38 +65,60 @@ Mods: {
 					I remember those days when I was looking for gold in these parts.
 					But now I've run out of a iron pick, could you get me one?
 					'''
-				ThanksDialogue1: Many thanks....
+				ThanksDialogue: Thanks you....
 				UpgradeItem: I upgrade your item...
+			}
+
+			Clothier: {
+				StyleDialogue1: By the way, I see that your style is {0} and your current discount is {1}%
+				StyleDialogue2: I see your style is at {0} right now. That earns you a {1}% discount
+				StyleDialogue3: By the way, your style is currently {0}, giving you a {1}% discount
+				StyleDialogue4: I couldn't help but notice your style is {0}. That gives you a {1}% discount
+				StyleDialogue5: I see your style is {0}. That qualifies you for a {1}% discount
+				HighStyleDialogue1: What incredible clothes you're wearing! With a style of {0}, you're sure to get an astonishing {1}% discount!
+				MaxStyleDialogue1: Amazing! I've never seen anyone with such great taste! With your unbeatable {0} style points, you're sure to get a stunning {1}% discount!
 			}
 		}
 
 		UI: {
-			Buttoms: {
-				DeliverPickaxe: Deliver pickaxe
-				UpgradeItem: Upgrade {0}
-				SkipDay: Skip day
-			}
+			SoulLocked: "[Locked]"
+			SoulActive: "[Active]"
+			SoulInactive: "[Inactive]"
 
-			ReaperTitle: Souls
+			SoulDesc: {
+				KingSlime: The royal jelly courses through your veins, granting 30% increased movement speed.
+				EyeOfCthulhu: The all-seeing eye strengthens your vitality, permanently increasing max life by 10.
+				BrainOfCthulhu: A psychic barrier shields your mind, granting immunity to Confusion and Slow.
+				QueenBee: The queen's venom fortifies your blood, granting immunity to Poisoned.
+				Skeletron: Ancient bones reinforce your body, increasing defense by 5.
+				Deerclops: Shadowy hands emerge from beyond to strike your foes, dealing 25% of your total DPS.
+				DesertAnnihilator: The desert's resilience flows through you, reducing your respawn time.
+				WallOfFlesh: The flesh barrier's raw power surges within you, increasing all damage by 10%.
+				FrozenAssaulter: An icy aura envelops your body, granting immunity to Frozen, Chilled, and Frostburn.
+				QueenSlime: Crystalline essence fortifies your constitution, permanently increasing max life by 15.
+				Spazmatism: The cursed flame's fury shields you from all fire debuffs.
+				Retinazer: Mechanical precision unlocks your full potential, removing flight restrictions in Reaper Mode.
+				SkeletronPrime: Mechanical augmentation enhances your legs drastically and grants the ability to see hidden minerals.
+				Destroyer: The destroyer's relentless energy accelerates your mining speed by 35%.
+				Plantera: The jungle's life force increases your max life by 10 and releases damaging spores around you.
+				InfernalTyrant: The tyrant's infernal might increases all damage by 10% and shields you from lava and fire blocks.
+				Golem: The golem's stone skin hardens your body, increasing defense by 10.
+				EmpressOfLight: Radiant wings of pure light carry you endlessly, granting infinite flight.
+				DukeFishron: A raging Sharknado orbits around you, shredding any enemy that gets too close.
+				LunaticCultist: A mystical Ice Mist surrounds you, freezing enemies that dare approach.
+				MoonLord: The Moon Lord's lingering essence weakens death's grip, reducing your respawn time.
+			}
 
 			Couldowns: {
-				CouldownBar: "{0}s"
 				AmmoBar: "{0}"
+				CouldownBar: "{0}"
 			}
 
-			AscendedReforgesTitle: Ascended Reforges
-			AscendedReforgesText:
-				'''
-				In order for a reforge to advance to a higher level you must meet the following requirements:
-
-				-A tinkerer imbued with the brilliant power of radiance
-
-				-A weapon reforged with a maximum level reforge (example: Legendary)
-
-				-And finally, a currency to pay for the work, this must be a terra coin
-
-				Once you have everything, your next reforge can ascend
-				'''
+			Buttoms: {
+				SkipDay: Skip day
+				UpgradeItem: Empower item
+				DeliverPickaxe: Deliver pickaxe
+			}
 		}
 
 		IntroScreen: {
@@ -142,8 +156,21 @@ Mods: {
 					'''
 				JokeTextToDisplay:
 					'''
-					Ruler of the underworld
+					Yes, another worm
 					Infernal Tyrant
+					'''
+			}
+
+			GemstoneCrusherIntroScreen: {
+				TextToDisplay:
+					'''
+					Ruined sculptor guardian
+					Gemstone Crusher
+					'''
+				JokeTextToDisplay:
+					'''
+					The fastest runner
+					Gemstone Crusher
 					'''
 			}
 		}
@@ -151,13 +178,15 @@ Mods: {
 		Prefix: {
 			Description: {
 				Life: +{0} max life
-				Defense: +{0} defense
-				Speed: +{0}% movement speed
-				CritChance: +{0}% critical strike chance
-				Damage: +{0}% damage
-				MeleeSpeed: +{0}% melee speed
-				LifeRegeneration: +{0} life regeneration
-				DamageReduction: +{0}% damage reduction
+				Defense: "{0} defense"
+				Speed: "{0}% movement speed"
+				CritChance: "{0}% critical strike chance"
+				Damage: "{0}% damage"
+				MeleeSpeed: "{0}% melee speed"
+				LifeRegeneration: "{0} life regeneration"
+				DamageReduction: "{0}% damage reduction"
+				Luck: "{0} Luck"
+				Rarity: "{0} item rarity"
 			}
 		}
 
@@ -165,8 +194,10 @@ Mods: {
 			Acurate.DisplayName: Accurate
 			Atletic.DisplayName: Athletic
 			Berserk.DisplayName: Berserk
+			BerserkProjectile.DisplayName: Berserk
 			Gigant.DisplayName: Giant
 			Healer.DisplayName: Healer
+			Heavy.DisplayName: Heavy
 			Healthy.DisplayName: Healthy
 			Impenetrable.DisplayName: Impenetrable
 			Regenerative.DisplayName: Regenerative
@@ -180,6 +211,9 @@ Mods: {
 			Shadow.DisplayName: Shadow
 			Weapon.Exquisite.DisplayName: Exquisite
 			Accessory.Shadow.DisplayName: Shadow
+			Pure.DisplayName: Pure
+			Harmful.DisplayName: Harmful
+			Cursed.DisplayName: Cursed
 		}
 
 		Generic: {
@@ -211,6 +245,7 @@ Mods: {
 			IncreasedLifeMax: Increases maximum life by {0}
 			IncreasedLifeMaxPercent: Increases maximum life by {0}%
 			IncreasedPickSpeed: "{$CommonItemTooltip.PercentIncreasedMiningSpeed}"
+			ReforgeCatalystTooltip: Can be applied on a {0}
 		}
 
 		EditVanilla: {
@@ -220,7 +255,7 @@ Mods: {
 			FishMultipleLine: Fires {0} lines at once.
 			IncreasedLuck: Increase luck by {0}
 			IncreasedBootSpeedInBlock: ", and even faster on {0}"
-			IncreasedFallSpeed: Increases fall acceleration
+			IncreasedFallSpeed: Increases fall acceleration when press down key
 			NanoBulletDrone: Spawn nano drones when hit enemies.
 		}
 
@@ -240,11 +275,13 @@ Mods: {
 			SoulOfDivinityHeader: Soul Of Divinity
 			DivineAuraEffect: DivineAura
 			GodModeEffect: Immortality
+			StoneBandEffect: Stomp
+			StoneBandSappireEffect: Obital saphire
 		}
 
 		Buffs: {
 			CentryBuff: {
-				DisplayName: Comander Potion
+				DisplayName: Commander Potion
 				Description: Increased max number of sentries
 			}
 
@@ -290,22 +327,22 @@ Mods: {
 
 			Mage_Infusion: {
 				DisplayName: Mage infusion
-				Description: Mods.RemnantOfTheAncientsMod.Buffs.Mage_Infusion.Description
+				Description: Increase magic damage and mana regeneration
 			}
 
 			Melee_Infusion: {
 				DisplayName: Melee infusion
-				Description: Mods.RemnantOfTheAncientsMod.Buffs.Melee_Infusion.Description
+				Description: Increase melee damage and speed
 			}
 
 			Mining_infusion: {
 				DisplayName: Mining infusion
-				Description: Mods.RemnantOfTheAncientsMod.Buffs.Mining_infusion.Description
+				Description: Increase mining speed and range
 			}
 
 			Poseidon_Infusion: {
 				DisplayName: Poseidon infusion
-				Description: Mods.RemnantOfTheAncientsMod.Buffs.Poseidon_Infusion.Description
+				Description: Increased liquid afinity and give you fishing buffs
 			}
 
 			Ranger_Infusion: {
@@ -315,7 +352,7 @@ Mods: {
 
 			Summon_Infusion: {
 				DisplayName: Summon infusion
-				Description: Mods.RemnantOfTheAncientsMod.Buffs.Summon_Infusion.Description
+				Description: Increase your max minions and turret ammount.
 			}
 
 			Tank_Infusion: {
@@ -360,7 +397,7 @@ Mods: {
 
 			EvilEyeMinionBuff: {
 				DisplayName: Evil eye
-				Description: The Yggdrasil will protect you
+				Description: The evil eye will protect you
 			}
 
 			ExcaliburMinionBuff: {
@@ -425,7 +462,7 @@ Mods: {
 					Many thanks to -febo1apolo - eltonyhelou - Jormanas_gt 
 					-LaGalletaOtaku -licenciado_carlos -Millogp -JMessiahs -starlord101094 
 					-RBTTIM -Arvid_7 -Marcusfenix8593 -vitocox411 -zero-greyhound
-					-Vic38878 -SudsierBard -perrito_coca -Dialex1205 -Josesillo606 
+					-Shadowrath06 -Vic38878 -SudsierBard -perrito_coca -Dialex1205 -Josesillo606 
 					-gaonawithg -Samuchamulol -Chuckysin -PAT0MALO -perrito_coca -Frikiceoo 
 					-Marqui020 -ScarletMoonGA -tomasgrox -Mr_Scolex -Jhotx_24 -natillon -R3V4NTV
 					-Rockerheadd -mateoamii -JuanitoLive -DDS0210 -charlestwi -zakzar01 -Wuchang234 
@@ -433,7 +470,7 @@ Mods: {
 					-Juanoma2912 -mrbelieved -musytari1 -Mau518 -The_Manquequito -¡RazorOnUwU -1v1SinCamisa
 					-JoseRoyalty_ -TheMalk11 -kevinprogame06 -omarshdio -gamerhuefe -Andrucastell -Fernastors 
 					-LBJ_XD -d4rckn3 -ommyalolok0 -yellowpop -wirytiox -Johy315 -IVasher -poshosupremo -elmizu -StillJuno
-					-moardiego
+					-AarGonz_ -moardiego -Slash9511 -Sandiosan
 					for being the first to give this mod a chance
 					'''
 			}
@@ -454,53 +491,96 @@ Mods: {
 			}
 
 			Sand_Weapons: {
-				DisplayName: "[c/48E16F:Wepon Imbue: Burning Sand]"
+				DisplayName: "[c/48E16F:Weapon Imbue: Burning Sand]"
 				Description: You are losing life
 			}
 
 			Bee: {
 				DisplayName: Queen Bee
-				Description: The bees give you their power
+				Description:
+					'''
+					The bees give you their power
+					Increase armor penetration and defense
+					Release bees when take damage
+					Gain honey effect
+					'''
 			}
 
 			BrainOfChutuluScrollBuff: {
 				DisplayName: Dodge Apprentice
-				Description: You are untouchable
+				Description:
+					'''
+					You are untouchable
+					Gain a perfect  dodge
+					'''
 			}
 
 			Eye: {
 				DisplayName: Dash master
-				Description: Your reflexes sharpen
+				Description:
+					'''
+					Your reflexes sharpen
+					Increase your Jump height and remove fall damage
+					Gain the ability to dash
+					'''
 			}
 
 			Infernal: {
 				DisplayName: Infernal
-				Description: The flames of hell cover you
+				Description:
+					'''
+					The flames of hell cover you
+					Damage increased and gain a fire ring arround you
+					'''
 			}
 
 			MasterD: {
 				DisplayName: Master of the Desert
-				Description: You feel with leadership
+				Description:
+					'''
+					You feel with leadership
+					Increase the movement speed
+					Increase summon damage and max minions
+					'''
 			}
 
 			Putrid: {
 				DisplayName: Putrid
-				Description: You're breaking down
+				Description:
+					'''
+					You're breaking down
+					Increase damage reduction and critical strike chance
+					'''
 			}
 
 			QueenSlimeScrollBuff: {
 				DisplayName: Queen's blessing
-				Description: You feel blessed
+				Description:
+					'''
+					You feel blessed
+					Increase the movement speed and life max
+					Increase summon damage and max minions
+					'''
 			}
 
 			Skeleton: {
 				DisplayName: Undead
-				Description: Your senses are heightened
+				Description:
+					'''
+					Your senses are heightened
+					Increase ammo save and thrower damage
+					Grant inmunity to debuffs
+					'''
 			}
 
 			Slim: {
 				DisplayName: King's blessing
-				Description: You feel lighter
+				Description:
+					'''
+					You feel lighter
+					Increase the movement speed
+					Increase summon damage
+					'''
 			}
 
 			SuperSenseBuff: {
@@ -524,8 +604,8 @@ Mods: {
 			}
 
 			FireStormDebuff: {
-				DisplayName: Mods.RemnantOfTheAncientsMod.BuffName.FireStormDebuff
-				Description: Mods.RemnantOfTheAncientsMod.BuffDescription.FireStormDebuff
+				DisplayName: Fire Storm
+				Description: Burning from fire
 			}
 
 			Hell_Fire: {
@@ -535,12 +615,12 @@ Mods: {
 
 			HollyBurn: {
 				DisplayName: Holly Burn
-				Description: Mods.RemnantOfTheAncientsMod.BuffDescription.HollyBurn
+				Description: Burning with holy fire
 			}
 
 			HolyCouldownDebuff: {
-				DisplayName: Holy Couldown
-				Description: Mods.RemnantOfTheAncientsMod.BuffDescription.HolyCouldownDebuff
+				DisplayName: Holy Cooldown
+				Description: Unable to use holy abilities
 			}
 
 			Javalina: {
@@ -549,28 +629,28 @@ Mods: {
 			}
 
 			Marble_erosion: {
-				DisplayName: Marble rosion
-				Description: Mods.RemnantOfTheAncientsMod.BuffDescription.Marble_erosion
+				DisplayName: Marble Erosion
+				Description: Your armor is being eroded
 			}
 
 			NightWhipDebuff: {
-				DisplayName: Mods.RemnantOfTheAncientsMod.BuffName.NightWhipDebuff
-				Description: Mods.RemnantOfTheAncientsMod.BuffDescription.NightWhipDebuff
+				DisplayName: Night Whip
+				Description: Weakened by the night whip
 			}
 
 			TerraWhipDebuff: {
-				DisplayName: Mods.RemnantOfTheAncientsMod.BuffName.TerraWhipDebuff
-				Description: Mods.RemnantOfTheAncientsMod.BuffDescription.TerraWhipDebuff
+				DisplayName: Terra Whip
+				Description: Marked by the terra whip
 			}
 
 			TrueDurendalDebuff: {
-				DisplayName: Mods.RemnantOfTheAncientsMod.BuffName.TrueDurendalDebuff
-				Description: Mods.RemnantOfTheAncientsMod.BuffDescription.TrueDurendalDebuff
+				DisplayName: True Durendal
+				Description: Attack speed increased
 			}
 
 			TrueTwiligtDebuff: {
-				DisplayName: Mods.RemnantOfTheAncientsMod.BuffName.TrueTwiligtDebuff
-				Description: Mods.RemnantOfTheAncientsMod.BuffDescription.TrueTwiligtDebuff
+				DisplayName: True Twilight
+				Description: Defense reduced
 			}
 
 			DakoVanityBuff: {
@@ -580,7 +660,7 @@ Mods: {
 
 			FrostBarrierCouldown: {
 				DisplayName: Frost Barrier Couldown
-				Description: Mods.RemnantOfTheAncientsMod.Buffs.FrostBarrierCouldown.Description
+				Description: You cant use Frost Barrier
 			}
 
 			CurseMarkBuff: {
@@ -590,12 +670,57 @@ Mods: {
 
 			DarksignBuff: {
 				DisplayName: Darksign Buff
-				Description: You feen empty
+				Description: You feel empty
 			}
 
 			FogOfVoid: {
 				DisplayName: Fog Of Void
-				Description: Mods.RemnantOfTheAncientsMod.Buffs.FogOfVoid.Description
+				Description: You cant see anything
+			}
+
+			IlluminatedSunflowerBuff: {
+				DisplayName: Illuminated Sunflower bleasing
+				Description: Increase defense by 5
+			}
+
+			SacredFlowerBuff: {
+				DisplayName: Sacred Flower Buff
+				Description: Increase defense by 10 and damage by 5%
+			}
+
+			YggdrasilBuff: {
+				DisplayName: Yggdrasil Buff
+				Description: Increase defense by 15, damage by 10% and Damage reduction by 5%
+			}
+
+			CursedShotgunMinionBuff: {
+				DisplayName: Cursed Shotgun
+				Description: A cursed shotgun will fight for you
+			}
+
+			StoneMortarBuff: {
+				DisplayName: Stone Mortar
+				Description: A stone mortarn will fight for you
+			}
+
+			CrusherPetBuff: {
+				DisplayName: Crusher Pet Buff
+				Description: Mods.RemnantOfTheAncientsMod.Buffs.CrusherPetBuff.Description
+			}
+
+			DesertPetBuff: {
+				DisplayName: Desert Pet Buff
+				Description: Mods.RemnantOfTheAncientsMod.Buffs.DesertPetBuff.Description
+			}
+
+			FrozenPetBuff: {
+				DisplayName: Frozen Pet Buff
+				Description: Mods.RemnantOfTheAncientsMod.Buffs.FrozenPetBuff.Description
+			}
+
+			TyrantPetBuff: {
+				DisplayName: Tyrant Pet Buff
+				Description: Mods.RemnantOfTheAncientsMod.Buffs.TyrantPetBuff.Description
 			}
 		}
 
@@ -637,8 +762,8 @@ Mods: {
 				DisplayName: Desert Annihilator Core
 				Tooltip:
 					'''
-					{$CommonItemTooltip.IncreasesMaxMinionsBy}.
-					Increase life regeneration and {$CommonItemTooltip.PercentIncreasedDamage@1} while you are in desert biome.
+					{$CommonItemTooltip.IncreasesMaxMinionsBy}
+					Increase life regeneration and {$CommonItemTooltip.PercentIncreasedDamage@1} while you are in desert biome
 					{$CommonItemTooltip.IncreasesMaxLifeBy@2} while you are in sandstorms
 					'''
 			}
@@ -648,7 +773,7 @@ Mods: {
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedMagicDamage}
-					Movement speed increases and you become immune to frozen and chilled debuffs while in snow
+					Movement speed increases and you become immune to frozen and chilled debuffs while in snow biome
 					'''
 			}
 
@@ -657,9 +782,9 @@ Mods: {
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedMeleeDamage}
-					{$CommonItemTooltip.PercentIncreasedMovementSpeed@1}
 					Inflict Hellfire on attack
 					You become immune to fire blocks and On Fire debuffs
+					{$CommonItemTooltip.PercentIncreasedMovementSpeed@1} while in the underworld
 					'''
 			}
 
@@ -678,7 +803,7 @@ Mods: {
 
 			IronBand: {
 				DisplayName: Iron Band
-				Tooltip: 2% Increased damage reduction
+				Tooltip: "{$CommonItemTooltip.ReducesDamageTakenByPercent}"
 			}
 
 			magic_stick: {
@@ -691,7 +816,7 @@ Mods: {
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedMagicDamage}
-					{$CommonItemTooltip.PercentIncreasedMagicCritChance}
+					{$CommonItemTooltip.PercentIncreasedMagicCritChance@1}
 					'''
 			}
 
@@ -720,26 +845,43 @@ Mods: {
 
 			Ranger_EmblemV2: {
 				DisplayName: Ranger Emblem V2
-				Tooltip: "{$CommonItemTooltip.PercentIncreasedRangedDamage}"
+				Tooltip:
+					'''
+					{$CommonItemTooltip.PercentIncreasedRangedDamage}
+					{$CommonItemTooltip.PercentIncreasedRangedCritChance@1}
+					'''
 			}
 
 			ReaperChalice: {
 				DisplayName: Chalice of souls
 				Tooltip:
 					'''
-					You can store the souls of defeated bosses in this chalice to gain their power.
+					{$CommonItemTooltip.PercentIncreasedDamage}
+					[c/fbac2e:Melee weapons size are increased by {1}%]
+					[c/68d7ff:{$CommonItemTooltip.IncreasesMaxMinionsBy@2}] 
+					[c/ec7ade:{$CommonItemTooltip.IncreasesMaxManaBy@3}]
+					[c/1aebaa:{$CommonItemTooltip.PercentChanceToSaveAmmo@4}]
+					Allows you to channel the power of collected souls.
 					(only works in reaper)
 					'''
 			}
 
 			Sorcerer_EmblemV2: {
 				DisplayName: Sorcerer Emblem V2
-				Tooltip: "{$CommonItemTooltip.PercentIncreasedMagicDamage}"
+				Tooltip:
+					'''
+					{$CommonItemTooltip.PercentIncreasedMagicDamage}
+					{$CommonItemTooltip.PercentIncreasedMagicCritChance@1}
+					'''
 			}
 
 			Summoner_EmblemV2: {
 				DisplayName: Summoner Emblem V2
-				Tooltip: "{$CommonItemTooltip.PercentIncreasedSummonDamage}"
+				Tooltip:
+					'''
+					{$CommonItemTooltip.PercentIncreasedSummonDamage}
+					{1}% Increased whip critical strike chance 
+					'''
 			}
 
 			The_Completist: {
@@ -767,12 +909,16 @@ Mods: {
 
 			TrowerEmblem: {
 				DisplayName: Thrower Emblem
-				Tooltip: 15% Increased throwing damage
+				Tooltip: "{0}% Increased throwing damage"
 			}
 
 			TrowerEmblemV2: {
 				DisplayName: Thrower Emblem V2
-				Tooltip: 25% Increased throwing damage
+				Tooltip:
+					'''
+					{0}% Increased throwing damage
+					{1}% Increased throwing critical strike chance 
+					'''
 			}
 
 			Universal_Emblem: {
@@ -782,12 +928,20 @@ Mods: {
 
 			Universal_EmblemV2: {
 				DisplayName: Universal Emblem V2
-				Tooltip: "{$CommonItemTooltip.PercentIncreasedDamage}"
+				Tooltip:
+					'''
+					{$CommonItemTooltip.PercentIncreasedDamage}
+					{$CommonItemTooltip.PercentIncreasedCritChance@1}
+					'''
 			}
 
 			Warrior_EmblemV2: {
 				DisplayName: Warrior Emblem V2
-				Tooltip: "{$CommonItemTooltip.PercentIncreasedMeleeDamage}"
+				Tooltip:
+					'''
+					{$CommonItemTooltip.PercentIncreasedMeleeDamage}
+					{$CommonItemTooltip.PercentIncreasedMeleeCritChance@1}
+					'''
 			}
 
 			Daylight_chesplate: {
@@ -858,7 +1012,7 @@ Mods: {
 
 			NightHelmetL: {
 				DisplayName: Night Hood
-				Tooltip: Increases Throwing damage by 13%.
+				Tooltip: Increases throwing damage by 13%.
 				SetBonus:
 					'''
 					{0} Defense
@@ -913,7 +1067,7 @@ Mods: {
 				Tooltip: "{$CommonItemTooltip.PercentIncreasedMovementSpeed}"
 			}
 
-			Reinforced_iron_chesplate: {
+			ReinforcedIronChesplate: {
 				DisplayName: Reinforced Iron Chesplate
 				Tooltip:
 					'''
@@ -922,12 +1076,12 @@ Mods: {
 					'''
 			}
 
-			Reinforced_Iron_Greaves: {
+			ReinforcedIronGreaves: {
 				DisplayName: Reinforced Iron Greaves
 				Tooltip: "{$CommonItemTooltip.PercentIncreasedMovementSpeed}"
 			}
 
-			Reinforced_iron_Helmet: {
+			ReinforcedIronHelmet: {
 				DisplayName: Reinforced Iron Helmet
 				Tooltip:
 					'''
@@ -957,8 +1111,8 @@ Mods: {
 				Tooltip: "{$CommonItemTooltip.PercentIncreasedRangedDamage}"
 			}
 
-			DesertChest: {
-				DisplayName: Desert Chest
+			DesertGlyph: {
+				DisplayName: Desert Glyph
 				Tooltip: Summons the Desert Annihilator
 			}
 
@@ -977,16 +1131,12 @@ Mods: {
 				Tooltip: Summons the Infernal Tyrant
 			}
 
-			Ftoggler: {
+			ReaperToggler: {
 				DisplayName: Reaper
 				Tooltip:
 					'''
 					Active Reaper mode
 					You natural max hp is set in 1
-					Increase all damage by 50%
-					Melee weapons size are increased by 150%
-					{$CommonItemTooltip.IncreasesMaxMinionsBy} 
-					{$CommonItemTooltip.IncreasesMaxManaBy@1} 
 					Reduce flight time in half.
 					Damage and max health of bosses are doubled
 					Legendary drops are more common
@@ -1440,27 +1590,31 @@ Mods: {
 				Tooltip: ""
 			}
 
-			BeeSoul: {
+			QueenBeeSoul: {
 				DisplayName: Queen Bee Soul
 				Tooltip: Releases bees when damaged
 			}
 
 			CorruptSoul: {
 				DisplayName: Corrupt Soul
-				Tooltip: Increases life regen
+				Tooltip:
+					'''
+					Increases life regen
+					Has a chance to create illusions and dodge an attack
+					'''
 			}
 
-			CultistSoul: {
+			LunaticCultistSoul: {
 				DisplayName: Cultist Soul
 				Tooltip: An Ice Mist will protect you
 			}
 
 			DeerclopsSoul: {
 				DisplayName: Deerclops Soul
-				Tooltip: Gives you the ability to summon shadow hands to attack your enemies with 1/4 of your dps
+				Tooltip: Gives you the ability to summon shadow hands to attack your enemies with 25% of your dps
 			}
 
-			DesertSoul: {
+			DesertAnnihilatorSoul: {
 				DisplayName: Desert Annihilator Soul
 				Tooltip: Reduces respawn time
 			}
@@ -1470,34 +1624,34 @@ Mods: {
 				Tooltip: "{$CommonItemTooltip.PercentIncreasedMiningSpeed}"
 			}
 
-			EmpressSoul: {
+			EmpressOfLightSoul: {
 				DisplayName: Empress of Light Soul
 				Tooltip: Grants infinite wing and rocket boot flight
 			}
 
-			EyeSoul: {
-				DisplayName: Eye Soul
+			EyeOfCthulhuSoul: {
+				DisplayName: Eye Of Chutulu Soul
 				Tooltip: "{$CommonItemTooltip.PermanentlyIncreasesMaxLifeBy}"
 			}
 
-			FishSoul: {
+			DukeFishronSoul: {
 				DisplayName: Duke Fishron Soul
 				Tooltip: A Sharknado will protect you
 			}
 
-			FleshSoul: {
+			WallOfFleshSoul: {
 				DisplayName: Wall of Flesh Soul
 				Tooltip: "{$CommonItemTooltip.PercentIncreasedDamage}"
 			}
 
-			FrozenSoul: {
+			FrozenAssaulterSoul: {
 				DisplayName: Frozen Assaulter Soul
 				Tooltip: Grants immunity to Frozen, Chilled and Frostburn
 			}
 
 			GolemSoul: {
 				DisplayName: Golem Soul
-				Tooltip: Increases defense by 10
+				Tooltip: Increases defense by {0}
 			}
 
 			InfernalSoul: {
@@ -1509,17 +1663,17 @@ Mods: {
 					'''
 			}
 
-			KingSoul: {
+			KingSlimeSoul: {
 				DisplayName: King Slime Soul
 				Tooltip: "{$CommonItemTooltip.PercentIncreasedMovementSpeed}"
 			}
 
-			MoonSoul: {
+			MoonLordSoul: {
 				DisplayName: Moon Lord Soul
 				Tooltip: Reduces respawn time
 			}
 
-			PlantSoul: {
+			PlanteraSoul: {
 				DisplayName: Plantera Soul
 				Tooltip:
 					'''
@@ -1528,7 +1682,7 @@ Mods: {
 					'''
 			}
 
-			QueenSoul: {
+			QueenSlimeSoul: {
 				DisplayName: Queen Slime Soul
 				Tooltip: "{$CommonItemTooltip.PermanentlyIncreasesMaxLifeBy}"
 			}
@@ -1540,7 +1694,7 @@ Mods: {
 
 			SkeletonSoul: {
 				DisplayName: Skeleton Soul
-				Tooltip: Increases defense by 5
+				Tooltip: Increases defense by {0}
 			}
 
 			SkeletronPrimeEnergyCell: {
@@ -1557,17 +1711,17 @@ Mods: {
 				Tooltip: Grants immunity to all fire debuffs
 			}
 
-			desertBag: {
+			DesertBag: {
 				DisplayName: Treasure Bag
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
-			frostBag: {
+			FrostBag: {
 				DisplayName: Treasure Bag
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
-			infernalBag: {
+			InfernalBag: {
 				DisplayName: Treasure Bag
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
@@ -1589,7 +1743,7 @@ Mods: {
 
 			CelestialAmalgamate: {
 				DisplayName: Celestial Amalgam
-				Tooltip: ""
+				Tooltip: The power of cosmos can be listened inside this fragment
 			}
 
 			JungleBar: {
@@ -1604,7 +1758,7 @@ Mods: {
 
 			Neutrum_Fragment: {
 				DisplayName: Neutrum Fragment
-				Tooltip: ""
+				Tooltip: The emptiness itself lies within this fragment
 			}
 
 			NightBar: {
@@ -1612,12 +1766,12 @@ Mods: {
 				Tooltip: ""
 			}
 
-			Reinforced_iron_ore: {
+			ReinforcedIronOre: {
 				DisplayName: Reinforced iron ore
 				Tooltip: ""
 			}
 
-			Reinforced_ironBar: {
+			ReinforcedIronBar: {
 				DisplayName: Reinforced iron Bar
 				Tooltip: ""
 			}
@@ -1634,11 +1788,7 @@ Mods: {
 
 			Terracoin: {
 				DisplayName: Terra Coin
-				Tooltip:
-					'''
-					Can be used to obtain ascended reforgings on the Tinkerer Goblin 
-					(Only works if your item is at its best reforge)
-					'''
+				Tooltip: Used to purchase Ascended Reforge Catalysts from the Shimmered Goblin Tinkerer
 			}
 
 			TuxoniteBar: {
@@ -1651,9 +1801,13 @@ Mods: {
 				Tooltip: ""
 			}
 
-			Magic_Sword: {
-				DisplayName: Magic Sword
-				Tooltip: Summons a traveling sword.
+			StarRampage: {
+				DisplayName: Star rampage
+				Tooltip:
+					'''
+					You can equip it as mount
+					Summons a traveling sword.
+					'''
 			}
 
 			TortugaPet: {
@@ -1699,6 +1853,11 @@ Mods: {
 			TuxoniteToilet: {
 				DisplayName: Tuxonite Toilet
 				Tooltip: A rare gift for a big fan
+			}
+
+			CrusherMusicBox: {
+				DisplayName: Music Box (Gemstone Crusher)
+				Tooltip: (WIP) the real theme is on development
 			}
 
 			DesertMusicBox: {
@@ -1795,8 +1954,8 @@ Mods: {
 				DisplayName: Night Fishing Rod
 				Tooltip:
 					'''
-					{EditVanilla.LavaFishing}
-					{EditVanilla.StrongFishString}
+					{$EditVanilla.LavaFishing}
+					{$EditVanilla.StrongFishString}
 					'''
 			}
 
@@ -2115,7 +2274,7 @@ Mods: {
 			}
 
 			LaserMachineGun: {
-				DisplayName: L.M.G
+				DisplayName: H.V.T
 				Tooltip: Legendary Drop
 			}
 
@@ -2169,75 +2328,67 @@ Mods: {
 				Tooltip: ""
 			}
 
-			Amethyst_Sword: {
+			AmethystSword: {
 				DisplayName: Amethyst Sword
 				Tooltip: ""
 			}
 
-			Diamond_Sword: {
+			DiamondSword: {
 				DisplayName: Diamond Sword
 				Tooltip: Wrong game
 			}
 
-			Emerald_Sword: {
+			EmeraldSword: {
 				DisplayName: Emerald Sword
 				Tooltip: ""
 			}
 
-			The_Geode: {
+			TheGeode: {
 				DisplayName: The Geode
 				Tooltip: ""
 			}
 
-			The_Geode_Blue: {
-				DisplayName: The Geode
-				Tooltip:
-					'''
-					Inflict Slow on enemies
-					Shoot a sapphire sword that fragments on hit
-					'''
-			}
-
-			The_Geode_Green: {
-				DisplayName: The Geode
-				Tooltip: 50% chance to heal player 5hp per hit
-			}
-
-			The_Geode_Red: {
-				DisplayName: The Geode
-				Tooltip:
-					'''
-					Inflict fire on enemies
-					 Create explosions on hit
-					'''
-			}
-
-			The_Geode_Vi: {
-				DisplayName: The Geode
-				Tooltip: Inflict Confused on enemies
-			}
-
-			The_Geode_White: {
-				DisplayName: The Geode
+			TheGeodeBlue: {
+				DisplayName: The Geode Blue
 				Tooltip: ""
 			}
 
-			The_Geode_Yellow: {
-				DisplayName: The Geode
-				Tooltip: Inflict Ichor on enemies
+			TheGeodeGreen: {
+				DisplayName: The Geode Green
+				Tooltip: ""
 			}
 
-			Ruby_Sword: {
+			TheGeodeRed: {
+				DisplayName: The Geode Red
+				Tooltip: ""
+			}
+
+			TheGeodeViolet: {
+				DisplayName: The Geode Violet
+				Tooltip: ""
+			}
+
+			TheGeodeWhite: {
+				DisplayName: The Geode White
+				Tooltip: ""
+			}
+
+			TheGeodeYellow: {
+				DisplayName: The Geode Yellow
+				Tooltip: ""
+			}
+
+			RubySword: {
 				DisplayName: Ruby Sword
 				Tooltip: ""
 			}
 
-			Sapphire_Sword: {
+			SapphireSword: {
 				DisplayName: Sapphire Sword
 				Tooltip: ""
 			}
 
-			Topaz_Sword: {
+			TopazSword: {
 				DisplayName: Topaz Sword
 				Tooltip: ""
 			}
@@ -2262,133 +2413,168 @@ Mods: {
 				Tooltip: ""
 			}
 
-			Reinforced_Iron_Broadsword: {
+			ReinforcedIronBroadsword: {
 				DisplayName: Reinforced Iron Broadsword
-				Tooltip: ""
+				Tooltip: Ingore {0} points of enemy defense
 			}
 
-			Adamantite_saber: {
+			AdamantiteSaber: {
 				DisplayName: Adamantite Saber
 				Tooltip: ""
 			}
 
-			Cobalt_saber: {
+			CobaltSaber: {
 				DisplayName: Cobalt Saber
 				Tooltip: ""
 			}
 
-			Copper_saber: {
+			CopperSaber: {
 				DisplayName: Copper Saber
 				Tooltip: ""
 			}
 
-			Corrupted_saber: {
-				DisplayName: Light´s Saber
+			CorruptedSaber: {
+				DisplayName: Corrupted Saber
 				Tooltip: ""
 			}
 
-			Crimson_saber: {
-				DisplayName: Blood Saber
+			CrimsonSaber: {
+				DisplayName: Crimson Saber
 				Tooltip: ""
 			}
 
-			Enchanted_saber: {
+			EnchantedSaber: {
 				DisplayName: Enchanted Saber
-				Tooltip: Shoot an enchanted sword beam
-			}
-
-			Fire_saber: {
-				DisplayName: Fiery Saber
-				Tooltip: Inflict fire on enemies
-			}
-
-			gold_saber: {
-				DisplayName: Golden Saber
 				Tooltip: ""
 			}
 
-			Grass_saber: {
-				DisplayName: Grass Saber
-				Tooltip: Inflict poison on enemies
+			FireSaber: {
+				DisplayName: Fire Saber
+				Tooltip: ""
 			}
 
-			Hallowed_saber: {
+			GoldSaber: {
+				DisplayName: Gold Saber
+				Tooltip: ""
+			}
+
+			GrassSaber: {
+				DisplayName: Grass Saber
+				Tooltip: ""
+			}
+
+			HallowedSaber: {
 				DisplayName: Sabebur
 				Tooltip: ""
 			}
 
-			iron_saber: {
+			IronSaber: {
 				DisplayName: Iron Saber
 				Tooltip: ""
 			}
 
-			Lead_saber: {
+			LeadSaber: {
 				DisplayName: Lead Saber
 				Tooltip: ""
 			}
 
-			Mythril_saber: {
+			MythrilSaber: {
 				DisplayName: Mythril Saber
 				Tooltip: ""
 			}
 
-			Night_saber: {
+			NightSaber: {
 				DisplayName: Night Saber
 				Tooltip: ""
 			}
 
-			Orichalcum_saber: {
+			OrichalcumSaber: {
 				DisplayName: Orichalcum Saber
 				Tooltip: ""
 			}
 
-			Palladium_saber: {
+			PalladiumSaber: {
 				DisplayName: Palladium Saber
 				Tooltip: ""
 			}
 
-			platinum_saber: {
+			PlatinumSaber: {
 				DisplayName: Platinum Saber
 				Tooltip: ""
 			}
 
-			Reinforced_Iron_saber: {
+			ReinforcedIronSaber: {
 				DisplayName: Reinforced Iron Saber
 				Tooltip: ""
 			}
 
-			silver_saber: {
+			SilverSaber: {
 				DisplayName: Silver Saber
 				Tooltip: ""
 			}
 
-			Spike_saber: {
-				DisplayName: Spike saber
+			SpikeSaber: {
+				DisplayName: Spike Saber
 				Tooltip: ""
 			}
 
-			tin_saber: {
+			TinSaber: {
 				DisplayName: Tin Saber
 				Tooltip: ""
 			}
 
-			Titanium_saber: {
+			TitaniumSaber: {
 				DisplayName: Titanium Saber
 				Tooltip: ""
 			}
 
-			tungsteno_saber: {
+			TungstenSaber: {
 				DisplayName: Tungsten Saber
 				Tooltip: ""
 			}
 
-			Tuxonite_saber: {
+			TuxoniteSaber: {
 				DisplayName: Tuxonite Saber
 				Tooltip: ""
 			}
 
-			wooden_saber: {
+			WoodenSaber: {
 				DisplayName: Wooden Saber
+				Tooltip: ""
+			}
+
+			EbonwoodSaber: {
+				DisplayName: Ebonwood Saber
+				Tooltip: ""
+			}
+
+			PearlwoodSaber: {
+				DisplayName: Pearl Wood Saber
+				Tooltip: ""
+			}
+
+			PalmWoodSaber: {
+				DisplayName: Palm Wood Saber
+				Tooltip: ""
+			}
+
+			RichMahoganySaber: {
+				DisplayName: Rich Mahogany Saber
+				Tooltip: ""
+			}
+
+			BorealWoodSaber: {
+				DisplayName: Boreal Wood Saber
+				Tooltip: ""
+			}
+
+			AshWoodSaber: {
+				DisplayName: Ash Wood Saber
+				Tooltip: ""
+			}
+
+			ShadewoodSaber: {
+				DisplayName: Shadewood Saber
 				Tooltip: ""
 			}
 
@@ -2419,11 +2605,7 @@ Mods: {
 
 			DesertBow: {
 				DisplayName: Desert Bow
-				Tooltip:
-					'''
-
-					Transform normal arrows in desert arrows
-					'''
+				Tooltip: Transform normal arrows in desert arrows
 			}
 
 			Nigthbow: {
@@ -2537,12 +2719,12 @@ Mods: {
 
 			StarCannonV2: {
 				DisplayName: Star Cannon Mk2
-				Tooltip: ""
+				Tooltip: "{$CommonItemTooltip.PercentChanceToSaveAmmo}"
 			}
 
 			StarCannonV3: {
 				DisplayName: Star Cannon Mk3
-				Tooltip: ""
+				Tooltip: "{$CommonItemTooltip.PercentChanceToSaveAmmo}"
 			}
 
 			SuperShark: {
@@ -2551,7 +2733,7 @@ Mods: {
 			}
 
 			TerraGun: {
-				DisplayName: TerraGun1
+				DisplayName: TerraGun
 				Tooltip:
 					'''
 					A weapon fit for a legend
@@ -2673,7 +2855,11 @@ Mods: {
 
 			IronBallistaStaff: {
 				DisplayName: Iron Ballista Staff
-				Tooltip: Summons a rolling ballista to fight for you.
+				Tooltip:
+					'''
+					Summons a rolling ballista to fight for you.
+					The artisans of [c/c21704:Burnyr] never managed to make it work properly.
+					'''
 			}
 
 			SacredFlowerStaff: {
@@ -2800,6 +2986,8 @@ Mods: {
 					'''
 					Summons a Yggdrasil to protect you, 
 					nearby players can gain a happiness buff,15 of defense,10% damage,5% damage reduction and heal if they are in its radius
+
+					A fragment of the best creation of [c/0ac423:Gaia] and [c/0490bf:Snowrun]
 					'''
 			}
 
@@ -3126,12 +3314,12 @@ Mods: {
 				Tooltip: ""
 			}
 
-			Amber_Sword: {
+			AmberSword: {
 				DisplayName: Amber Sword
 				Tooltip: ""
 			}
 
-			The_Geode_Brown: {
+			TheGeodeBrown: {
 				DisplayName: The Geode
 				Tooltip: ""
 			}
@@ -3354,7 +3542,7 @@ Mods: {
 			}
 
 			Tyrant_Relic_Infernum: {
-				DisplayName: Infernal Infernal Tyrant relic
+				DisplayName: Infernal Tyrant relic
 				Tooltip: ""
 			}
 
@@ -3380,7 +3568,7 @@ Mods: {
 
 			JungleKey: {
 				DisplayName: Jungle Key
-				Tooltip: ""
+				Tooltip: Charged with the essence of many souls
 			}
 
 			TyrantsMark: {
@@ -3398,6 +3586,8 @@ Mods: {
 				Tooltip:
 					'''
 					Grants inmunity to [I:RemnantOfTheAncientsMod/DesertMedalion] burning sand
+					[I:RemnantOfTheAncientsMod/StoneRing] When you land after a jump, explosions appear at your feet.
+					[I:RemnantOfTheAncientsMod/StoneRing] Spawns a defensive sapphire that will orbit you
 					[I:RemnantOfTheAncientsMod/FrostBarrier] Press &0 key to activate a Frost shield that repel all hostile projectiles for &1s.
 					[I:RemnantOfTheAncientsMod/TyrantsMark] Hostile projectiles size decreased By {0}%
 					[I:RemnantOfTheAncientsMod/TyrantsMark] Hostile projectiles speed decreased By {1}%
@@ -3451,7 +3641,7 @@ Mods: {
 			}
 
 			ForceOfRemants: {
-				DisplayName: Force Of Remants
+				DisplayName: Force Of Remnants
 				Tooltip:
 					'''
 					[I:RemnantOfTheAncientsMod/NightEnchant] Grants teleport and stealth during  the night
@@ -3465,13 +3655,7 @@ Mods: {
 
 			SoulOfDivinity: {
 				DisplayName: Soul Of Divinity
-				Tooltip: After a long journey you have completely reclaimed your divinity
-			}
-
-			Lore: {
-				LoreDesertAniquilator.DisplayName: Lore Desert Aniquilator
-				LoreFrozen.DisplayName: Lore Frozen
-				LoreInfernalTyrant.DisplayName: Lore Infernal Tyrant
+				Tooltip: After a long adventure, absolute effort coincided with the purest luck; now, the divine manifests itself before you.
 			}
 
 			Genesis: {
@@ -3555,8 +3739,8 @@ Mods: {
 				Tooltip: ""
 			}
 
-			ReinforcedironBricks: {
-				DisplayName: Reinforcediron Bricks
+			ReinforcedIronBricks: {
+				DisplayName: Reinforcediron Bricks (WIP)
 				Tooltip: ""
 			}
 
@@ -3682,8 +3866,8 @@ Mods: {
 				Tooltip: ""
 			}
 
-			EndlessJestQuiver: {
-				DisplayName: Endless Jest Quiver
+			EndlessJesterQuiver: {
+				DisplayName: Endless Jester Quiver
 				Tooltip: ""
 			}
 
@@ -3752,8 +3936,543 @@ Mods: {
 				Tooltip: ""
 			}
 
+			EndlesReinforcedIronPouch: {
+				DisplayName: Endles Reinforced Iron Pouch
+				Tooltip: ""
+			}
+
+			EndlesSilverPouch: {
+				DisplayName: Endles Silver Pouch
+				Tooltip: ""
+			}
+
+			EndlesVenomPouch: {
+				DisplayName: Endles Venom Pouch
+				Tooltip: ""
+			}
+
+			NecroAmmoBox: {
+				DisplayName: Necro Ammo Box
+				Tooltip:
+					'''
+					{0}% increase bullet pierce strike chance
+					Bullet pierce strike increased by {1}
+					Grants chance to fire:
+					{2}% reinforced bullets and {3}% tomb bullets
+					'''
+			}
+
+			TitaniumAmmoBox: {
+				DisplayName: Titanium Ammo Box
+				Tooltip:
+					'''
+					{0}% increase bullet pierce strike chance
+					Bullet pierce strike increased by {1}
+					Grants chance to fire:
+					{2}% reinforced bullets, {3}% tomb bullets and {4}% current evil biome bullets	
+					'''
+			}
+
+			LizzardAmmoBox: {
+				DisplayName: Lihzahrd Ammo Box
+				Tooltip:
+					'''
+					{0}% increase bullet pierce strike chance
+					Bullet pierce strike increased by {1}
+					{$CommonItemTooltip.PercentIncreasedRangedCritChance@2}
+					Grants chance to fire:
+					{3}% reinforced bullets, {4}% tomb bullets, {5}% current evil biome bullets and {6}% explosive bullet
+					'''
+			}
+
+			Emperor: {
+				DisplayName: Emperor
+				Tooltip: Shoots high velocity bullets
+			}
+
+			EmeraldAndScarlet: {
+				DisplayName: Emerald & Scarlet
+				Tooltip: ""
+			}
+
+			CopperIgniter: {
+				DisplayName: Copper Igniter
+				Tooltip:
+					'''
+					Uses gel for ammo
+					Ignores {0} points of enemy Defense
+					'''
+			}
+
+			TinIgniter: {
+				DisplayName: Tin Igniter
+				Tooltip:
+					'''
+					Uses gel for ammo
+					Ignores {0} points of enemy Defense
+					'''
+			}
+
+			ScarabDynamite: {
+				DisplayName: Scarab Dynamite
+				Tooltip:
+					'''
+					A narrow explosion that will destroy most tiles
+					Explosion aims away from your position
+					'''
+			}
+
+			CursedSpreader: {
+				DisplayName: Curse Spreader
+				Tooltip:
+					'''
+					Uses gel for ammo
+					Ignores {0} points of enemy Defense
+					'''
+			}
+
+			CursedShotgunStaff: {
+				DisplayName: Shotgun Staff
+				Tooltip:
+					'''
+					Summons a possesed shotgun 
+					The shotgun can be boosted with ranged damage and player bullets.
+					'''
+			}
+
+			BossSummonSaver: {
+				DisplayName: Time saver charm
+				Tooltip: Allow you save the boss summon after use
+			}
+
+			Failnaught: {
+				DisplayName: Failnaught
+				Tooltip: It never fails
+			}
+
+			TrueFailnaught: {
+				DisplayName: True Failnaught
+				Tooltip: ""
+			}
+
+			TrueNigthbow: {
+				DisplayName: True Nigthbow
+				Tooltip: ""
+			}
+
+			TerraBow: {
+				DisplayName: Terra Bow
+				Tooltip: ""
+			}
+
+			InfernalTyrantSoul: {
+				DisplayName: Infernal Tyrant Soul
+				Tooltip: "{$CommonItemTooltip.PercentIncreasedDamage}"
+			}
+
+			GravediggersSickle: {
+				DisplayName: Gravedigger´s Sickle
+				Tooltip: Can apply Cursed Mark to enemies
+			}
+
+			NightLotus: {
+				DisplayName: Night Lotus
+				Tooltip: ""
+			}
+
+			TrueHallowedGreaves: {
+				DisplayName: True Hallowed Greaves
+				Tooltip:
+					'''
+					{$CommonItemTooltip.PercentIncreasedDamage}
+					{$CommonItemTooltip.PercentIncreasedMovementSpeed@1}
+					'''
+			}
+
+			TrueHallowedHeadgear: {
+				DisplayName: True Hallowed Headgear
+				Tooltip:
+					'''
+					{$CommonItemTooltip.IncreasesMaxManaBy}
+					{$CommonItemTooltip.PercentIncreasedMagicDamageCritChance@1}
+					'''
+				SetBonus: Become immune and summon 2 clones after striking an enemy.
+			}
+
+			TrueHallowedHelmet: {
+				DisplayName: True Hallowed Helmet
+				Tooltip:
+					'''
+					{$CommonItemTooltip.PercentIncreasedRangedDamage}
+					{$CommonItemTooltip.PercentIncreasedRangedCritChance@1}
+					'''
+				SetBonus: Become immune and summon 2 clones after striking an enemy.
+			}
+
+			TrueHallowedHood: {
+				DisplayName: True Hallowed Hood
+				Tooltip:
+					'''
+					{$CommonItemTooltip.IncreasesMaxMinionsBy}
+					{$CommonItemTooltip.PercentIncreasedSummonDamage@1}
+					'''
+				SetBonus: Become immune and summon 2 clones after striking an enemy.
+			}
+
+			TrueHallowedMask: {
+				DisplayName: True Hallowed Mask
+				Tooltip:
+					'''
+					{$CommonItemTooltip.PercentIncreasedMeleeDamageCritChance}
+					{$CommonItemTooltip.PercentIncreasedMeleeSpeed@1}
+					'''
+				SetBonus: Become immune and summon 2 clones after striking an enemy.
+			}
+
+			TrueHallowedPlateMail: {
+				DisplayName: True Hallowed Plate Mail
+				Tooltip: "{$CommonItemTooltip.PercentIncreasedMeleeCritChance}"
+			}
+
+			HydraCluster: {
+				DisplayName: Hydra Cluster
+				Tooltip: ""
+			}
+
+			ReforgeAnvil: {
+				DisplayName: Reforge Anvil
+				Tooltip: Can be used for apply advanced reforges
+			}
+
+			RedCrossUI: {
+				DisplayName: Error
+				Tooltip: ""
+			}
+
+			ExperticeStone: {
+				DisplayName: Expertise Stone
+				Tooltip:
+					'''
+					Applies the optimal ascended reforge based on item type
+					Automatically selects the best prefix for your weapon or accessory
+					Costs {0} to apply
+					'''
+			}
+
+			TrueNightchesplate: {
+				DisplayName: True Night Breastplate
+				Tooltip:
+					'''
+					{$CommonItemTooltip.IncreasesMaxManaBy}
+					{$CommonItemTooltip.IncreasesMaxLifeBy@1}
+					Immune to burning and broken armor
+					'''
+			}
+
+			TrueNightHelmetMage: {
+				DisplayName: True Night Headgear
+				Tooltip: "{$CommonItemTooltip.PercentIncreasedMagicDamage}"
+				SetBonus:
+					'''
+					{0} Defense
+					{$CommonItemTooltip.PercentIncreasedMagicDamage@1}
+					{$CommonItemTooltip.PercentIncreasedMovementSpeed@2}
+					Summons a dark mist that blocks enemy projectiles
+					'''
+			}
+
+			TrueNightHelmetMelee: {
+				DisplayName: True Night Helmet
+				Tooltip: "{$CommonItemTooltip.PercentIncreasedMeleeDamage}"
+				SetBonus:
+					'''
+					{0} Defense
+					{$CommonItemTooltip.PercentIncreasedMeleeDamage@1}
+					{$CommonItemTooltip.PercentIncreasedMovementSpeed@2}
+					Summons a dark mist that blocks enemy projectiles
+					'''
+			}
+
+			TrueNightHelmetRanger: {
+				DisplayName: True Night Mask
+				Tooltip: "{$CommonItemTooltip.PercentIncreasedRangedDamage}"
+				SetBonus:
+					'''
+					{0} Defense
+					{$CommonItemTooltip.PercentIncreasedRangedDamage@1}
+					{$CommonItemTooltip.PercentIncreasedMovementSpeed@2}
+					Summons a dark mist that blocks enemy projectiles
+					'''
+			}
+
+			TrueNightHelmetSummoner: {
+				DisplayName: True Night Hat
+				Tooltip: "{$CommonItemTooltip.PercentIncreasedSummonDamage}"
+				SetBonus:
+					'''
+					{0} Defense
+					{$CommonItemTooltip.PercentIncreasedSummonDamage@1}
+					{$CommonItemTooltip.PercentIncreasedMovementSpeed@2}
+					{$CommonItemTooltip.IncreasesMaxMinionsBy@3}
+					Summons a dark mist that blocks enemy projectiles
+					'''
+			}
+
+			TrueNightHelmetThrower: {
+				DisplayName: True Night Hood
+				Tooltip: Increases throwing damage by {0}%.
+				SetBonus:
+					'''
+					{0} Defense
+					{1}% increased throw damage
+					{$CommonItemTooltip.PercentIncreasedMovementSpeed@2}
+					Summons a dark mist that blocks enemy projectiles
+					'''
+				SetBonusCalamity:
+					'''
+					{0} Defense
+					{1}% increased rogue damage
+					{$CommonItemTooltip.PercentIncreasedMovementSpeed@2}
+					Increased max stealth by {3}
+					Summons a dark mist that blocks enemy projectiles
+					'''
+			}
+
+			TrueNightLeggings: {
+				DisplayName: True Night Greaves
+				Tooltip: "{$CommonItemTooltip.PercentIncreasedMovementSpeed}"
+			}
+
+			ReinforcedIronAxe: {
+				DisplayName: Reinforced Iron Axe
+				Tooltip: ""
+			}
+
+			ReinforcedIronPickaxe: {
+				DisplayName: Reinforced Iron Pickaxe
+				Tooltip:
+					'''
+					Mines a 3x3 area
+					+1 range
+					'''
+			}
+
+			GemScavenger: {
+				DisplayName: Gem Scavenger
+				Tooltip: ""
+			}
+
+			ReinforcedIronHammer: {
+				DisplayName: Reinforced Iron Hammer
+				Tooltip:
+					'''
+					Removes walls in a 5x5 area
+					+2 range
+					'''
+			}
+
+			AcurateStone: {
+				DisplayName: Accurate Stone
+				Tooltip:
+					'''
+					Applies the Accurate ascended reforge to accessories
+					Grants maximum critical strike chance
+					Costs {0} to apply
+					'''
+			}
+
+			BerserkStone: {
+				DisplayName: Berserk Stone
+				Tooltip:
+					'''
+					Applies the Berserk ascended reforge to melee weapons
+					Maximum offensive stats for close combat
+					Costs {0} to apply
+					'''
+			}
+
+			ExquisiteStone: {
+				DisplayName: Exquisite Stone
+				Tooltip:
+					'''
+					Applies the Exquisite ascended reforge to rogue weapons
+					The perfect balance of power and precision
+					Costs {0} to apply
+					Requires Calamity Mod
+					'''
+			}
+
+			ImpenetrableStone: {
+				DisplayName: Impenetrable Stone
+				Tooltip:
+					'''
+					Applies the Impenetrable ascended reforge to accessories
+					Grants maximum defense boost
+					Costs {0} to apply
+					'''
+			}
+
+			RelicStone: {
+				DisplayName: Relic Stone
+				Tooltip:
+					'''
+					Applies the Relic ascended reforge to magic weapons
+					The ultimate enchantment for spellcasters
+					Costs {0} to apply
+					'''
+			}
+
+			ShadowStone: {
+				DisplayName: Shadow Stone
+				Tooltip:
+					'''
+					Applies the Shadow ascended reforge to accessories
+					Enhances stealth capabilities
+					Costs {0} to apply
+					Requires Calamity Mod
+					'''
+			}
+
+			SharpStone: {
+				DisplayName: Sharp Stone
+				Tooltip:
+					'''
+					Applies the Sharp ascended reforge to accessories
+					Grants maximum damage boost
+					Costs {0} to apply
+					'''
+			}
+
+			SupersonicStone: {
+				DisplayName: Supersonic Stone
+				Tooltip:
+					'''
+					Applies the Supersonic ascended reforge to accessories
+					Grants maximum movement speed
+					Costs {0} to apply
+					'''
+			}
+
+			TitanicStone: {
+				DisplayName: Titanic Stone
+				Tooltip:
+					'''
+					Applies the Titanic ascended reforge to accessories
+					Grants maximum health increase
+					Costs {0} to apply
+					'''
+			}
+
+			UncontrolledStone: {
+				DisplayName: Uncontrolled Stone
+				Tooltip:
+					'''
+					Applies the Uncontrolled ascended reforge to accessories
+					Grants maximum melee speed boost
+					Costs {0} to apply
+					'''
+			}
+
+			VeteranStone: {
+				DisplayName: Veteran Stone
+				Tooltip:
+					'''
+					Applies the Veteran ascended reforge to ranged weapons
+					The mark of a true sharpshooter
+					Costs {0} to apply
+					'''
+			}
+
+			ExplorerBoots: {
+				DisplayName: Explorer Boots
+				Tooltip:
+					'''
+					The user can run super fast, and even faster on sand, snow, and ash.
+					Flowers grow in the grass you walk on.
+					It increases jump speed and enables auto-jumping.
+					'''
+			}
+
+			RunningShoes: {
+				DisplayName: Running Shoes
+				Tooltip: The user can run super fast, and even faster on sand, snow, and ash.
+			}
+
+			LeatherQuiver: {
+				DisplayName: Leather Quiver
+				Tooltip: Increases arrow damage by {0}% and greatly increases arrow speed
+			}
+
+			ReinforcedAmmoBox: {
+				DisplayName: Reinforced Ammo Box
+				Tooltip:
+					'''
+					Increases the probability of bullet penetration by {0}%.
+					Your bullets have increased penetration by {1}.
+					You gain a {2}% chance of firing a reinforced bullet.
+					'''
+			}
+
+			FlinxHood: {
+				DisplayName: Flinx Hood
+				Tooltip: "{$CommonItemTooltip.PercentIncreasedSummonDamage}"
+			}
+
+			FlinxPants: {
+				DisplayName: Flinx Pants
+				Tooltip: "{$CommonItemTooltip.PercentIncreasedMovementSpeed}"
+			}
+
+			Darksign: {
+				DisplayName: Darksign
+				Tooltip:
+					'''
+					{$CommonItemTooltip.PercentIncreasedDamage}
+					Decrease max life by {1}%
+					'''
+			}
+
+			Endless_Darksign: {
+				DisplayName: Endless Darksign
+				Tooltip:
+					'''
+					{$CommonItemTooltip.PercentIncreasedDamage}
+					Decrease max life by {1}%
+					'''
+			}
+
+			EndlessChlorophytePouch: {
+				DisplayName: Endless Chlorophyte Pouch
+				Tooltip: ""
+			}
+
+			EndlessCrystalPouch: {
+				DisplayName: Endless Crystal Pouch
+				Tooltip: ""
+			}
+
+			EndlessCursedPouch: {
+				DisplayName: Endless Cursed Pouch
+				Tooltip: ""
+			}
+
+			EndlessExplosivePouch: {
+				DisplayName: Endless Explosive Pouch
+				Tooltip: ""
+			}
+
 			EndlessFirePouch: {
 				DisplayName: Endless Fire Pouch
+				Tooltip: ""
+			}
+
+			EndlessGoldPouch: {
+				DisplayName: Endless Gold Pouch
+				Tooltip: ""
+			}
+
+			EndlessHighVelocityPouch: {
+				DisplayName: Endless High Velocity Pouch
 				Tooltip: ""
 			}
 
@@ -3767,8 +4486,33 @@ Mods: {
 				Tooltip: ""
 			}
 
-			EndlesSilverPouch: {
-				DisplayName: Endles Silver Pouch
+			EndlessLuminitePouch: {
+				DisplayName: Endless Luminite Pouch
+				Tooltip: ""
+			}
+
+			EndlessMeteoritePouch: {
+				DisplayName: Endless Meteorite Pouch
+				Tooltip: ""
+			}
+
+			EndlessNanoPouch: {
+				DisplayName: Endless Nano Pouch
+				Tooltip: ""
+			}
+
+			EndlessPartyPouch: {
+				DisplayName: Endless Party Pouch
+				Tooltip: ""
+			}
+
+			EndlessReinforcedIronPouch: {
+				DisplayName: Endless Reinforced Iron Pouch
+				Tooltip: ""
+			}
+
+			EndlessSilverPouch: {
+				DisplayName: Endless Silver Pouch
 				Tooltip: ""
 			}
 
@@ -3777,66 +4521,402 @@ Mods: {
 				Tooltip: ""
 			}
 
+			EndlessVenomPouch: {
+				DisplayName: Endless Venom Pouch
+				Tooltip: ""
+			}
+
 			EndlessWrathSlimePouch: {
 				DisplayName: Endless Wrath Slime Pouch
 				Tooltip: ""
 			}
 
-			EndlesVenomPouch: {
-				DisplayName: Endles Venom Pouch
+			ReinforcedIronBullet: {
+				DisplayName: Reinforced Iron Bullet
 				Tooltip: ""
 			}
 
 			DealersPeacemaker: {
 				DisplayName: Dealers Peacemaker
+				Tooltip: "{$CommonItemTooltip.PercentChanceToSaveAmmo}"
+			}
+
+			GatlingShotGun: {
+				DisplayName: Gatling Shot Gun
 				Tooltip: ""
 			}
 
-			Darksign: {
-				DisplayName: Darksign
-				Tooltip: increases your damage by {0}% at the cost of {1}% of your life;
+			PureStone: {
+				DisplayName: Pure Stone
+				Tooltip:
+					'''
+					Applies the Pure reforge to accessories
+					Grants a small boost to some stats
+					Costs {0} to apply
+					'''
 			}
 
-			Endless_Darksign: {
-				DisplayName: Endless Darksign
+			CursedSkull: {
+				DisplayName: Cursed Skull
+				Tooltip:
+					'''
+					Applies the Cursed reforge to accessories
+					Grants a huge boost to damage, but reduces defense
+					Costs {0} to apply
+					'''
+			}
+
+			HarmfulPlate: {
+				DisplayName: Harmful Plate
+				Tooltip:
+					'''
+					Applies the Harmful reforge to accessories
+					Grants a medium boost to damage and critical strike chance
+					Costs {0} to apply
+					'''
+			}
+
+			WandOfCaverns: {
+				DisplayName: Wand Of Caverns
 				Tooltip: ""
 			}
 
-			DesertScourgeSoul: {
-				DisplayName: Desert Scourge Soul
+			WandOfCavernsBase: {
+				DisplayName: Wand Of Caverns Base
 				Tooltip: ""
 			}
+
+			TreasureRock: {
+				DisplayName: Treasure Rock
+				Tooltip: ""
+			}
+
+			StoneBlunderbuss: {
+				DisplayName: Stone Blunderbuss
+				Tooltip: ""
+			}
+
+			StoneMortar: {
+				DisplayName: Stone Mortar
+				Tooltip: ""
+			}
+
+			StelarRifle: {
+				DisplayName: Stelar Rifle
+				Tooltip:
+					'''
+					Damage and speed scale as you keep firing.
+					{$CommonItemTooltip.PercentChanceToSaveAmmo}
+					'''
+			}
+
+			StoneImpaler: {
+				DisplayName: Stone Impaler
+				Tooltip: ""
+			}
+
+			RaidersSummon: {
+				DisplayName: Raid Banner
+				Tooltip: Summons a Player Raid
+			}
+
+			ReaperPants: {
+				DisplayName: Reaper Pants
+				Tooltip: ""
+			}
+
+			BulbOnAPot: {
+				DisplayName: Bulb On A Pot
+				Tooltip: Summons Plantera
+			}
+
+			SoulBurner: {
+				DisplayName: Soul Burner
+				Tooltip: You are a very terrible person
+			}
+
+			CrusherTrophy: {
+				DisplayName: Gemstone Crusher Trophy
+				Tooltip: ""
+			}
+
+			Crusher_Relic: {
+				DisplayName: Gemstone Crusher Relic
+				Tooltip: ""
+			}
+
+			Crusher_Relic_Infernum: {
+				DisplayName: Infernal Gemstone Crusher Relic
+				Tooltip: ""
+			}
+
+			RockAndRoll: {
+				DisplayName: Rock And Roll
+				Tooltip: ""
+			}
+
+			AshWoodRepeater: {
+				DisplayName: Ash Wood Repeater
+				Tooltip: ""
+			}
+
+			BorealWoodRepeater: {
+				DisplayName: Boreal Wood Repeater
+				Tooltip: ""
+			}
+
+			EbonwoodRepeater: {
+				DisplayName: Ebonwood Repeater
+				Tooltip: ""
+			}
+
+			PalmWoodRepeater: {
+				DisplayName: Palm Wood Repeater
+				Tooltip: ""
+			}
+
+			PearlwoodRepeater: {
+				DisplayName: Pearlwood Repeater
+				Tooltip: ""
+			}
+
+			RichMahoganyRepeater: {
+				DisplayName: Rich Mahogany Repeater
+				Tooltip: ""
+			}
+
+			ShadewoodRepeater: {
+				DisplayName: Shadewood Repeater
+				Tooltip: ""
+			}
+
+			Terra_core: {
+				DisplayName: Terra Core
+				Tooltip:
+					'''
+					{$CommonItemTooltip.PercentIncreasedMiningSpeed}
+					{$CommonItemTooltip.ReducesDamageTakenByPercent@1}
+					Emits light and provide danger radar on caves
+					'''
+			}
+
+			CrusherMask: {
+				DisplayName: Crusher Mask
+				Tooltip: ""
+			}
+
+			StrikingGeode: {
+				DisplayName: Striking Geode
+				Tooltip: Summons the Gemstone Crusher
+			}
+
+			CrusherSoul: {
+				DisplayName: Crusher Soul
+				Tooltip: ""
+			}
+
+			ShinyPebbles: {
+				DisplayName: Shiny Pebbles
+				Tooltip: ""
+			}
+
+			BurnyrHammer: {
+				DisplayName: Burnyr Hammer
+				Tooltip: ""
+			}
+
+			GaiaChisel: {
+				DisplayName: Gaia Chisel
+				Tooltip: ""
+			}
+
+			SandolerUrn: {
+				DisplayName: Sandoler Urn
+				Tooltip: ""
+			}
+
+			SnowrunBook: {
+				DisplayName: Snowrun Book
+				Tooltip: ""
+			}
+
+			ButterflySword: {
+				DisplayName: Butterfly Sword
+				Tooltip: ""
+			}
+
+			StoneRing: {
+				DisplayName: Stone Ring
+				Tooltip:
+					'''
+					When you land after a jump, explosions appear at your feet.
+					Spawns a defensive sapphire that will orbit you
+					'''
+			}
+		}
+
+		BurnyrHammer: {
+			DisplayName: Burnyr Hammer
+			Tooltip:
+				'''
+				Summons a infernal worm
+				A failed conjuration
+				'''
+		}
+
+		GaiaChisel: {
+			DisplayName: Gaia Chisel
+			Tooltip:
+				'''
+				Summons a friendly debris
+				It like statues
+				'''
+		}
+
+		SandolerUrn: {
+			DisplayName: Sandoler Urn
+			Tooltip:
+				'''
+				Summons a friendly sand construct
+				The next generation
+				'''
+		}
+
+		SnowrunBook: {
+			DisplayName: Snowrun Book
+			Tooltip:
+				'''
+				Summons a friendly ice construct
+				It carries the legacy of its creator
+				'''
+		}
+
+		ButterflySword: {
+			DisplayName: Butterfly Sword
+			Tooltip: ""
+		}
+
+		CrusherMask: {
+			DisplayName: Crusher Mask
+			Tooltip: ""
+		}
+
+		ShinyPebbles: {
+			DisplayName: Shiny Pebbles
+			Tooltip: ""
+		}
+
+		Keybinds: {
+			ReaperModeInterface.DisplayName: Reaper Mode Interface
+			FrostBarrier.DisplayName: Frost Barrier
+			ToggNightTp.DisplayName: Togg Night Tp
+		}
+
+		Achievements: {
+			LegionAchievement: {
+				FriendlyName: One in half million
+				Description: Obtain the Legion, the most refined gem.
+			}
+
+			MaxStyleAchievement: {
+				FriendlyName: Fashionable
+				Description: Obtain the maximum amount possible of Style.
+			}
+
+			DefeatDesertAnnihilatorAchievement: {
+				FriendlyName: Slippery sand
+				Description: Defeat the Desert Annihilator, the guardian of the all dunes.
+			}
+
+			DefeatFrozenAssaulterAchievement: {
+				FriendlyName: Persistent icicle
+				Description: Defeat the Frozen Assaulter, the icy guardian with a sturdy shell
+			}
+
+			DefeatInfernalTyrantAchievement: {
+				FriendlyName: Tyrannicide
+				Description: Defeat the Infernal Tyrant, the ruler of the deep
+			}
+
+			AnkhAmuletAchievement: {
+				FriendlyName: All in one
+				Description: Get the ankh amulet, the most versatile jewelry.
+			}
+
+			DefeatGemstoneCrusherAchievement: {
+				FriendlyName: Structural failure
+				Description: Defeat the gemstone crusher, the motionless guardian
+			}
+		}
+
+		Commands.MaxStyleCommand.Description: Mods.RemnantOfTheAncientsMod.Commands.MaxStyleCommand.Description
+		DamageClasses.ExampleDamageClass.DisplayName: Example Damage Class
+
+		InfoDisplays: {
+			ArmorPenetrationBonusDisplay.DisplayName: Armor Penetration Bonus Display
+			CritBonusDisplay.DisplayName: Crit Bonus Display
+			DamageBonusDisplay.DisplayName: Damage Bonus Display
+			DamageReductionDisplay.DisplayName: Damage Reduction Display
+			FlyTimeBonusDisplay.DisplayName: Fly Time Bonus Display
+			LifeRegenBonusDisplay.DisplayName: Life Regen Bonus Display
+			LuckBonusDisplay.DisplayName: Luck Bonus Display
+			ManaRegenBonusDisplay.DisplayName: Mana Regen Bonus Display
+			MaxMinionsDisplay.DisplayName: Max Minions Display
+			MaxSentryDisplay.DisplayName: Max Sentry Display
+			MeleeAttackspeedBonusDisplay.DisplayName: Melee Attackspeed Bonus Display
+			MiningSpeedBonusDisplay.DisplayName: Mining Speed Bonus Display
+			MovmentSpeedBonusDisplay.DisplayName: Movment Speed Bonus Display
+			PierceChanceBonusDisplay.DisplayName: Pierce Chance Bonus Display
+			PiercePowerBonusDisplay.DisplayName: Pierce Power Bonus Display
+			StyleStatBonusDisplay.DisplayName: Style Stat Bonus Display
+		}
+
+		Tiles: {
+			AncientTableTile.MapEntry: Ancient Table Tile
+			BossTrophy.MapEntry: Boss Trophy
+			Completist.MapEntry: Completist
+			CrusherMusicBoxT.MapEntry: Crusher Music Box T
+			DesertMusicBoxT.MapEntry: Desert Music Box T
+			FrozenMusicBoxT.MapEntry: Frozen Music Box T
+			Frozenp2MusicBoxT.MapEntry: Frozenp2 Music Box T
+			InfernalMusicBoxT.MapEntry: Infernal Music Box T
+			ReforgeAnvilTile.MapEntry: Reforge Anvil Tile
+			TuxoniteDoorClosed.MapEntry: Tuxonite Door Closed
+			TuxoniteDoorOpen.MapEntry: Tuxonite Door Open
+			TuxoniteTableTile.MapEntry: Tuxonite Table Tile
 		}
 
 		NPCs: {
 			AntlionD.DisplayName: Antlion
 			ArmoredSlime.DisplayName: Armored Slime
 
-			DesertAniquilator: {
-				DisplayName: Desert Annihilator
+			GemstoneCrusher: {
+				DisplayName: Gemstone Crusher
 
-				SangarUtilities: {
-					SangarUtilities: {
-						BossChecklistIntegration: {
-							EntryName: Desert Annihilator
-							SpawnInfo: Use a [i:RemnantOfTheAncientsMod/DesertChest] in the desert
-							DespawnMessage: "[c/6495ed:The desert guardian has teleport.]"
-						}
-					}
+				BossChecklistIntegration: {
+					EntryName: Gemstone Crusher
+					SpawnInfo: Spawns naturally or using [i:RemnantOfTheAncientsMod/StrikingGeode] on caverns
+					DespawnMessage: "[c/6495ed:The ancient stone has rolled far away.]"
 				}
+			}
+
+			DesertAnnihilator: {
+				BossChecklistIntegration: {
+					EntryName: Desert Annihilator
+					SpawnInfo: Use a [i:RemnantOfTheAncientsMod/DesertGlyph] in the desert
+					DespawnMessage: "[c/6495ed:The desert guardian has teleport.]"
+				}
+
+				DisplayName: Desert Annihilator
 			}
 
 			FrozenAssaulter: {
 				DisplayName: Frozen Assaulter
 
-				SangarUtilities: {
-					SangarUtilities: {
-						BossChecklistIntegration: {
-							EntryName: Frozen Assaulter
-							SpawnInfo: Use a [i:RemnantOfTheAncientsMod/FrozenArtifact] in the snow at the night
-							DespawnMessage: "[c/eee8aa:The frozen threat disappears on the horizon]"
-						}
-					}
+				BossChecklistIntegration: {
+					EntryName: Frozen Assaulter
+					SpawnInfo: Use a [i:RemnantOfTheAncientsMod/FrozenArtifact] in the snow biome at the night
+					DespawnMessage: "[c/eee8aa:The frozen threat disappears on the horizon]"
 				}
 			}
 
@@ -3845,14 +4925,25 @@ Mods: {
 			InfernalTyrantHead: {
 				DisplayName: Infernal Tyrant
 
-				SangarUtilities: {
-					SangarUtilities: {
-						BossChecklistIntegration: {
-							EntryName: Infernal Tyrant
-							SpawnInfo: Use a [i:RemnantOfTheAncientsMod/InfernalCalis] in the Underworld
-							DespawnMessage: "[c/eee8aa:The tyrant retreats into the depths of the lava]"
-						}
-					}
+				BossChecklistIntegration: {
+					EntryName: Infernal Tyrant
+					SpawnInfo: Use a [i:RemnantOfTheAncientsMod/InfernalCalis] in the Underworld
+					DespawnMessage: "[c/eee8aa:The tyrant retreats into the depths of the lava]"
+				}
+			}
+
+			RaiderBoss: {
+				DisplayName: Raider Leader
+				Bestiary:
+					'''
+					An adventurer slightly more cautious than his henchmen
+					He usually keeps all the good things they get for himself
+					'''
+
+				BossChecklistIntegration: {
+					EntryName: Raider Leader
+					SpawnInfo: Appear after defeat 25 raiders on Raider Assault
+					DespawnMessage: "[c/eee8aa:The leader of the raiders orders a retreat]"
 				}
 			}
 
@@ -3917,18 +5008,49 @@ Mods: {
 			DesertAnnihilatorServant.DisplayName: Desert Annihilator Servant
 			HallowedZombie.DisplayName: Armored Zombie
 			DevourerOfGodsArmor.DisplayName: Devourer Of Gods Armor
+			CursedShotgunEnemy.DisplayName: Cursed Shotgun Enemy
+			ChlorophyteZombie.DisplayName: Chlorophyte Zombie
+			TurtleZombie.DisplayName: Turtle Zombie
+			BeetleZombie.DisplayName: Beetle Zombie
+			SolarZombie.DisplayName: Solar Zombie
+			KillerBunny.DisplayName: Killer Bunny
+			MaceSkeleton.DisplayName: Mace Skeleton
+			FakePlayer.DisplayName: Fake Player
+
+			Raider: {
+				DisplayName: Raider
+				Bestiary:
+					'''
+					An opportunist who likes to raid unprotected bases.
+					They are usually not very well-coordinated.
+					'''
+			}
 		}
 
 		Projectiles: {
-			AcornLeaftShoot.DisplayName: Acorn Leaft Shoot
+			GravediggersSickleSwingProjectile.DisplayName: Gravediggers Sickle Swing Projectile
+			NightLotusSickleSwingProjectile.DisplayName: Night Lotus Sickle Swing Projectile
+			PlayerClone.DisplayName: Player Clone
 			NigthBobber.DisplayName: Nigth Bobber
+			SacredBobber.DisplayName: Sacred Bobber
+			TerraBobber.DisplayName: Terra Bobber
+			TrueNigthBobber.DisplayName: True Nigth Bobber
+			TrueSacredBobber.DisplayName: True Sacred Bobber
 			TuxoniteBobber.DisplayName: Tuxonite Bobber
 			BossMark.DisplayName: Boss Mark
+			SignusMimic.DisplayName: Signus Mimic
+			CactusBoulderClone.DisplayName: Cactus Boulder Clone
 			DesertTyphoon.DisplayName: Desert Typhoon
 			DesertTyphoonFriendly.DisplayName: Desert Typhoon Friendly
+			SandnadoMarkClone.DisplayName: Sandnado Mark Clone
 			frozen_p_f.DisplayName: frozen_p_f
 			Frozenp.DisplayName: Frozenp
 			Frozenp_M.DisplayName: Frozenp_ M
+			FrozenPermafrostRain.DisplayName: Frozen Permafrost Rain
+			GemstoneCrusherProj_Diamond.DisplayName: Gemstone Crusher Proj_ Diamond
+			GemstoneCrusherProj_Emerald.DisplayName: Gemstone Crusher Proj_ Emerald
+			GemstoneCrusherProj_Ruby.DisplayName: Gemstone Crusher Proj_ Ruby
+			GemstoneCrusherProj_Sapphire.DisplayName: Gemstone Crusher Proj_ Sapphire
 			InfernalBall.DisplayName: Infernal Ball
 			InfernalBall_f.DisplayName: Infernal Ball_f
 			InfernalBallF.DisplayName: Infernal Ball F
@@ -3941,61 +5063,133 @@ Mods: {
 			CloneStarFury.DisplayName: Clone Star Fury
 			CloneStarWrath.DisplayName: Clone Star Wrath
 			Curecedball.DisplayName: Curecedball
-			DemonCycle.DisplayName: DemonScytheP
-			EnchantedShield.DisplayName: Curecedball
-			ExcaliburMinion.DisplayName: IceMistF
-			IceMistF.DisplayName: IceMistF
-			LeafFriendlyClone.DisplayName: LeafFriendlyClone
+			DamageHitbox.DisplayName: Damage Hitbox
+			DemonCycle.DisplayName: Demon Cycle
+			EnchantedShield.DisplayName: Enchanted Shield
+			FrostBarrier.DisplayName: Frost Barrier
+			FloatingSunFlowerMinion.DisplayName: Floating Sun Flower Minion
+			AquaScepterHeldProj.DisplayName: Aqua Scepter Held Proj
+			BloodRayHeldProj.DisplayName: Blood Ray Held Proj
+			BloodThornHeldProj.DisplayName: Blood Thorn Held Proj
+			BookOfSkullHeldProj.DisplayName: Book Of Skull Held Proj
+			CorruptRayHeldProj.DisplayName: Corrupt Ray Held Proj
+			FlowerHeldProj.DisplayName: Flower Held Proj
+			GemStaffHeldProj.DisplayName: Gem Staff Held Proj
+			HorizonHeldProj.DisplayName: Horizon Held Proj
+			StoneBlunderbusHeldProjectile.DisplayName: Stone Blunderbus Held Projectile
+			WandOfCavernsHeldProjectile.DisplayName: Wand Of Caverns Held Projectile
+			WandOfSparkingHeldProj.DisplayName: Wand Of Sparking Held Proj
+			BoberHook.DisplayName: Bober Hook
+			BigGemBolt.DisplayName: Big Gem Bolt
+			BloodDart.DisplayName: Blood Dart
 			BrightPetal.DisplayName: Bright Petal
-			BrightPetal_Fire.DisplayName: Bright Petal
+			BrightPetal_Fire.DisplayName: Bright Petal_ Fire
 			CorruptBolt.DisplayName: Corrupt Bolt
 			CrimsomBolt.DisplayName: Crimsom Bolt
+			ElectricRailGunProjectile.DisplayName: Electric Rail Gun Projectile
+			Graveyard_proj.DisplayName: Graveyard_proj
+			HydraCluster_Proj.DisplayName: Hydra Cluster_ Proj
 			HollyLaser.DisplayName: Holly Laser
-			SkyCutterS.DisplayName: SkyCutterS
-			DesertS.DisplayName: DesertS
-			GodClaws.DisplayName: God Slayer Slash
-			GrassSwordLeaft.DisplayName: Sharp Leaf
-			LegendaryGreatSwordSwingProgectile.DisplayName: Legendary Great Sword
-			PermafrostRain.DisplayName: SkyCutterS
+			Judment_Lasser.DisplayName: Judment_ Lasser
+			Judment_Lasser_Shooter.DisplayName: Judment_ Lasser_ Shooter
+			NebulaTyphoon.DisplayName: Nebula Typhoon
+			NebulaTyphoon_Strong.DisplayName: Nebula Typhoon_ Strong
+			SharknadoBoltClone.DisplayName: Sharknado Bolt Clone
+			SharknadoClone.DisplayName: Sharknado Clone
+			SharknadoShootClone.DisplayName: Sharknado Shoot Clone
+			SkyCutterS.DisplayName: Sky Cutter S
+			SparkBomb.DisplayName: Spark Bomb
+			BladeOfGrassLeaftClone.DisplayName: Blade Of Grass Leaft Clone
+			DesertS.DisplayName: Desert S
+			RockAndRollProjectile.DisplayName: Rock And Roll Projectile
+			GodClaws.DisplayName: God Claws
+			GravediggersSickleProjectile.DisplayName: Gravediggers Sickle Projectile
+			HoldSaberCharge.DisplayName: Hold Saber Charge
+			MoltenLeaftBlade.DisplayName: Molten Leaft Blade
+			NaturalSpiritButerfly.DisplayName: Natural Spirit Buterfly
+			NightLotusSickleProjectile.DisplayName: Night Lotus Sickle Projectile
+			PermafrostRain.DisplayName: Permafrost Rain
+			SaberDashProj.DisplayName: Saber Dash Proj
 			SlimeV2.DisplayName: Slime V2
-			SolarangP.DisplayName: SolarangP
+			SolarangP.DisplayName: Solarang P
+			StoneImpalerP.DisplayName: Stone Impaler P
 			SpiritGemSword.DisplayName: Spirit Gem Sword
-			UltraBladeS.DisplayName: UltraBladeS
-			FrostBeamF.DisplayName: FrostBeamF
-			HealingDrone.DisplayName: HealingDrone
+			DesertEdgeSwordSwingProgectile.DisplayName: Desert Edge Sword Swing Progectile
+			LegendaryGreatSwordSwingProgectile.DisplayName: Legendary Great Sword Swing Progectile
+			UltrabladeSwingProgectile.DisplayName: Ultrablade Swing Progectile
+			SwordSlash.DisplayName: Sword Slash
+			UltraBladeProjectileSub.DisplayName: Ultra Blade Projectile Sub
+			UltraBladeS.DisplayName: Ultra Blade S
+			UltrabladeSwingingEnergySwordProjectile.DisplayName: Ultrablade Swinging Energy Sword Projectile
+			ScarabDynamiteProj.DisplayName: Scarab Dynamite Proj
+			CursedBream.DisplayName: Cursed Bream
+			FrostBeamF.DisplayName: Frost Beam F
+			GenericDamageBream.DisplayName: Generic Damage Bream
+			GodZone.DisplayName: God Zone
+			HealingDrone.DisplayName: Healing Drone
 			HealthBream.DisplayName: Health Bream
 			InterceptionBream.DisplayName: Interception Bream
-			InterceptionDrone.DisplayName: InterceptionDrone
-			TerraExplosion.DisplayName: TerraExplosion
+			InterceptionDrone.DisplayName: Interception Drone
+			SolverCursor.DisplayName: Solver Cursor
+			TerraExplosion.DisplayName: Terra Explosion
+			TrueShadowMistCloudProj.DisplayName: True Shadow Mist Cloud Proj
+			TrueShadowMistProj.DisplayName: True Shadow Mist Proj
+			CrusherPetProjectile.DisplayName: Crusher Pet Projectile
+			DakoPetProjectile.DisplayName: Dako Pet Projectile
+			DesertPetProjectile.DisplayName: Desert Pet Projectile
+			FrozenPetProjectile.DisplayName: Frozen Pet Projectile
 			TortugaPetProjectile.DisplayName: Tortuga Pet Projectile
 			TwitchPet.DisplayName: Twitch Pet
+			TyrantPetProjectile.DisplayName: Tyrant Pet Projectile
 			YtPet.DisplayName: Yt Pet
-			bullettestp.DisplayName: Bala de slime furioso
-			DesertArrowP.DisplayName: Desert Arrow
-			Fibullet.DisplayName: Fire bullet
-			ice_bulletP.DisplayName: ice_bulletP
+			bullettestp.DisplayName: bullettestp
+			CustomFlameTrowerProj.DisplayName: Custom Flame Trower Proj
+			DesertArrowP.DisplayName: Desert Arrow P
+			EmeraldAndScarletHeldProjectile.DisplayName: Emerald And Scarlet Held Projectile
+			EnchantedIceBullet.DisplayName: Enchanted Ice Bullet
+			EnchantedIceFragment.DisplayName: Enchanted Ice Fragment
+			Fibullet.DisplayName: Fibullet
+			FrozenNovaExplosion.DisplayName: Frozen Nova Explosion
+			HeavyIchorBullet.DisplayName: Heavy Ichor Bullet
+			ice_bulletP.DisplayName: ice_bullet P
 			LittleDevourer.DisplayName: Little Devourer
-			LittleShark.DisplayName: LittleShark
+			LittleShark.DisplayName: Little Shark
 			MisilDevourer.DisplayName: Misil Devourer
+			MisilUltra.DisplayName: Misil Ultra
+			NanoDrone.DisplayName: Nano Drone
+			ReinforcedBulletP.DisplayName: Reinforced Bullet P
 			SuperFlare.DisplayName: Super Flare
-			TerraBlockP.DisplayName: Terra Block
-			TerraBulletP.DisplayName: Terra Bullet
+			TerraArrow.DisplayName: Terra Arrow
+			TerraBlockP.DisplayName: Terra Block P
+			TerraBulletP.DisplayName: Terra Bullet P
 			TerracoinP.DisplayName: Terracoin P
-			Tomb_BulletP.DisplayName: Tomb_BulletP
-			DesertMinion.DisplayName: Baby Desert Annihilator Minion
+			Tomb_BulletP.DisplayName: Tomb_ Bullet P
+			TrueHallowArrow.DisplayName: True Hallow Arrow
+			TrueNightArrow.DisplayName: True Night Arrow
+			InstantPlataformProj.DisplayName: Instant Plataform Proj
+			AcornLeaftShoot.DisplayName: Acorn Leaft Shoot
+			LeafFriendlyClone.DisplayName: Leaf Friendly Clone
+			CursedShotgunMinion.DisplayName: Cursed Shotgun Minion
+			DesertMinion.DisplayName: Desert Minion
 			EvilEyeMinion.DisplayName: Evil Eye Minion
-			FrozenMinion.DisplayName: Baby Frozen Assaulter Minion
-			IronBallistMinion.DisplayName: Assault Ballista Minion
-			SaplingGoldMinion.DisplayName: Animated Golden Sapling Minion
-			SaplingMinion.DisplayName: Animated Sapling Minion
-			SaplingPlatinumMinion.DisplayName: Animated Platinum Sapling Minion
-			SaplingSilverMinion.DisplayName: Animated Silver Sapling Minion
-			SaplingTungstenMinion.DisplayName: Animated Tungsten Sapling Minion
-			StardustMinion.DisplayName: StardustMinion
-			IlluminatedSunFlowerMinion.DisplayName: Illuminated SunFlower Minion
-			SacredFlowerMinion.DisplayName: Sacred Flowe Minion
-			SunFlowerMinion.DisplayName: SunFlower Minion
+			ExcaliburMinion.DisplayName: Excalibur Minion
+			FlinxMinionClone.DisplayName: Flinx Minion Clone
+			FrozenMinion.DisplayName: Frozen Minion
+			IceMistF.DisplayName: Ice Mist F
+			IronBallistMinion.DisplayName: Iron Ballist Minion
+			PygmyMelee.DisplayName: Pygmy Melee
+			SaplingGoldMinion.DisplayName: Sapling Gold Minion
+			SaplingMinion.DisplayName: Sapling Minion
+			SaplingPlatinumMinion.DisplayName: Sapling Platinum Minion
+			SaplingSilverMinion.DisplayName: Sapling Silver Minion
+			SaplingTungstenMinion.DisplayName: Sapling Tungsten Minion
+			StardustMinion.DisplayName: Stardust Minion
+			StoneMortarMinion.DisplayName: Stone Mortar Minion
+			IlluminatedSunFlowerMinion.DisplayName: Illuminated Sun Flower Minion
+			SacredFlowerMinion.DisplayName: Sacred Flower Minion
+			SunFlowerMinion.DisplayName: Sun Flower Minion
 			YggdrasilMinion.DisplayName: Yggdrasil Minion
+			TempestClone.DisplayName: Tempest Clone
 			BloodyWhipProjectile.DisplayName: Bloody Whip Projectile
 			FireStormProjectile.DisplayName: Fire Storm Projectile
 			NightWhipProjectile.DisplayName: Night Whip Projectile
@@ -4003,95 +5197,15 @@ Mods: {
 			TerraWhipProjectile.DisplayName: Terra Whip Projectile
 			TrueDurendalProjectile.DisplayName: True Durendal Projectile
 			TrueTwilightProjectile.DisplayName: True Twilight Projectile
-			TempestClone.DisplayName: IceMistF
-			DesertFuryP.DisplayName: DesertFuryP
-			Golden_ShurikenP.DisplayName: Golden_ShurikenP
-			DamageHitbox.DisplayName: Damage Hitbox
-			MisilUltra.DisplayName: Misil Ultra
-			MoltenGrassSwordLeaft.DisplayName: Molten Grass Sword Leaft
-			DesertEdgeSwordSwingProgectile.DisplayName: Desert Edge Sword Swing Progectile
-			NailSlash.DisplayName: Nail Slash
-			CustomFlameTrowerProj.DisplayName: Custom Flame Trower Proj
-			BloodRayHeldProj.DisplayName: Blood Ray Held Proj
-			CorruptRayHeldProj.DisplayName: Corrupt Ray Held Proj
-			BookOfSkullHeldProj.DisplayName: Book Of Skull Held Proj
-			FlowerHeldProj.DisplayName: Flower Held Proj
-			BloodFlowerHeldProj.DisplayName: Blood Flower Held Proj
-			BloodThornHeldProj.DisplayName: Blood Thorn Held Proj
-			GemStaffHeldProj.DisplayName: Gem Staff Held Proj
-			SharknadoClone.DisplayName: Sharknado Clone
-			SharknadoShootClone.DisplayName: Sharknado Shoot Clone
-			SharknadoBoltClone.DisplayName: Sharknado Bolt Clone
-			PygmyMelee.DisplayName: Pygmy Melee
-			TrueNigthBobber.DisplayName: True Nigth Bobber
-			SacredBobber.DisplayName: Sacred Bobber
-			TerraBobber.DisplayName: Terra Bobber
-			TrueSacredBobber.DisplayName: True Sacred Bobber
-			DakoPetProjectile.DisplayName: Dako Pet Projectile
+			DesertFuryP.DisplayName: Desert Fury P
+			Golden_ShurikenP.DisplayName: Golden_ Shuriken P
 			FrozenHommingIceBlock.DisplayName: Frozen Homming Ice Block
-			FrostBarrier.DisplayName: Frost Barrier
-			FloatingSunFlowerMinion.DisplayName: Floating Sun Flower Minion
-			GodZone.DisplayName: God Zone
-			HorizonHeldProj.DisplayName: Horizon Held Proj
-			NebulaTyphoon.DisplayName: Nebula Typhoon
-			NebulaTyphoon_Strong.DisplayName: Nebula Typhoon_ Strong
-			Graveyard_proj.DisplayName: Graveyard_proj
-			Judment_Lasser.DisplayName: Judment_ Lasser
-			Judment_Lasser_Shooter.DisplayName: Judment_ Lasser_ Shooter
-			BigGemBolt.DisplayName: Big Gem Bolt
-			FrozenPermafrostRain.DisplayName: Frozen Permafrost Rain
-			HeavyIchorBullet.DisplayName: Heavy Ichor Bullet
-			FrozenNovaExplosion.DisplayName: Frozen Nova Explosion
-			UltrabladeSwingProgectile.DisplayName: Ultrablade Swing Progectile
-			UltrabladeSwingingEnergySwordProjectile.DisplayName: Ultrablade Swinging Energy Sword Projectile
-			UltraBladeProjectileSub.DisplayName: Ultra Blade Projectile Sub
-			NanoDrone.DisplayName: Nano Drone
-			SolverCursor.DisplayName: Solver Cursor
-			HoldSaberCharge.DisplayName: Hold Saber Charge
-			SignusMimic.DisplayName: Signus Mimic
-		}
-
-		Tiles: {
-			AncientTableTile.MapEntry: Table
-			BossTrophy.MapEntry: Trophy
-			Completist.MapEntry: Table
-			DesertMusicBoxT.MapEntry: Music Box
-			FrozenMusicBoxT.MapEntry: Music Box
-			Frozenp2MusicBoxT.MapEntry: Music Box
-			InfernalMusicBoxT.MapEntry: Music Box
-			TuxoniteDoorClosed.MapEntry: Example Door
-			TuxoniteDoorOpen.MapEntry: Example Door
-			TuxoniteTableTile.MapEntry: Table
-		}
-
-		Conditions: {
-			OpositeOreGeneration: When world have
-			TinkererAlive: When Goblim Tinkerer is alive
-			OpositeOreGenerationTin: When world have tin
-			OpositeOreGenerationCopper: When world have Copper
-			OpositeOreGenerationLead: When world have Lead
-			OpositeOreGenerationIron: When world have Iron
-			OpositeOreGenerationSilver: When world have Silver
-			OpositeOreGenerationTungsten: When world have Tungsten
-			OpositeOreGenerationPlatinum: When world have Platinum
-			OpositeOreGenerationGold: When world have Gold
-			OpositeOreGenerationPalladium: When world have Palladium
-			OpositeOreGenerationCobalt: When world have Cobalt
-			OpositeOreGenerationOrichalcum: When world have Orichalcum
-			OpositeOreGenerationMythril: When world have Mythril
-			DownedDesert: When Desert Anhilator has been defeated
-			DownedFrozen: When Frozen Assaulter has been defeated
-			DownedTyrant: When Infernal Tyrant has been defeated
 		}
 
 		Configs: {
 			ConfigClient: {
 				DisplayName: Config Client
-
-				Headers: {
-					PotionEffects: Potion Effects Header
-					ReaperSouls: Reaper Souls Header
-				}
+				Headers.PotionEffects: Potion Effects Header
 
 				KitsFeatherFall: {
 					Label: Kits Feather Fall
@@ -4124,170 +5238,21 @@ Mods: {
 				}
 			}
 
-			ConfigReaperSouls: {
-				DisplayName: Config Reaper
-
-				ToggleKingSlimeSoul: {
-					Label: Toggle King Slime Soul
-					Tooltip: ""
-				}
-
-				ToggleEyeOfChutuluSoul: {
-					Label: Toggle Eye Of Chutulu Soul
-					Tooltip: ""
-				}
-
-				ToggleCorruptSoul: {
-					Label: Toggle Corrupt Soul
-					Tooltip: ""
-				}
-
-				ToggleQueenBeeSoul: {
-					Label: Toggle Queen Bee Soul
-					Tooltip: ""
-				}
-
-				ToggleSkeletronSoul: {
-					Label: Toggle Skeletron Soul
-					Tooltip: ""
-				}
-
-				ToggleDearclopsSoul: {
-					Label: Toggle Dearclops Soul
-					Tooltip: ""
-				}
-
-				ToggleDesertAnhilatorSoul: {
-					Label: Toggle Desert Anhilator Soul
-					Tooltip: ""
-				}
-
-				ToggleWallOfFleshSoul: {
-					Label: Toggle Wall Of Flesh Soul
-					Tooltip: ""
-				}
-
-				ToggleFrozenAssaulterSoul: {
-					Label: Toggle Frozen Assaulter Soul
-					Tooltip: ""
-				}
-
-				ToggleQueenSlimeSoul: {
-					Label: Toggle Queen Slime Soul
-					Tooltip: ""
-				}
-
-				ToggleDestroyerSoul: {
-					Label: Toggle Destroyer Soul
-					Tooltip: ""
-				}
-
-				ToggleSpazmatismSoul: {
-					Label: Toggle Spazmatism Soul
-					Tooltip: ""
-				}
-
-				ToggleRetinazorSoul: {
-					Label: Toggle Retinazor Soul
-					Tooltip: ""
-				}
-
-				ToggleSkeletronPrimeSoul: {
-					Label: Toggle Skeletron Prime Soul
-					Tooltip: ""
-				}
-
-				ToggleEmpressOfLightSoul: {
-					Label: Toggle Empress Of Light Soul
-					Tooltip: ""
-				}
-
-				TogglePlanteraSoul: {
-					Label: Toggle Plantera Soul
-					Tooltip: ""
-				}
-
-				ToggleInfernalTyrantSoul: {
-					Label: Toggle Infernal Tyrant Soul
-					Tooltip: ""
-				}
-
-				ToggleGolemSoul: {
-					Label: Toggle Golem Soul
-					Tooltip: ""
-				}
-
-				ToggleDukeFishronSoul: {
-					Label: Toggle Duke Fishron Soul
-					Tooltip: ""
-				}
-
-				ToggleLunaticCultistSoul: {
-					Label: Toggle Lunatic Cultist Soul
-					Tooltip: ""
-				}
-
-				ToggleMoonlordSoul: {
-					Label: Toggle Moonlord Soul
-					Tooltip: ""
-				}
-
-				Headers.ReaperSouls: Reaper Souls Header
-			}
-
 			ConfigServer: {
 				DisplayName: Config Server
 
-				Headers: {
-					Performance: Performance
-					TerrariaOverhaul: Terraria Overhaul
-					TerrariaOverhaulHeader: Terraria Overhaul
-				}
-
 				LagReducer: {
 					Label: Lag Reducer
-					Tooltip:
-						'''
-						Reduces graphical aspects of the mod in order to improve game performance.
-						0 - Disable anti lagg
-						1 - 50% of mod effects
-						2 - 25% of mod effects
-						3 - Disable mod effects
-						'''
+					Tooltip: ""
 				}
 
 				VanillaWeaponsChangesConf: {
 					Label: Vanilla Weapons Changes Conf
-					Tooltip:
-						'''
-						Activate the balance changes of vanilla items
-						deactivate this if it generates incompatibility with some other mod
-						'''
-				}
-
-				DropTombstomOnDeadtConf: {
-					Label: Drop Tombstom On Deadt Conf
-					Tooltip:
-						'''
-						Defines if the player drops graves upon death
-						0- Disable all of the tombs
-						1 - 50% Chance to drop tombs
-						2 - 100% Chance to drop tombs
-						'''
-				}
-
-				MaxItemStackConf: {
-					Label: Max Item Stack Conf
 					Tooltip: ""
 				}
 
-				OverhaulMeleeManaCostConfig: {
-					Label: Overhaul Melee Mana Cost Config
-					Tooltip: Activate the mechanic of melee cost mana
-				}
-
-				BoowReworkConf: {
-					Label: Boow Rework Conf
+				BootFastFallConf: {
+					Label: Boot Fast Fall Conf
 					Tooltip: ""
 				}
 
@@ -4295,37 +5260,412 @@ Mods: {
 					Label: Bow Rework Conf
 					Tooltip: ""
 				}
+
+				DropTombstomOnDeadtConf: {
+					Label: Drop Tombstom On Deadt Conf
+					Tooltip: ""
+				}
+
+				MaxItemStackConf: {
+					Label: Max Item Stack Conf
+					Tooltip: ""
+				}
+
+				FastExtractinatorConf: {
+					Label: Fast Extractinator Conf
+					Tooltip: ""
+				}
+
+				Headers.TerrariaOverhaul: Terraria Overhaul Header
+
+				OverhaulMeleeManaCostConfig: {
+					Label: Overhaul Melee Mana Cost Config
+					Tooltip: ""
+				}
+
+				BossIntros: {
+					Label: Boss Intros
+					Tooltip: ""
+				}
 			}
 		}
 
 		ConfigServer.Headers.Performance: Lag Reducer Header
 
-		Keybinds: {
-			ReaperModeInterface.DisplayName: Reaper Mode Interface
-			FrostBarrier.DisplayName: Frost Barrier
-			ToggNightTp.DisplayName: Togg Night Tp
+		Conditions: {
+			OpositeOreGenerationTin: Mods.RemnantOfTheAncientsMod.Conditions.OpositeOreGenerationTin
+			OpositeOreGenerationCopper: Mods.RemnantOfTheAncientsMod.Conditions.OpositeOreGenerationCopper
+			OpositeOreGenerationLead: Mods.RemnantOfTheAncientsMod.Conditions.OpositeOreGenerationLead
+			OpositeOreGenerationIron: Mods.RemnantOfTheAncientsMod.Conditions.OpositeOreGenerationIron
+			OpositeOreGenerationSilver: Mods.RemnantOfTheAncientsMod.Conditions.OpositeOreGenerationSilver
+			OpositeOreGenerationTungsten: Mods.RemnantOfTheAncientsMod.Conditions.OpositeOreGenerationTungsten
+			OpositeOreGenerationPlatinum: Mods.RemnantOfTheAncientsMod.Conditions.OpositeOreGenerationPlatinum
+			OpositeOreGenerationGold: Mods.RemnantOfTheAncientsMod.Conditions.OpositeOreGenerationGold
+			OpositeOreGenerationPalladium: Mods.RemnantOfTheAncientsMod.Conditions.OpositeOreGenerationPalladium
+			OpositeOreGenerationCobalt: Mods.RemnantOfTheAncientsMod.Conditions.OpositeOreGenerationCobalt
+			OpositeOreGenerationOrichalcum: Mods.RemnantOfTheAncientsMod.Conditions.OpositeOreGenerationOrichalcum
+			OpositeOreGenerationMythril: Mods.RemnantOfTheAncientsMod.Conditions.OpositeOreGenerationMythril
+			TinkererAlive: Mods.RemnantOfTheAncientsMod.Conditions.TinkererAlive
+			DownedCrusher: Mods.RemnantOfTheAncientsMod.Conditions.DownedCrusher
+			DownedDesert: Mods.RemnantOfTheAncientsMod.Conditions.DownedDesert
+			DownedFrozen: Mods.RemnantOfTheAncientsMod.Conditions.DownedFrozen
+			DownedTyrant: Mods.RemnantOfTheAncientsMod.Conditions.DownedTyrant
 		}
 
-		DamageClasses: {
-			FisherDamageClass.DisplayName: Fisher Damage
-			ExampleDamageClass.DisplayName: Example Damage Class
-		}
-
-		InfoDisplays: {
-			ArmorPenetrationBonusDisplay.DisplayName: Armor Penetration Bonus Display
-			CritBonusDisplay.DisplayName: Crit Bonus Display
-			DamageBonusDisplay.DisplayName: Damage Bonus Display
-			DamageReductionDisplay.DisplayName: Damage Reduction Display
-			FlyTimeBonusDisplay.DisplayName: Fly Time Bonus Display
-			LifeRegenBonusDisplay.DisplayName: Life Regen Bonus Display
-			LuckBonusDisplay.DisplayName: Luck Bonus Display
-			ManaRegenBonusDisplay.DisplayName: Mana Regen Bonus Display
-			MaxMinionsDisplay.DisplayName: Max Minions Display
-			MaxSentryDisplay.DisplayName: Max Sentry Display
-			MeleeAttackspeedBonusDisplay.DisplayName: Melee Attackspeed Bonus Display
-			MiningSpeedBonusDisplay.DisplayName: Mining Speed Bonus Display
-			MovmentSpeedBonusDisplay.DisplayName: Movment Speed Bonus Display
-			StyleStatBonusDisplay.DisplayName: Style Stat Bonus Display
+		BossChecklistIntegration: {
+			PlayerRaid: {
+				EntryName: Raider assault
+				SpawnInfo: Use [i:RemnantOfTheAncientsMod/RaidersSummon]
+			}
 		}
 	}
+
+	Projectiles: {
+		AcornLeaftShoot.DisplayName: Acorn Leaft Shoot
+		NigthBobber.DisplayName: Nigth Bobber
+		TuxoniteBobber.DisplayName: Tuxonite Bobber
+		BossMark.DisplayName: Boss Mark
+		DesertTyphoon.DisplayName: Desert Typhoon
+		DesertTyphoonFriendly.DisplayName: Desert Typhoon Friendly
+		frozen_p_f.DisplayName: frozen_p_f
+		Frozenp.DisplayName: Frozenp
+		Frozenp_M.DisplayName: Frozenp_ M
+		InfernalBall.DisplayName: Infernal Ball
+		InfernalBall_f.DisplayName: Infernal Ball_f
+		InfernalBallF.DisplayName: Infernal Ball F
+		InfernalBallF_f.DisplayName: Infernal Ball F_f
+		InfernalSpike.DisplayName: Infernal Spike
+		InfernalSpike_f.DisplayName: Infernal Spike_f
+		InfernalSpikeF.DisplayName: Infernal Spike F
+		InfernalSpikeF_f.DisplayName: Infernal Spike F_f
+		CloneFallingStar.DisplayName: Clone Falling Star
+		CloneStarFury.DisplayName: Clone Star Fury
+		CloneStarWrath.DisplayName: Clone Star Wrath
+		Curecedball.DisplayName: Curecedball
+		DemonCycle.DisplayName: DemonScytheP
+		EnchantedShield.DisplayName: Curecedball
+		ExcaliburMinion.DisplayName: IceMistF
+		IceMistF.DisplayName: IceMistF
+		LeafFriendlyClone.DisplayName: LeafFriendlyClone
+		BrightPetal.DisplayName: Bright Petal
+		BrightPetal_Fire.DisplayName: Bright Petal
+		CorruptBolt.DisplayName: Corrupt Bolt
+		CrimsomBolt.DisplayName: Crimsom Bolt
+		HollyLaser.DisplayName: Holly Laser
+		SkyCutterS.DisplayName: SkyCutterS
+		DesertS.DisplayName: DesertS
+		GodClaws.DisplayName: God Slayer Slash
+		GrassSwordLeaft.DisplayName: Sharp Leaf
+		LegendaryGreatSwordSwingProgectile.DisplayName: Legendary Great Sword
+		PermafrostRain.DisplayName: SkyCutterS
+		SlimeV2.DisplayName: Slime V2
+		SolarangP.DisplayName: SolarangP
+		SpiritGemSword.DisplayName: Spirit Gem Sword
+		UltraBladeS.DisplayName: UltraBladeS
+		FrostBeamF.DisplayName: FrostBeamF
+		HealingDrone.DisplayName: HealingDrone
+		HealthBream.DisplayName: Health Bream
+		InterceptionBream.DisplayName: Interception Bream
+		InterceptionDrone.DisplayName: InterceptionDrone
+		TerraExplosion.DisplayName: TerraExplosion
+		TortugaPetProjectile.DisplayName: Tortuga Pet Projectile
+		TwitchPet.DisplayName: Twitch Pet
+		YtPet.DisplayName: Yt Pet
+		bullettestp.DisplayName: Bala de slime furioso
+		DesertArrowP.DisplayName: Desert Arrow
+		Fibullet.DisplayName: Fire bullet
+		ice_bulletP.DisplayName: ice_bulletP
+		LittleDevourer.DisplayName: Little Devourer
+		LittleShark.DisplayName: LittleShark
+		MisilDevourer.DisplayName: Misil Devourer
+		SuperFlare.DisplayName: Super Flare
+		TerraBlockP.DisplayName: Terra Block
+		TerraBulletP.DisplayName: Terra Bullet
+		TerracoinP.DisplayName: Terracoin P
+		Tomb_BulletP.DisplayName: Tomb_BulletP
+		DesertMinion.DisplayName: Baby Desert Annihilator Minion
+		EvilEyeMinion.DisplayName: Evil Eye Minion
+		FrozenMinion.DisplayName: Baby Frozen Assaulter Minion
+		IronBallistMinion.DisplayName: Assault Ballista Minion
+		SaplingGoldMinion.DisplayName: Animated Golden Sapling Minion
+		SaplingMinion.DisplayName: Animated Sapling Minion
+		SaplingPlatinumMinion.DisplayName: Animated Platinum Sapling Minion
+		SaplingSilverMinion.DisplayName: Animated Silver Sapling Minion
+		SaplingTungstenMinion.DisplayName: Animated Tungsten Sapling Minion
+		StardustMinion.DisplayName: StardustMinion
+		IlluminatedSunFlowerMinion.DisplayName: Illuminated SunFlower Minion
+		SacredFlowerMinion.DisplayName: Sacred Flowe Minion
+		SunFlowerMinion.DisplayName: SunFlower Minion
+		YggdrasilMinion.DisplayName: Yggdrasil Minion
+		BloodyWhipProjectile.DisplayName: Bloody Whip Projectile
+		FireStormProjectile.DisplayName: Fire Storm Projectile
+		NightWhipProjectile.DisplayName: Night Whip Projectile
+		SoulHarvesterProjectile.DisplayName: Soul Harvester Projectile
+		TerraWhipProjectile.DisplayName: Terra Whip Projectile
+		TrueDurendalProjectile.DisplayName: True Durendal Projectile
+		TrueTwilightProjectile.DisplayName: True Twilight Projectile
+		TempestClone.DisplayName: IceMistF
+		DesertFuryP.DisplayName: DesertFuryP
+		Golden_ShurikenP.DisplayName: Golden_ShurikenP
+		DamageHitbox.DisplayName: Damage Hitbox
+		MisilUltra.DisplayName: Misil Ultra
+		MoltenGrassSwordLeaft.DisplayName: Molten Grass Sword Leaft
+		DesertEdgeSwordSwingProgectile.DisplayName: Desert Edge Sword Swing Progectile
+		NailSlash.DisplayName: Nail Slash
+		CustomFlameTrowerProj.DisplayName: Custom Flame Trower Proj
+		BloodRayHeldProj.DisplayName: Blood Ray Held Proj
+		CorruptRayHeldProj.DisplayName: Corrupt Ray Held Proj
+		BookOfSkullHeldProj.DisplayName: Book Of Skull Held Proj
+		FlowerHeldProj.DisplayName: Flower Held Proj
+		BloodFlowerHeldProj.DisplayName: Blood Flower Held Proj
+		BloodThornHeldProj.DisplayName: Blood Thorn Held Proj
+		GemStaffHeldProj.DisplayName: Gem Staff Held Proj
+		SharknadoClone.DisplayName: Sharknado Clone
+		SharknadoShootClone.DisplayName: Sharknado Shoot Clone
+		SharknadoBoltClone.DisplayName: Sharknado Bolt Clone
+		PygmyMelee.DisplayName: Pygmy Melee
+		TrueNigthBobber.DisplayName: True Nigth Bobber
+		SacredBobber.DisplayName: Sacred Bobber
+		TerraBobber.DisplayName: Terra Bobber
+		TrueSacredBobber.DisplayName: True Sacred Bobber
+		DakoPetProjectile.DisplayName: Dako Pet Projectile
+		FrozenHommingIceBlock.DisplayName: Frozen Homming Ice Block
+		FrostBarrier.DisplayName: Frost Barrier
+		FloatingSunFlowerMinion.DisplayName: Floating Sun Flower Minion
+		GodZone.DisplayName: God Zone
+		HorizonHeldProj.DisplayName: Horizon Held Proj
+		NebulaTyphoon.DisplayName: Nebula Typhoon
+		NebulaTyphoon_Strong.DisplayName: Nebula Typhoon_ Strong
+		Graveyard_proj.DisplayName: Graveyard_proj
+		Judment_Lasser.DisplayName: Judment_ Lasser
+		Judment_Lasser_Shooter.DisplayName: Judment_ Lasser_ Shooter
+		BigGemBolt.DisplayName: Big Gem Bolt
+		FrozenPermafrostRain.DisplayName: Frozen Permafrost Rain
+		HeavyIchorBullet.DisplayName: Heavy Ichor Bullet
+		FrozenNovaExplosion.DisplayName: Frozen Nova Explosion
+		UltrabladeSwingProgectile.DisplayName: Ultrablade Swing Progectile
+		UltrabladeSwingingEnergySwordProjectile.DisplayName: Ultrablade Swinging Energy Sword Projectile
+		UltraBladeProjectileSub.DisplayName: Ultra Blade Projectile Sub
+		NanoDrone.DisplayName: Nano Drone
+		SolverCursor.DisplayName: Solver Cursor
+		HoldSaberCharge.DisplayName: Hold Saber Charge
+		SignusMimic.DisplayName: Signus Mimic
+		AquaScepterHeldProj.DisplayName: Aqua Scepter Held Proj
+		WandOfSparkingHeldProj.DisplayName: Wand Of Sparking Held Proj
+		SparkBomb.DisplayName: Spark Bomb
+		SaberDashProj.DisplayName: Saber Dash Proj
+		BladeOfGrassLeaftClone.DisplayName: Blade Of Grass Leaft Clone
+		SwordSlash.DisplayName: Sword Slash
+		FlinxMinionClone.DisplayName: Flinx Minion Clone
+		ReinforcedBullet.DisplayName: Reinforced Bullet
+		ReinforcedBulletP.DisplayName: Reinforced Bullet P
+		SaberSwingProgectile.DisplayName: Saber Swing Progectile
+		GenericDamageBream.DisplayName: Generic Damage Bream
+		EmeraldAndScarletHeldProjectile.DisplayName: Emerald And Scarlet Held Projectile
+		InstantPlataformProj.DisplayName: Instant Plataform Proj
+		ScarabDynamiteProj.DisplayName: Scarab Dynamite Proj
+		CursedShotgunMinion.DisplayName: Cursed Shotgun Minion
+		EnchantedIceBullet.DisplayName: Enchanted Ice Bullet
+		EnchantedIceFragment.DisplayName: Enchanted Ice Fragment
+		BoberHook.DisplayName: Bober Hook
+		BoberHookLine.DisplayName: Bober Hook Line
+		TrueHallowArrow.DisplayName: True Hallow Arrow
+		TrueNightArrow.DisplayName: True Night Arrow
+		TerraArrow.DisplayName: Terra Arrow
+		ElectricRailGunProjectile.DisplayName: Electric Rail Gun Projectile
+		GravediggersSickleProjectile.DisplayName: Gravediggers Sickle Projectile
+		GravediggersSickleSwingProjectile.DisplayName: Gravediggers Sickle Swing Projectile
+		NightLotusSickleProjectile.DisplayName: Night Lotus Sickle Projectile
+		NightLotusSickleSwingProjectile.DisplayName: Night Lotus Sickle Swing Projectile
+		PlayerClone.DisplayName: Player Clone
+		HydraCluster_Proj.DisplayName: Hydra Cluster_ Proj
+		TrueShadowMistProj.DisplayName: True Shadow Mist Proj
+		TrueShadowMistCloudProj.DisplayName: True Shadow Mist
+		CactusBoulderClone.DisplayName: Cactus Boulder Clone
+		CursedBream.DisplayName: Cursed Bream
+		MoltenLeaftBlade.DisplayName: Molten Leaft Blade
+		GemstoneCrusherProj_Diamond.DisplayName: Telekinetic Diamond
+		GemstoneCrusherProj_Emerald.DisplayName: Telekinetic Emerald
+		GemstoneCrusherProj_Ruby.DisplayName: Telekinetic Ruby
+		GemstoneCrusherProj_Sapphire.DisplayName: Telekinetic Sapphire
+		BloodDart.DisplayName: Blood Dart
+		WandOfCavernsHeldProjectile.DisplayName: Wand Of Caverns
+		StoneBlunderbusHeldProjectile.DisplayName: Stone Blunderbus
+		StoneMortarMinion.DisplayName: Stone Mortar
+		SandnadoMarkClone.DisplayName: Sandnado Mark Clone
+		StoneImpalerP.DisplayName: Stone Impaler
+		RockAndRollProjectile.DisplayName: Rock And Roll
+		CrusherPetProjectile.DisplayName: Crusher Pet Projectile
+		DesertPetProjectile.DisplayName: Desert Pet Projectile
+		FrozenPetProjectile.DisplayName: Frozen Pet Projectile
+		TyrantPetProjectile.DisplayName: Tyrant Pet Projectile
+		NaturalSpiritButerfly.DisplayName: Natural Spirit Buterfly
+	}
+
+	Tiles: {
+		AncientTableTile.MapEntry: Table
+		BossTrophy.MapEntry: Trophy
+		Completist.MapEntry: Table
+		cRUSHERMusicBoxT.MapEntry: Music Box
+		DesertMusicBoxT.MapEntry: Music Box
+		FrozenMusicBoxT.MapEntry: Music Box
+		Frozenp2MusicBoxT.MapEntry: Music Box
+		InfernalMusicBoxT.MapEntry: Music Box
+		TuxoniteDoorClosed.MapEntry: Example Door
+		TuxoniteDoorOpen.MapEntry: Example Door
+		TuxoniteTableTile.MapEntry: Table
+		ReforgeAnvilTile.MapEntry: Reforge Anvil Tile
+		CrusherMusicBoxT.MapEntry: Crusher Music Box T
+	}
+
+	Conditions: {
+		OpositeOreGeneration: When world have
+		TinkererAlive: When Goblin Tinkerer is alive
+		OpositeOreGenerationTin: When world have tin
+		OpositeOreGenerationCopper: When world have Copper
+		OpositeOreGenerationLead: When world have Lead
+		OpositeOreGenerationIron: When world have Iron
+		OpositeOreGenerationSilver: When world have Silver
+		OpositeOreGenerationTungsten: When world have Tungsten
+		OpositeOreGenerationPlatinum: When world have Platinum
+		OpositeOreGenerationGold: When world have Gold
+		OpositeOreGenerationPalladium: When world have Palladium
+		OpositeOreGenerationCobalt: When world have Cobalt
+		OpositeOreGenerationOrichalcum: When world have Orichalcum
+		OpositeOreGenerationMythril: When world have Mythril
+		DownedCrusher: When Gemstone Crusher has been defeated
+		DownedDesert: When Desert Anhilator has been defeated
+		DownedFrozen: When Frozen Assaulter has been defeated
+		DownedTyrant: When Infernal Tyrant has been defeated
+	}
+
+	Configs: {
+		ConfigClient: {
+			DisplayName: Config Client
+
+			Headers: {
+				PotionEffects: Potion Effects Header
+				ReaperSouls: Reaper Souls Header
+			}
+
+			KitsFeatherFall: {
+				Label: Kits Feather Fall
+				Tooltip: ""
+			}
+
+			KitsInvis: {
+				Label: Kits Invis
+				Tooltip: ""
+			}
+
+			KitsGrav: {
+				Label: Kits Grav
+				Tooltip: ""
+			}
+
+			KitsInferno: {
+				Label: Kits Inferno
+				Tooltip: ""
+			}
+
+			KitsGills: {
+				Label: Kits Gills
+				Tooltip: ""
+			}
+
+			AprilFoolsDay: {
+				Label: April Fools Day
+				Tooltip: ""
+			}
+		}
+
+		ConfigServer: {
+			Headers: {
+				Performance: Lag Reducer Header
+				TerrariaOverhaul: Terraria Overhaul Header
+			}
+
+			DisplayName: Config Server
+
+			LagReducer: {
+				Label: Lag Reducer
+				Tooltip:
+					'''
+					Reduce some visual effects to improve performance.
+					0: Off
+					1: Low decrease of visual effects,
+					2: Medium decrease of visual effects,
+					3: High decrease of visual effects.
+					'''
+			}
+
+			VanillaWeaponsChangesConf: {
+				Label: Vanilla Weapons Changes Conf
+				Tooltip: Enable the mod balance change to vanilla items
+			}
+
+			BowReworkConf: {
+				Label: Bow Rework Conf
+				Tooltip: apply charge mechanic to bows (WIP)
+			}
+
+			DropTombstomOnDeadtConf: {
+				Label: Drop Tombstom On Deadt Conf
+				Tooltip: ""
+			}
+
+			MaxItemStackConf: {
+				Label: Max Item Stack Conf
+				Tooltip: ""
+			}
+
+			FastExtractinatorConf: {
+				Label: Fast Extractinator Conf
+				Tooltip: ""
+			}
+
+			OverhaulMeleeManaCostConfig: {
+				Label: Overhaul Melee Mana Cost Config
+				Tooltip: ""
+			}
+
+			BootFastFallConf: {
+				Label: Boot Fast Fall Conf
+				Tooltip: ""
+			}
+		}
+	}
+
+	Keybinds: {
+		ReaperModeInterface.DisplayName: Reaper Mode Interface
+		FrostBarrier.DisplayName: Frost Barrier
+		ToggNightTp.DisplayName: Togg Night Tp
+	}
+
+	DamageClasses: {
+		FisherDamageClass.DisplayName: Fisher Damage
+		ExampleDamageClass.DisplayName: Example Damage Class
+	}
+
+	InfoDisplays: {
+		ArmorPenetrationBonusDisplay.DisplayName: Armor Penetration Bonus Display
+		CritBonusDisplay.DisplayName: Crit Bonus Display
+		DamageBonusDisplay.DisplayName: Damage Bonus Display
+		DamageReductionDisplay.DisplayName: Damage Reduction Display
+		FlyTimeBonusDisplay.DisplayName: Fly Time Bonus Display
+		LifeRegenBonusDisplay.DisplayName: Life Regen Bonus Display
+		LuckBonusDisplay.DisplayName: Luck Bonus Display
+		ManaRegenBonusDisplay.DisplayName: Mana Regen Bonus Display
+		MaxMinionsDisplay.DisplayName: Max Minions Display
+		MaxSentryDisplay.DisplayName: Max Sentry Display
+		MeleeAttackspeedBonusDisplay.DisplayName: Melee Attackspeed Bonus Display
+		MiningSpeedBonusDisplay.DisplayName: Mining Speed Bonus Display
+		MovmentSpeedBonusDisplay.DisplayName: Movment Speed Bonus Display
+		StyleStatBonusDisplay.DisplayName: Style Stat Bonus Display
+		PierceChanceBonusDisplay.DisplayName: Pierce Chance Bonus Display
+		PiercePowerBonusDisplay.DisplayName: Pierce Power Bonus Display
+	}
+
+	Commands.MaxStyleCommand.Description: Maximizes the player's style stat
+	ConfigServer.Headers.Performance: Lag Reducer Header
 }

@@ -1,9 +1,8 @@
 using CalamityMod.Prefixes;
-using RemnantOfTheAncientsMod.Content.NPCs;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace RemnantOfTheAncientsMod.Prefix.CalamityPrefix
+namespace RemnantOfTheAncientsMod.Common.Prefix.CalamityPrefix
 {
     [JITWhenModsEnabled("CalamityMod")]
     [ExtendsFromMod("CalamityMod")]
