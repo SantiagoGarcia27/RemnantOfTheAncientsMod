@@ -28,7 +28,7 @@ Mods: {
 				FarFromHome: Could you please get me back to my house?
 				DislikeCrowded: There are too many people around, it makes it hard for me to focus on my studies.
 				HateCrowded: I can't test my spells with so many people around!
-				LikeBiome: "{BiomeName} is a very nice place to live."
+				LikeBiome: "{BiomeName} is a very nice place to live"
 				LoveBiome: I love {BiomeName}.
 				DislikeBiome: It's way too cold in {BiomeName}, I'm freezing!
 				HateBiome: Its kind of hard to view the sky while being attacked by monsters in {BiomeName}.
@@ -41,7 +41,7 @@ Mods: {
 
 		Dialogue: {
 			Time_Wizard: {
-				WizardDialogue: "{0}?, He is a great friend of mine, I remember when we studied at the school of witchcraft."
+				WizardDialogue: "{0}?, He is a great friend of mine, I remember when we studied at the school of witchcraft"
 				ClotierDialogue:
 					'''
 					Oh? You're approaching me? Instead of running away, you're coming right to me?
@@ -70,11 +70,11 @@ Mods: {
 			}
 
 			Clothier: {
-				StyleDialogue1: By the way, I see that your style is {0} and your current discount is {1}%.
-				StyleDialogue2: I see your style is at {0} right now. That earns you a {1}% discount.
-				StyleDialogue3: By the way, your style is currently {0}, giving you a {1}% discount.
-				StyleDialogue4: I couldn't help but notice your style is {0}. That gives you a {1}% discount.
-				StyleDialogue5: I see your style is {0}. That qualifies you for a {1}% discount.
+				StyleDialogue1: By the way, I see that your style is {0} and your current discount is {1}%
+				StyleDialogue2: I see your style is at {0} right now. That earns you a {1}% discount
+				StyleDialogue3: By the way, your style is currently {0}, giving you a {1}% discount
+				StyleDialogue4: I couldn't help but notice your style is {0}. That gives you a {1}% discount
+				StyleDialogue5: I see your style is {0}. That qualifies you for a {1}% discount
 				HighStyleDialogue1: What incredible clothes you're wearing! With a style of {0}, you're sure to get an astonishing {1}% discount!
 				MaxStyleDialogue1: Amazing! I've never seen anyone with such great taste! With your unbeatable {0} style points, you're sure to get a stunning {1}% discount!
 			}
@@ -281,7 +281,7 @@ Mods: {
 
 		Buffs: {
 			CentryBuff: {
-				DisplayName: Comander Potion
+				DisplayName: Commander Potion
 				Description: Increased max number of sentries
 			}
 
@@ -762,8 +762,8 @@ Mods: {
 				DisplayName: Desert Annihilator Core
 				Tooltip:
 					'''
-					{$CommonItemTooltip.IncreasesMaxMinionsBy}.
-					Increase life regeneration and {$CommonItemTooltip.PercentIncreasedDamage@1} while you are in desert biome.
+					{$CommonItemTooltip.IncreasesMaxMinionsBy}
+					Increase life regeneration and {$CommonItemTooltip.PercentIncreasedDamage@1} while you are in desert biome
 					{$CommonItemTooltip.IncreasesMaxLifeBy@2} while you are in sandstorms
 					'''
 			}
@@ -773,7 +773,7 @@ Mods: {
 				Tooltip:
 					'''
 					{$CommonItemTooltip.PercentIncreasedMagicDamage}
-					Movement speed increases and you become immune to frozen and chilled debuffs while in snow
+					Movement speed increases and you become immune to frozen and chilled debuffs while in snow biome
 					'''
 			}
 
@@ -1857,7 +1857,7 @@ Mods: {
 
 			CrusherMusicBox: {
 				DisplayName: Music Box (Gemstone Crusher)
-				Tooltip: ""
+				Tooltip: (WIP) the real theme is on development
 			}
 
 			DesertMusicBox: {
@@ -4915,7 +4915,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					EntryName: Frozen Assaulter
-					SpawnInfo: Use a [i:RemnantOfTheAncientsMod/FrozenArtifact] in the snow at the night
+					SpawnInfo: Use a [i:RemnantOfTheAncientsMod/FrozenArtifact] in the snow biome at the night
 					DespawnMessage: "[c/eee8aa:The frozen threat disappears on the horizon]"
 				}
 			}
@@ -4936,14 +4936,14 @@ Mods: {
 				DisplayName: Raider Leader
 				Bestiary:
 					'''
-					An adventurer slightly more cautious than his henchmen. 
-					He usually keeps all the good things they get for himself.
+					An adventurer slightly more cautious than his henchmen
+					He usually keeps all the good things they get for himself
 					'''
 
 				BossChecklistIntegration: {
 					EntryName: Raider Leader
 					SpawnInfo: Appear after defeat 25 raiders on Raider Assault
-					DespawnMessage: "[c/eee8aa:The tyrant retreats into the depths of the lava]"
+					DespawnMessage: "[c/eee8aa:The leader of the raiders orders a retreat]"
 				}
 			}
 

@@ -153,6 +153,8 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Bosses.DesertAnnihilator
         #region Anticheat
 
         private readonly int ForceTpDistance = 150.ToCoordinatePosition(); // 110 tiles in pixels
+        private readonly int ForceTpDistanceCouldownMax = Utils1.FormatTimeToTick(0, 0, 0, 2);
+        private int ForceTpDistanceCouldown = 0;
         void CheckForCheating()
         {
             if (CurrentTarget == null || !CurrentTarget.active || CurrentTarget.dead) return;
@@ -160,9 +162,17 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Bosses.DesertAnnihilator
             float distanceToTarget = NPC.Distance(CurrentTarget.Center);
             if (distanceToTarget >= ForceTpDistance && !Reaper.ReaperMode)
             {
+                if(ForceTpDistanceCouldown < ForceTpDistanceCouldownMax)
+                {
+                    ForceTpDistanceCouldown++;
+                    return;
+                }
+
                 attackModule.GenerateTpParticles();
                 NPC.velocity = Vector2.Zero;
                 attackModule.DesertTp();
+
+                ForceTpDistanceCouldown = ForceTpDistanceCouldownMax;
             }
 
             if (Main.tile[NpcFloor.X, NpcFloor.Y + 1].LiquidAmount > 0)
@@ -261,6 +271,8 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Bosses.DesertAnnihilator
             writer.Write(attackModule.shootTimeline);
 
             writer.Write(spawnGuardians);
+
+            writer.Write(ForceTpDistanceCouldown);
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         { 
@@ -280,7 +292,8 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Bosses.DesertAnnihilator
             if (attackModule != null) attackModule.shootTimeline = shootTimeline;
 
             spawnGuardians = reader.ReadBoolean();
-            
+
+            ForceTpDistanceCouldown = reader.ReadInt32();
         }
 
         int despawnCounter = 0;

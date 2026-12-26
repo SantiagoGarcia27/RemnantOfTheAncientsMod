@@ -9,6 +9,7 @@ using RemnantOfTheAncientsMod.Common.UtilsTweaks;
 using RemnantOfTheAncientsMod.Content.Items.Armor.Desert;
 using RemnantOfTheAncientsMod.Content.Items.Items;
 using RemnantOfTheAncientsMod.Content.Projectiles.BossProjectiles.Desert;
+using SangarUtilities.Common.UtilsTweaks;
 using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
@@ -54,8 +55,8 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos
 			.AddIngredient(ItemID.ThunderSpear)
             .AddIngredient(ItemID.Cactus,20)
             .AddIngredient<AncientT>()
-            .AddTile(TileID.DemonAltar)
-			.Register();
+            .AddTile(CallUtils.TryGetTileFromMod(RemnantOfTheAncientsMod.FargowiltasMod, "EnchantedTreeSheet"))
+            .Register();
 		}
         [ExtendsFromMod("FargowiltasSouls")]
         public class SandHeraldEffect : AccessoryEffect

@@ -1870,7 +1870,7 @@ Mods: {
 
 			CrusherMusicBox: {
 				DisplayName: Caja de música (Trituragemas)
-				Tooltip: ""
+				Tooltip: (En progreso) en futuras actualizaciones se colocará el tema real
 			}
 
 			DesertMusicBox: {
@@ -4954,7 +4954,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					// EntryName: Frozen Assaulter
-					// SpawnInfo: Use a [i:RemnantOfTheAncientsMod/FrozenArtifact] in the snow at the night
+					// SpawnInfo: Use a [i:RemnantOfTheAncientsMod/FrozenArtifact] in the snow biome at the night
 					// DespawnMessage: "[c/eee8aa:The frozen threat disappears on the horizon]"
 				}
 			}
@@ -4975,14 +4975,14 @@ Mods: {
 				DisplayName: Lider Forajido
 				/* Bestiary:
 					'''
-					An adventurer slightly more cautious than his henchmen. 
-					He usually keeps all the good things they get for himself.
+					An adventurer slightly more cautious than his henchmen
+					He usually keeps all the good things they get for himself
 					''' */
 
 				BossChecklistIntegration: {
 					// EntryName: Raider Leader
 					// SpawnInfo: Appear after defeat 25 raiders on Raider Assault
-					// DespawnMessage: "[c/eee8aa:The tyrant retreats into the depths of the lava]"
+					// DespawnMessage: "[c/eee8aa:The leader of the raiders orders a retreat]"
 				}
 			}
 

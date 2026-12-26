@@ -1,34 +1,35 @@
 Remnant of the Ancients is a large-scale content mod designed to complement the gameplay experience rather than take it over.
 
-In this mod, you can find many items, various NPCs, bosses and enemies, numerous changes to the vanilla game, a lot of QoL, and a significant number of mechanics that can breathe new life into your Terraria playthrough.
+In this mod, you can find a wide variety of items, NPCs, bosses, enemies, numerous changes to the vanilla game, plenty of quality-of-life improvements, and a significant number of new mechanics that can breathe new life into your Terraria playthrough.
 
-Changes to the vanilla version include, but are not limited to:
+Changes to the vanilla game include, but are not limited to:
 
-- A new dificulty, Reaper mode
-- New economic stat, the Style
-- New advanced reforge system
-- 50+ vanilla items balance changes
-- Some weapons family reworks
-- New interactions with shimered npc
+- A new difficulty: Reaper Mode
+- A new economic stat: Style
+- A new advanced reforging system
+- Balance changes to 50+ vanilla items
+- Reworks to several weapon families
+- New interactions with Shimmered NPCs
 - New prefixes
-- 50+ new recipes for vanilla 
-- And some other changes!!
+- 170+ new recipes for vanilla items
+- And many other changes!
 
-Another features:
-- 2 Language translations: English and Spanish 
+Other features:
+
+- Available in two languages: English and Spanish
 - Can be used on existing worlds.
-- Can be installed and uninstalled on any point of your run without major consequences 
-- Original soundtrack
-- The mod has native compatibility and integrations with:
-*Calamity mod
-*Infernum mod
-*Fargos Souls
-*AlchemicNpc lite
-*Boss checklist 
-*Census
-*And other minor cross-mod interactions
+- Can be installed and uninstalled at any point during your playthrough without major consequences.
+- An original soundtrack
+- Native compatibility and integrations with:
+  - Calamity Mod
+  - Infernum Mod
+  - Fargo's Souls Mod
+  - AlchemistNPC
+  - Boss Checklist
+  - Census
+  - And other minor cross-mod interactions
 
-Please note that this mod REQUIRES  some dependencies! You will need to download the libraries to be able to play!
+Please note that this mod REQUIRES some dependencies! You will need to download the following libraries to play:
 
 Sangar Utilities:
 https://steamcommunity.com/sharedfiles/filedetails/?id=3473039695
@@ -36,44 +37,50 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3473039695
 Player Proxy Lib:
 https://steamcommunity.com/sharedfiles/filedetails/?id=3764388338
 
-Be sure to join our Discord server linked above to any questionsn,keep up with the latest news about upcoming updates and features.
-Or maybe talk, we are waiting you ;)
+Be sure to join our Discord server linked above to ask any questions and keep up with the latest news about upcoming updates and features.
 
-A more detailed list of the content available:
+Or just come hang out with us. We're waiting for you! ;)
+
+**A more detailed list of the available content:**
+
 1. 4 bosses and 1 miniboss
 2. 30 enemies
 3. 1 event
-3. 1 town NPC
-4. 39 accessories
-5. 170+ weapons
-6. 600 items+
-7. New mechanic "Style" stat
-8. 170+ new recipes for vanilla items
-9. some tweaks and improvements to vanilla items
-10. +19 new reforges
-11. Localized to 2 Language: English and Spanish 
-12. Cross-mod support for the Calamity Mod, Infernum Mod, Fargos Soul, Fargowiltas, Thorium, Boss Checklist, AlchemistNPC and Census
+4. 1 town NPC
+5. 39 accessories
+6. 170+ weapons
+7. 600+ items
+8. A new mechanic: the Style stat
+9. 170+ new recipes for vanilla items
+10. Various tweaks and improvements to vanilla items
+11. 19+ new reforges
+12. Available in two languages: English and Spanish
+13. Cross-mod support for Calamity Mod, Infernum Mod, Fargo's Souls Mod, Boss Checklist, AlchemistNPC, and Census
 
-I ill publish the Patch notes hear:
+(I can't guarantee that all the content will be compatible with the current version of Fargo's 2.0, but I'll fix any bugs I find in future patches.)
+
+I will publish the patch notes here:
 https://docs.google.com/document/d/1SjHv7QnOTsFYEbybGiapBTX3jB74eZen8GjYSnC93ks/edit?usp=sharing
 
+**Credits:**
 
-Credits:
--Sangar (Main dev)
--TTIM (Main artist)
--Tee've (Artist)
+- Sangar (Main Developer)
+- TTIM (Main Artist)
+- Tee've (Artist)
 
--Special thanks-
+**Special thanks:**
+
 Many thanks to:
--SoyEnaid: for help with localizations
--Wanderingband: for this incredible soundtrack
--SATURNO: for some textures of fishing rods
 
-External mods code that i use:
--Example mod
--Calamity mod
--LuiAFK
--Fargos mutant mod
--Fargos soul mod
--Instant Platform Fallthrough
+- SoyEnaid: for helping with localization
+- Wanderingband: for this incredible soundtrack
+- SATURNO: for some of the fishing rod textures
 
+**External mods whose code I use:**
+
+- Example Mod
+- Calamity Mod
+- LuiAFK
+- Fargo's Mutant Mod
+- Fargo's Souls Mod
+- Instant Platform Fallthrough

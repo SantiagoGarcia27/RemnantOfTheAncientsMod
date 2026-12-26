@@ -1,6 +1,6 @@
 using FargowiltasSouls;
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.QueenSlime;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.WallOfFlesh;
 using Microsoft.Xna.Framework;
 using SangarUtilities.Common.UtilsTweaks;
 using System;

@@ -10,6 +10,7 @@ using RemnantOfTheAncientsMod.Common.UtilsTweaks;
 using RemnantOfTheAncientsMod.Content.Items.Armor.Night;
 using RemnantOfTheAncientsMod.Content.Items.Consumables.Pociones;
 using RemnantOfTheAncientsMod.Content.Items.Tools;
+using SangarUtilities.Common.UtilsTweaks;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent.Creative;
@@ -84,7 +85,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos
             .AddIngredient<NightLeggings>()
             .AddIngredient<night_pickaxe>()
             .AddIngredient<EndlessInvisibility>()
-            .AddTile(TileID.DemonAltar)
+            .AddTile(CallUtils.TryGetTileFromMod(RemnantOfTheAncientsMod.FargowiltasMod, "EnchantedTreeSheet"))
             .Register();
         }
     }   

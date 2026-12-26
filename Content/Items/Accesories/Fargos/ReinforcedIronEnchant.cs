@@ -8,6 +8,7 @@ using RemnantOfTheAncientsMod.Common.RemPlayer;
 using RemnantOfTheAncientsMod.Content.Items.Armor.ReinforcedIron;
 using RemnantOfTheAncientsMod.Content.Items.Weapons.Summon;
 using RemnantOfTheAncientsMod.Content.Projectiles.Summon.Minioms;
+using SangarUtilities.Common.UtilsTweaks;
 using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
@@ -59,8 +60,8 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos
 			.AddIngredient<IronBallistaStaff>()
             .AddIngredient<IronBand>()
 			.AddIngredient(ItemID.IronCrate)
-            .AddTile(TileID.DemonAltar)
-			.Register();
+            .AddTile(CallUtils.TryGetTileFromMod(RemnantOfTheAncientsMod.FargowiltasMod, "EnchantedTreeSheet"))
+            .Register();
 		}
         [ExtendsFromMod("FargowiltasSouls")]
         public class ReinforcedIronDREffect : AccessoryEffect

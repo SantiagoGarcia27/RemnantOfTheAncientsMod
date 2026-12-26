@@ -8,6 +8,7 @@ using RemnantOfTheAncientsMod.Common.RemPlayer;
 using RemnantOfTheAncientsMod.Common.UtilsTweaks;
 using RemnantOfTheAncientsMod.Content.Items.Armor.Tuxonite;
 using RemnantOfTheAncientsMod.Content.Items.Weapons.Ranger;
+using SangarUtilities.Common.UtilsTweaks;
 using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
@@ -54,7 +55,7 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos
             .AddIngredient<Tuxonite_Legging>()
             .AddIngredient<minigun>()
             .AddIngredient(ItemID.SpikyBall, 10)
-            .AddTile(TileID.DemonAltar)
+            .AddTile(CallUtils.TryGetTileFromMod(RemnantOfTheAncientsMod.FargowiltasMod, "EnchantedTreeSheet"))
             .Register();
         }
         [ExtendsFromMod("FargowiltasSouls")]

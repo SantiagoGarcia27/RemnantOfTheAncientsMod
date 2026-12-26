@@ -10,6 +10,7 @@ using RemnantOfTheAncientsMod.Content.Items.Armor.Daylight;
 using RemnantOfTheAncientsMod.Content.Items.Weapons.Magic;
 using RemnantOfTheAncientsMod.Content.Items.Weapons.Summon;
 using RemnantOfTheAncientsMod.Content.Projectiles.Fargos;
+using SangarUtilities.Common.UtilsTweaks;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent.Creative;
@@ -86,8 +87,8 @@ namespace RemnantOfTheAncientsMod.Content.Items.Accesories.Fargos
             .AddIngredient<Daylight_Legging>()
             .AddIngredient<BrightDaisy>()
             .AddIngredient<SunflowerStaff>()
-            .AddTile(TileID.DemonAltar)
-			.Register();
+            .AddTile(CallUtils.TryGetTileFromMod(RemnantOfTheAncientsMod.FargowiltasMod, "EnchantedTreeSheet"))
+            .Register();
 		}
 	}
 }
