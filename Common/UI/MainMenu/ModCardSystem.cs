@@ -6,6 +6,7 @@ using System.Text;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader;
+using Terraria.UI;
 using Terraria.UI.Chat;
 
 public class ModCardSystem : ModSystem
@@ -50,12 +51,23 @@ public class ModCardSystem : ModSystem
         hooked = false;
     }
 
-    private void DrawShiningName(On_UIText.orig_DrawSelf orig, UIText self, SpriteBatch spriteBatch)
+    private void DrawShiningName(On_UIText.orig_DrawSelf orig,
+    UIText self, SpriteBatch spriteBatch)
     {
-        // Ignorar cualquier texto que no sea nuestro mod.
-        if (!Main.gameMenu || self.Parent == null ||
-            self.Parent.GetType().FullName != "Terraria.ModLoader.UI.UIModItem" ||
-            modIdProperty.GetValue(self.Parent) as string != Mod.Name ||
+        // Admitir UIModItem y sus clases derivadas.
+        if (!Main.gameMenu ||
+            self.Parent == null ||
+            modIdProperty?.DeclaringType?.IsInstanceOfType(self.Parent) != true ||
+            modNameField?.DeclaringType?.IsInstanceOfType(self.Parent) != true)
+        {
+            orig(self, spriteBatch);
+            return;
+        }
+
+        string currentModName =
+            modIdProperty.GetValue(self.Parent) as string ?? string.Empty;
+
+        if (currentModName != Mod.Name ||
             !ReferenceEquals(modNameField.GetValue(self.Parent), self))
         {
             orig(self, spriteBatch);

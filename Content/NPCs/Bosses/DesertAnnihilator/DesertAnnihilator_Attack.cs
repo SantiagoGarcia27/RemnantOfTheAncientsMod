@@ -4,6 +4,7 @@ using RemnantOfTheAncientsMod.Common.Extensions;
 using RemnantOfTheAncientsMod.Common.Global.NPCs;
 using RemnantOfTheAncientsMod.Common.UtilsTweaks;
 using RemnantOfTheAncientsMod.Content.NPCs.ProjectileNpc;
+using RemnantOfTheAncientsMod.Content.Projectiles.BossProjectiles;
 using RemnantOfTheAncientsMod.Content.Projectiles.BossProjectiles.Desert;
 using SangarUtilities.Common.UtilsTweaks;
 using System;
@@ -256,7 +257,7 @@ class DesertAnnihilator_Attack
             npc.netUpdate = true;
 
             if (Main.netMode != NetmodeID.MultiplayerClient)
-                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, CallUtils.TryGetProjectileFromMod(RemnantOfTheAncientsMod.RemnantOfTheAncientsMod.FargosSoulMod, "GlowRing"), 0, 0f, Main.myPlayer, npc.whoAmI, -19);
+                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BossMark>(), 0, 0f, Main.myPlayer, npc.whoAmI, -19);
 
             if (npc.HasValidTarget)
                 SoundEngine.PlaySound(in SoundID.ForceRoarPitched, Main.player[npc.target].Center);
@@ -284,12 +285,14 @@ class DesertAnnihilator_Attack
                 if (Main.netMode == NetmodeID.MultiplayerClient) continue;
 
 
-                int cicleType = CallUtils.TryGetProjectileFromMod(RemnantOfTheAncientsMod.RemnantOfTheAncientsMod.FargosSoulMod, "WOFReticle");
-                var p = Projectile.NewProjectile(npc.GetSource_FromAI(), new Vector2(point.X, point.Y + (100f * 16)), Vector2.Zero, cicleType, 0, 0f, Main.myPlayer);
+                int cicleType = ModContent.ProjectileType<BossMark>();
+                var p = Projectile.NewProjectile(npc.GetSource_FromAI(), new Vector2(point.X, point.Y + (100f * 16)), Vector2.Zero, cicleType, 0, 0f, Main.myPlayer, ai0:2);
                 Main.projectile[p].scale = 0.5f;
+                Main.projectile[p].timeLeft = Utils1.FormatTimeToTick(Second: 1.5f);
 
                 int proj = (i % performanceLevel == 0) && performanceLevel > 0 ? ProjectileID.RollingCactus : ModContent.ProjectileType<CactusBoulderClone>();
                 Projectile.NewProjectile(npc.GetSource_FromAI(), point, Vector2.Zero, proj, damage, 0f, Main.myPlayer);
+     
             }
 
             

@@ -136,8 +136,8 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Bosses.FrozenAssaulter
                 CheckDistance(distance, NPC);
                 return;
             }
-            if (RemnantOfTheAncientsMod.FargosSoulMod != null && (DificultyUtils.EternityMode || DificultyUtils.MasochistMode)) EternityIA(target);
-            else BaseAi(target, distance);
+            if (RemnantOfTheAncientsMod.FargosSoulMod != null && (DificultyUtils.EternityMode || DificultyUtils.MasochistMode) && currentPhase != 3) EternityIA(target);
+            BaseAi(target, distance);
             
         }
         
@@ -386,7 +386,8 @@ namespace RemnantOfTheAncientsMod.Content.NPCs.Bosses.FrozenAssaulter
                 int X = Main.rand.Next((int)(Main.player[NPC.target].position.X - 50 * 16f), (int)(Main.player[NPC.target].position.X + 50 * 16f));
                 int Y = Main.rand.Next((int)(Main.player[NPC.target].position.Y - 50 * 16f), (int)(Main.player[NPC.target].position.Y + 50 * 16f));
                 ExplosionPosition = new Vector2(X, Y);
-                Projectile.NewProjectile(NPC.GetSource_FromAI(), ExplosionPosition, Vector2.Zero, CallUtils.TryGetProjectileFromMod(RemnantOfTheAncientsMod.FargosSoulMod, "WOFReticle"), 0, 0f, Main.myPlayer);
+                int index = Projectile.NewProjectile(NPC.GetSource_FromAI(), ExplosionPosition, Vector2.Zero, ModContent.ProjectileType<BossMark>(), 0, 0f, Main.myPlayer);
+                Main.projectile[index].timeLeft = Utils1.FormatTimeToTick(Second: 2);
             }
             if (attackCounter == count)
             {
